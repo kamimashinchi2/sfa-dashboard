@@ -103,7 +103,14 @@ function uploadOne(
   });
 }
 
-export default function PracticalUpload({ locale }: { locale: "fa" | "en" }) {
+export default function PracticalUpload({
+  locale,
+  onSubmitted,
+}: {
+  locale: "fa" | "en";
+  /** Week status lives on the dashboard. Tell it the practical was submitted. */
+  onSubmitted?: () => void;
+}) {
   const [submissionId, setSubmissionId] = useState<string | null>(null);
   const [state, setState] = useState<string | null>(null);
   const [remote, setRemote] = useState<RemoteFile[]>([]);
@@ -270,6 +277,7 @@ export default function PracticalUpload({ locale }: { locale: "fa" | "en" }) {
           ? "ارسال شد و در صف بررسی است. زمان نمره‌دهی تضمین نشده."
           : "Submitted and queued. Grading time is not guaranteed.",
       );
+      onSubmitted?.();
     } finally {
       setBusy(false);
     }

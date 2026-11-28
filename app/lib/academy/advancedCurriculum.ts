@@ -2,7 +2,7 @@ import type { AdvancedId, Lesson, PracticalPlan, StageId, Text } from "./contrac
 import type { QuizItem } from "./curriculum";
 import { PLANS } from "./practicalPlans";
 import { packLessons } from "./v3Lessons";
-import { A6_QUIZ, A7_QUIZ, A8_QUIZ } from "./weekQuizzes";
+import { v3QuizItemsForWeek } from "./weekQuizSource";
 
 export type AdvancedModuleDef = {
   id: AdvancedId;
@@ -32,7 +32,7 @@ export const advancedModules: AdvancedModuleDef[] = [
     href: "/academy/advanced/A6",
     featureFlag: "advancedAssessedEnabled",
     lessons: packLessons("L06", "A6"),
-    quiz: A6_QUIZ,
+    quiz: v3QuizItemsForWeek("A6")!,
     practicalTask: PLANS.A6.practicalTask,
     practicalPlan: PLANS.A6.practicalPlan,
   },
@@ -47,7 +47,7 @@ export const advancedModules: AdvancedModuleDef[] = [
     href: "/academy/advanced/A7",
     featureFlag: "advancedAssessedEnabled",
     lessons: packLessons("L07", "A7"),
-    quiz: A7_QUIZ,
+    quiz: v3QuizItemsForWeek("A7")!,
     practicalTask: PLANS.A7.practicalTask,
     practicalPlan: PLANS.A7.practicalPlan,
   },
@@ -65,7 +65,7 @@ export const advancedModules: AdvancedModuleDef[] = [
     href: "/academy/advanced/A8",
     featureFlag: "advancedAssessedEnabled",
     lessons: packLessons("L08", "A8"),
-    quiz: A8_QUIZ,
+    quiz: v3QuizItemsForWeek("A8")!,
     practicalTask: PLANS.A8.practicalTask,
     practicalPlan: PLANS.A8.practicalPlan,
   },

@@ -182,8 +182,9 @@ describe("served quiz payloads do not reveal answers", () => {
     for (const item of mapped.body.items) {
       expect(item.studentAnswer).not.toBeNull();
       canonical[item.itemId] = item.studentAnswer as number | string | number[];
-      if (item.kind === "mc") expect(item.studentAnswer).toBe(1);
-      if (item.kind === "order") expect(item.studentAnswer).toEqual([0, 1, 2, 3]);
+      const author = bank.items.find((row) => row.id === item.itemId)!;
+      const expected = item.kind === "numeric" ? String(author.answer) : author.answer;
+      expect(item.studentAnswer).toEqual(expected);
     }
     expect(scoreQuiz(bank.items, canonical, { touchedIds: Object.keys(canonical) }).score).toBe(100);
     expect(scoreQuiz(bank.items, answers, { touchedIds: Object.keys(answers) }).score).toBeLessThan(100);

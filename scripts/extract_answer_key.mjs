@@ -37,26 +37,27 @@ try {
   /* ignore */
 }
 
-const answerKeyPath = path.join(
-  root,
-  "app/lib/academy/server/answerKeyData.ts",
-);
+const keyFiles = [
+  path.join(root, "app/lib/academy/server/answerKeyData.ts"),
+  path.join(root, "app/lib/academy/server/v3AnswerKeyData.ts"),
+];
 
-const src = fs.readFileSync(answerKeyPath, "utf8");
 const key = {};
-// Match full RHS until " as QuizAnswerValue"
-const re = /"([^"]+)":\s*(.+?)\s+as QuizAnswerValue/g;
-let m;
-while ((m = re.exec(src))) {
-  const id = m[1];
-  const raw = m[2].trim().replace(/,$/, "");
-  let value;
-  try {
-    value = JSON.parse(raw);
-  } catch {
-    value = Number(raw);
+// Match full RHS until " as QuizAnswerValue". Values are not printed.
+for (const answerKeyPath of keyFiles) {
+  const src = fs.readFileSync(answerKeyPath, "utf8");
+  const re = /"([^"]+)":\s*(.+?)\s+as QuizAnswerValue/g;
+  for (const match of src.matchAll(re)) {
+    const id = match[1];
+    const raw = match[2].trim().replace(/,$/, "");
+    let value;
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      value = Number(raw);
+    }
+    key[id] = value;
   }
-  key[id] = value;
 }
 
 const payload = {
