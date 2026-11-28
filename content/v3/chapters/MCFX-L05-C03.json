@@ -3,62 +3,36 @@
   "level": "L05",
   "order": 3,
   "title": {
-    "fa": "STUB — فصل 3 از L05",
-    "en": "STUB — L05 chapter 3"
+    "fa": "بازبینی دوره‌ای و پروژه جمع‌بندی فرایند",
+    "en": "Periodic Review and Process Synthesis Project"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L05-C03 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L05-C03 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "بازبینی هفتگی و ماهانه برای دیدن الگوهای کلان رفتار معامله‌گر طراحی می‌شود که در نگاه به یک معامله منفرد پنهان می‌مانند.\n\n### ۱. قانون تغییر یک متغیر و اقدام اصلاحی قابل سنجش\nدر بازبینی دوره‌ای، هرگز چند متغیر (ساعت معامله، حد خروج، فیلتر ورود و حجم) را هم‌زمان تغییر ندهید؛ در هر دوره فقط یک متغیر اصلاح شود تا اثر آن قابل اندازه‌گیری باشد.\n\n- اقدام اصلاحی استاندارد باید مشخص، قابل اندازه‌گیری و زمان‌دار باشد (مثلاً: «در چهار هفته آینده هیچ سفارشی بدون ثبت شرط ابطال ارسال نشود»).\n\n### ۲. پروژه جامع فرایند معاملاتی\nدانشجو در پایان این مرحله یک سند جامع شامل تعریف دامنه، طبقه‌بندی وضعیت بازار، سناریوی اصلی و جایگزین، بودجه ریسک، جدول حداقل ۲۰ نمونه معاملاتی و گزارش شواهد مخالف تدوین می‌کند.",
+    "en": "Weekly and monthly reviews are designed to spot macro patterns in a trader's behavior that remain hidden when looking at a single isolated trade.\n\n### 1. Single-Variable Change Rule and Measurable Corrective Action\nIn a periodic review, never change multiple variables (trading hours, exit limit, entry filter, and volume) at the same time; in each period, modify only one variable so its effect is measurable.\n\n- A standard corrective action must be specific, measurable, and time-bound (for example: \"Over the next four weeks, no order shall be submitted without recording an invalidation condition\").\n\n### 2. Comprehensive Trading Process Project\nAt the end of this stage, the student compiles a comprehensive document including scope definition, market state classification, base and alternative scenarios, Risk Budget, a table of at least 20 trade samples, and a report of contradicting evidence."
   },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L05-C03.",
-    "en": "STUB summary for MCFX-L05-C03."
+  "riskExample": {
+    "fa": "در بازبینی دوره‌ای، چند متغیر از جمله «حد خروج» و «حجم» را هم‌زمان تغییر ندهید و در هر دوره فقط یک متغیر اصلاح کنید تا اثر آن قابل اندازه‌گیری باشد؛ همچنین در پروژه جامع فرایند معاملاتی، تدوین «بودجه ریسک» و ثبت جدول حداقل ۲۰ نمونه معاملاتی همراه با «گزارش شواهد مخالف» الزامی است. (درصد ریسک ثابت، حد ضرر نقطه‌ای/قیمتی و نسبت R:R عددی در این فصل ذکر نشده است.)",
+    "en": "In a periodic review, do not change multiple variables—including \"exit limit\" and \"volume\"—at the same time, and modify only one variable per period so its effect is measurable; also, in the comprehensive trading process project, setting a \"Risk Budget\" and recording a table of at least 20 trade samples along with a \"report of contradicting evidence\" are required. (No fixed risk percentage, price/point Stop Loss, or numeric R:R ratio is stated in this chapter.)"
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا در بازبینی دوره‌ای نباید چند متغیر (مانند ساعت معامله، حد خروج، فیلتر ورود و حجم) را هم‌زمان تغییر داد، و چرا در پروژه جامع فرایند معاملاتی ثبت حداقل ۲۰ نمونه معاملاتی همراه با گزارش شواهد مخالف اهمیت دارد؟",
+    "en": "Why in a periodic review must you not change multiple variables (such as trading hours, exit limit, entry filter, and volume) simultaneously, and why in the comprehensive trading process project is recording at least 20 trade samples alongside a report of contradicting evidence important?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "در بازبینی دوره‌ای به جای تغییر هم‌زمان چند متغیر (ساعت معامله، حد خروج، فیلتر ورود و حجم)، تنها یک متغیر را با یک اقدام اصلاحی مشخص، قابل اندازه‌گیری و زمان‌دار تغییر می‌دهم.",
+      "en": "In periodic review, instead of changing multiple variables (trading hours, exit limit, entry filter, and volume) at once, I change only one variable with a specific, measurable, and time-bound corrective action."
+    },
+    {
+      "fa": "سند پروژه جامع فرایند معاملاتی را شامل تعریف دامنه، طبقه‌بندی وضعیت بازار، سناریوی اصلی و جایگزین، بودجه ریسک، جدول حداقل ۲۰ نمونه معاملاتی و گزارش شواهد مخالف تدوین می‌کنم.",
+      "en": "I compile the comprehensive trading process project document including scope definition, market state classification, base and alternative scenarios, Risk Budget, a table of at least 20 trade samples, and a report of contradicting evidence."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L05-C03.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L05-C03 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, numeric risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L05-C03."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

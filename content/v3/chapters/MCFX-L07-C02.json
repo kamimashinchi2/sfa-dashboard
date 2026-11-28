@@ -3,62 +3,32 @@
   "level": "L07",
   "order": 2,
   "title": {
-    "fa": "STUB — فصل 2 از L07",
-    "en": "STUB — L07 chapter 2"
+    "fa": "اندازه موقعیت پیشرفته، ریسک پرتفوی و همبستگی",
+    "en": "Advanced Position Sizing, Portfolio Risk, and Correlation"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L07-C02 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L07-C02 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L07-C02.",
-    "en": "STUB summary for MCFX-L07-C02."
+    "fa": "مدیریت ریسک در سطح حرفه‌ای فراتر از محاسبه حجم یک معامله منفرد است و کل مواجهه پرتفوی را می‌سنجد.\n\n### ۱. قاعده ریسک ثابت و پرهیز از افزایش حجم پس از زیان\nافزایش حجم پس از زیان‌های پیاپی (مارتینگل) بدون پشتوانه آماری و آزمون خارج از نمونه، ریسک حساب را به‌شدت نامتقارن می‌کند و احتمال افت غیرقابل جبران را بالا می‌برد.\n\n### ۲. همبستگی پویا در پرتفوی معاملاتی\nداشتن سه معامله هم‌زمان (مثلاً خرید طلا، فروش دلار و خرید شاخص سهام) به معنای داشتن سه ریسک مستقل نیست؛ زیرا هر سه ممکن است به یک عامل کلان مشترک (مانند افت بازده اوراق خزانه) وابسته باشند و هم‌زمان زیان ببینند.",
+    "en": "Risk management at a professional level goes beyond calculating position size for a single trade and measures overall portfolio exposure.\n\n### 1. Fixed Risk Rule and Avoiding Increasing Size After Loss\nIncreasing position size after consecutive losses (martingale) without statistical backing and out-of-sample testing makes account risk severely asymmetric and raises the probability of irrecoverable drawdown.\n\n### 2. Dynamic Correlation in a Trading Portfolio\nHolding three simultaneous trades (for example, buying gold, selling the dollar, and buying an equity index) does not mean having three independent risks, because all three may depend on a common macro factor (such as falling Treasury yields) and suffer losses at the same time."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا داشتن چند معامله هم‌زمان—مانند خرید طلا، فروش دلار و خرید شاخص سهام—به معنای داشتن ریسک‌های مستقل نیست، و چرا افزایش حجم پس از زیان‌های پیاپی بدون پشتوانه آماری و آزمون خارج از نمونه ریسک حساب را نامتقارن می‌کند؟",
+    "en": "Why does holding multiple simultaneous trades—such as buying gold, selling the dollar, and buying an equity index—not mean having independent risks, and why does increasing size after consecutive losses without statistical backing and out-of-sample testing make account risk asymmetric?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "مواجهه کل پرتفوی و همبستگی پویا را بررسی می‌کنم و معامله‌های هم‌زمان وابسته به یک عامل کلان مشترک (مانند افت بازده اوراق خزانه) را ریسک مستقل فرض نمی‌کنم.",
+      "en": "I evaluate overall portfolio exposure and dynamic correlation and do not treat simultaneous trades tied to a common macro factor (such as falling Treasury yields) as independent risks."
+    },
+    {
+      "fa": "به جای افزایش حجم پس از زیان‌های پیاپی بدون پشتوانه آماری و آزمون خارج از نمونه، بر قاعده ریسک ثابت پایبند می‌مانم.",
+      "en": "Instead of increasing position size after consecutive losses without statistical backing and out-of-sample testing, I adhere to the fixed risk rule."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L07-C02.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L07-C02 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, numeric risk percentage cap, Stop Loss rule, R:R floor, worked example, riskExample, labeled exercise, or summary section is present in MCFX-L07-C02; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

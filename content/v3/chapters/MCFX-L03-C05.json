@@ -3,62 +3,48 @@
   "level": "L03",
   "order": 5,
   "title": {
-    "fa": "STUB — فصل 5 از L03",
-    "en": "STUB — L03 chapter 5"
+    "fa": "خط روند و کانال قیمت با معیار ثابت",
+    "en": "Trendline and Price Channel with Fixed Criteria"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L03-C05 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L03-C05 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "ابزارهای ترسیمی مانند خط روند و کانال، شیوه‌ای برای نمایش دیداری فرضیه‌های ساختاری روی نمودار هستند؛ این خطوط به خودی خود داده جدید یا قطعیت بیشتر تولید نمی‌کنند و جایگزین شمارش نقاط چرخش نمی‌شوند.\n\n### ۱. رسم خط روند بر پایه نقاط چرخش تأییدشده\n- خط روند صعودی: از اتصال دست‌کم دو کف چرخشی تأییدشده متوالی رسم می‌شود.\n- خط روند نزولی: از اتصال دست‌کم دو سقف چرخشی تأییدشده متوالی رسم می‌شود.\n\nقواعد ثبت و برداشت:\n- اتصال دو نقطه برای رسم یک خط کافی است، اما این کار به معنای اعتبار آماری خط یا تضمین واکنش در برخورد سوم نیست.\n- پس از رسم خط، باید تمامی برخوردهای بعدی (چه همراه با واکنش و چه ناموفق) بدون حذف موارد شکست‌خورده ثبت شوند.\n- اگر خطی با نقاط انتخاب‌شده هم‌خوانی نداشته باشد، به جای جابه‌جایی سلیقه‌ای خط برای سازگار کردن آن با حرکت قیمت، باید قاعده رسم بازبینی شود.\n\n### ۲. اثر مقیاس نمودار و بزرگ‌نمایی بر شیب خط\nمحور افقی نمودار زمان و محور عمودی قیمت است. تغییر بزرگ‌نمایی یا فشرده‌سازی محور قیمت، ظاهر بصری شیب خط را تغییر می‌دهد، هرچند مقادیر واقعی قیمت تغییری نکرده‌اند. همچنین در مقیاس خطی فاصله عمودی برابر با تغییر مطلق قیمت و در مقیاس لگاریتمی برابر با تغییر نسبی (درصدی) قیمت است؛ بنابراین مقایسه شیب دو خط تنها با تنظیمات و مقیاس یکسان معتبر است.\n\n### ۳. کانال قیمتی و تعریف عددی برخورد (Tolerance)\nکانال از ترکیب یک خط روند پایه و یک خط موازی عبوری از نقطه چرخش مقابل ساخته می‌شود تا یک کریدور دیداری برای حرکت قیمت ایجاد کند. برخورد قیمت با مرزهای کانال به تنهایی دستور خرید یا فروش نیست.\n\nبرای جلوگیری از ابهام در عبارت «قیمت به خط خورد»، پیش از بررسی نمونه‌ها یک آستانه تحمل عددی (Tolerance) تعریف می‌شود. فاصله با قدر مطلق اختلاف اندازه‌گیری می‌شود:\n\n$$\\text{Distance to line} = \\left| \\text{Observed Price} - \\text{Line Value at Same Time} \\right|$$\n\nیا به بیان فارسی: فاصله = |قیمت مشاهده‌شده − مقدار خط در همان زمان|.\n\nمثال منبع: اگر مقدار خط روند در زمان کندل برابر ۲۰۰.۰۰، کمترین قیمت کندل (Low) برابر ۱۹۹.۷۰ و تلورانس مجاز ۰.۲۵ واحد باشد، فاصله برابر ۰.۳۰ واحد است که از تلورانس بیشتر است و برخورد ثبت نمی‌شود.\n\n### ۴. بازترسیم نسخه‌بندی‌شده و عبور از خط\nاگر با شکل‌گیری سقف یا کف تأییدشده جدید، خط روند طبق قاعده از پیش تعیین‌شده بازترسیم می‌شود، نسخه قبلی هرگز نباید پاک شود؛ بلکه نسخه جدید با تاریخ و شماره نسخه ثبت می‌گردد تا تاریخچه فرضیه‌ها برای ارزیابی عملکرد حفظ شود. عبور قیمت از خط نیز باید با معیار روشن (مانند بسته شدن کندل در تایم‌فریم مشخص خارج از خط) تعریف شود و به تنهایی نشانه تغییر قطعی روند نیست.",
+    "en": "Drawing tools such as a trendline and a channel are ways to visually display structural hypotheses on a chart; these lines do not by themselves generate new data or greater certainty and do not replace counting turning points.\n\n### 1. Drawing a Trendline Based on Confirmed Turning Points\n- Uptrend Line: Drawn by connecting at least two consecutive confirmed swing lows.\n- Downtrend Line: Drawn by connecting at least two consecutive confirmed swing highs.\n\nRecording and Interpretation Rules:\n- Connecting two points is sufficient to draw a line, but this does not mean statistical validity of the line or a guaranteed reaction on a third touch.\n- After drawing a line, all subsequent touches (both with a reaction and unsuccessful) must be recorded without deleting failed cases.\n- If a line does not align with the selected points, instead of arbitrarily shifting the line to fit price action, the drawing rule itself must be reviewed.\n\n### 2. Effect of Chart Scale and Zoom on Line Slope\nThe horizontal axis of a chart is time and the vertical axis is price. Changing zoom or compressing the price axis alters the visual appearance of a line's slope, even though the actual price values have not changed. Moreover, on a linear scale vertical distance equals absolute price change, whereas on a logarithmic scale it equals relative (percentage) price change; therefore, comparing the slopes of two lines is valid only with identical settings and scale.\n\n### 3. Price Channel and Numerical Definition of Touch (Tolerance)\nA channel is formed by combining a base trendline with a parallel line passing through the opposite turning point to create a visual corridor for price movement. Price touching channel boundaries is not by itself a buy or sell instruction.\n\nTo avoid ambiguity in the phrase \"price touched the line,\" a numerical Tolerance threshold is defined before examining examples. Distance is measured as an absolute difference:\n\n$$\\text{Distance to line} = \\left| \\text{Observed Price} - \\text{Line Value at Same Time} \\right|$$\n\nSource example: if the trendline value at the candle's time is 200.00, the candle's Low is 199.70, and the permitted tolerance is 0.25 units, the distance is 0.30 units, which exceeds the tolerance, so no touch is recorded.\n\n### 4. Versioned Redrawing and Crossing the Line\nIf a trendline is redrawn according to a predetermined rule when a new confirmed high or low forms, the previous version must never be deleted; instead, the new version is recorded with a date and version number so the history of hypotheses is preserved for performance evaluation. Price crossing a line must also be defined with a clear criterion (such as a candle closing outside the line in a specified timeframe) and is not by itself a sign of a definitive trend change."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+    "fa": "با فرمول فاصله = |قیمت مشاهده‌شده − مقدار خط در همان زمان|، اگر مقدار خط روند برابر ۲۰۰.۰۰، Low برابر ۱۹۹.۷۰ و تلورانس مجاز ۰.۲۵ واحد باشد، فاصله برابر ۰.۳۰ واحد است که از تلورانس بیشتر است و برخورد ثبت نمی‌شود.",
+    "en": "Using the formula Distance to line = |Observed Price − Line Value at Same Time|, if the trendline value is 200.00, Low is 199.70, and the permitted tolerance is 0.25 units, the distance is 0.30 units, which exceeds the tolerance, so no touch is recorded."
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "در یک نمودار، خط روند مقدار 200 را نشان می‌دهد، آستانه تحمل 0.25 است و کف کندل برابر 199.70 ثبت شده است. آیا طبق این قاعده برخورد رخ داده است؟ همچنین چرا هنگام شکل‌گیری کف سوم نباید نسخه قبلی خط را پاک کرد؟",
+        "en": "On a chart, the trendline shows a value of 200, the tolerance threshold is 0.25, and the candle's low is recorded as 199.70. Has a touch occurred under this rule? Also, why should the previous version of the line not be deleted when a third low forms?"
       },
       "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
+        "fa": "فاصله قیمت تا خط برابر 0.30 واحد (|199.70 − 200.00|) است که از آستانه 0.25 بیشتر است؛ بنابراین برخورد ثبت نمی‌شود. همچنین پاک کردن نسخه قبلی خط باعث از بین رفتن تاریخچه فرضیه‌ها و حذف شکست‌های قبلی می‌شود که ارزیابی واقعی روش را ناممکن می‌سازد.",
+        "en": "The distance from price to the line is 0.30 units (|199.70 − 200.00|), which is greater than the 0.25 threshold; therefore, no touch is recorded. Furthermore, deleting the previous version of the line destroys the history of hypotheses and removes prior failures, making a true evaluation of the method impossible."
       }
     }
   ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L03-C05.",
-    "en": "STUB summary for MCFX-L03-C05."
-  },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا اتصال دو نقطه برای رسم یک خط روند به معنای اعتبار آماری یا تضمین واکنش در برخورد سوم نیست، و پاک کردن نسخه قبلی خط هنگام بازترسیم چه آسیبی به ارزیابی عملکرد روش می‌زند؟",
+    "en": "Why does connecting two points to draw a trendline not imply statistical validity or a guaranteed reaction on the third touch, and what harm does deleting the previous version of a line upon redrawing do to evaluating a method's performance?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "خط روند صعودی و نزولی را بر پایه نقاط چرخش تأییدشده رسم می‌کنم و همه برخوردهای بعدی را بدون حذف موارد ناموفق و بدون تغییر بزرگ‌نمایی یا مقیاس نامعتبر ثبت می‌کنم.",
+      "en": "I draw uptrend and downtrend lines based on confirmed turning points and log all subsequent touches without deleting failed cases or comparing slopes across mismatched zoom/scale settings."
+    },
+    {
+      "fa": "برخورد قیمت به خط را با فرمول فاصله و آستانه تحمل (Tolerance) پیش از بررسی نمونه‌ها می‌سنجم و هنگام بازترسیم، نسخه قبلی را با شماره نسخه و تاریخ حفظ می‌کنم.",
+      "en": "I evaluate price touches using the distance formula and a pre-defined Tolerance threshold, and preserve previous line versions with version number and date when redrawing."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L03-C05.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L03-C05 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, risk-per-trade percentage cap, Stop Loss rule, R:R floor, or standalone summary section is present in MCFX-L03-C05; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

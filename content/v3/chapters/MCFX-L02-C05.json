@@ -3,62 +3,48 @@
   "level": "L02",
   "order": 5,
   "title": {
-    "fa": "STUB — فصل 5 از L02",
-    "en": "STUB — L02 chapter 5"
+    "fa": "سیاست پر شدن حجم (Filling Policy) و اعتبار زمانی سفارش",
+    "en": "Order Volume Filling Policy and Time-in-Force Validity"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L02-C05 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L02-C05 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "هنگام ارسال یک سفارش، علاوه بر قیمت و جهت، باید دو قاعده اجرایی دیگر را نیز مشخص کنید: اگر کل حجم درخواست‌شده در قیمت مجاز در دسترس نباشد چه اتفاقی بیفتد، و سفارش معلق تا چه زمانی معتبر بماند؟\n\n### ۱. سیاست‌های پر شدن حجم سفارش (Filling Policies)\nپاسخ به مسئله در دسترس نبودن کل حجم در لحظه اجرا، از طریق تنظیمات **Filling Policy** (مطابق مشخصات نماد در بخش Specification) تعیین می‌شود:\n\n| **سیاست اجرا** | **قاعده عملکرد در زمان کمبود حجم لحظه‌ای** | **پیامد برای معامله‌گر** |\n| --- | --- | --- |\n| **FOK (Fill or Kill)** | یا کل حجم درخواست‌شده در همان لحظه اجرا می‌شود یا کل سفارش لغو می‌گردد. | جلوگیری از اجرای ناقص، اما احتمال از دست رفتن ورود در حجم‌های بزرگ |\n| **IOC (Immediate or Cancel)** | هر بخشی از حجم که فوراً قابل اجراست انجام می‌شود و بخش باقیمانده لغو می‌گردد. | شکل‌گیری موقعیت با حجم کمتر از برنامه اولیه (نیازمند کنترل مجدد حجم باز) |\n| **Return** | بخش قابل اجرا انجام می‌شود و بخش باقیمانده برای پردازش بعدی فعال می‌ماند. | نیاز به پایش سفارش باز مانده در سربرگ Orders (در برخی حالت‌های Market مجاز نیست) |\n\n\n**نکته کلیدی:** اگر در یک سفارش 5 واحدی با سیاست IOC تنها 3 واحد اجرا شود، موقعیت باز شما 3 واحد است؛ هرگز به صورت خودکار و بدون بررسی ریسک و قیمت جدید، یک سفارش 2 واحدی جایگزین ارسال نکنید.\n\n### ۲. انواع اعتبار زمانی سفارش‌های معلق (Expiration)\n- **GTC (Good Till Canceled):** سفارش تا زمان فعال شدن یا لغو دستی توسط معامله‌گر فعال می‌ماند.\n- **Day:** سفارش تا پایان همان روز معاملاتی طبق ساعت سرور (و نه لزوماً نیمه‌شب ساعت محلی شما) معتبر است.\n- **Specified / Specified Day:** سفارش در تاریخ و ساعت مشخصی که از پیش تعیین شده به‌صورت خودکار منقضی می‌شود.",
+    "en": "When submitting an order, in addition to price and direction, you must specify two other execution rules: what happens if the entire requested volume is not available at the permitted price, and how long a pending order remains valid.\n\n### 1. Order Volume Filling Policies\nHow to handle the full volume not being available at the moment of execution is determined through the **Filling Policy** setting (according to the symbol's specifications in the Specification section):\n\n| **Execution Policy** | **Rule When Instant Volume Is Insufficient** | **Consequence for the Trader** |\n| --- | --- | --- |\n| **FOK (Fill or Kill)** | Either the entire requested volume is executed at that exact moment or the entire order is canceled. | Prevents partial fills, but risks missing entry on larger volumes |\n| **IOC (Immediate or Cancel)** | Any portion of the volume that can be executed immediately is filled and the remainder is canceled. | Creates a position smaller than the initial plan (requires re-checking open volume) |\n| **Return** | The fillable portion is executed and the remainder stays active for subsequent processing. | Requires monitoring the remaining open order in the Orders tab (not allowed in some Market modes) |\n\n\nKey Note: If only 3 units are filled in a 5-unit order under the IOC policy, your open position is 3 units; never automatically send a replacement 2-unit order without checking risk and the new price.\n\n### 2. Types of Pending Order Time-in-Force (Expiration)\n- **GTC (Good Till Canceled)**: The order remains active until triggered or manually canceled by the trader.\n- **Day**: The order is valid until the end of the same trading day according to server time (and not necessarily midnight in your local time).\n- **Specified / Specified Day**: The order automatically expires on a predetermined date and time."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+    "fa": "اگر در یک سفارش 5 واحدی با سیاست IOC تنها 3 واحد اجرا شود، موقعیت باز شما 3 واحد است و باقیمانده لغو می‌گردد؛ نباید بدون بررسی ریسک و قیمت جدید، یک سفارش 2 واحدی جایگزین ارسال کرد.",
+    "en": "If in a 5-unit order under the IOC policy only 3 units are executed, your open position is 3 units and the remainder is canceled; you must not send a replacement 2-unit order without checking risk and the new price."
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "یک سفارش خرید محدود (Buy Limit) به حجم 5 واحد با سیاست IOC ارسال می‌شود و تنها 2 واحد آن اجرا می‌گردد. وضعیت موقعیت باز و وضعیت 3 واحد باقیمانده چیست؟",
+        "en": "A Buy Limit order for 5 units is submitted with the IOC policy and only 2 units are executed. What is the status of the open position and the status of the remaining 3 units?"
       },
       "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
+        "fa": "یک موقعیت باز خرید به حجم 2 واحد ایجاد شده و 3 واحد باقیمانده طبق قاعده IOC به‌طور خودکار لغو شده است. معامله‌گر باید سابقه سفارش‌ها را بررسی کند تا از نبود سفارش فعال اضافی مطمئن شود.",
+        "en": "An open Buy position of 2 units has been created and the remaining 3 units have been automatically canceled under the IOC rule. The trader must check the order history to ensure no extra active order remains."
       }
     }
   ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L02-C05.",
-    "en": "STUB summary for MCFX-L02-C05."
-  },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "هنگامی که یک سفارش با سیاست IOC به صورت جزئی اجرا می‌شود، چرا نباید بدون بررسی ریسک و قیمت جدید یک سفارش جایگزین برای حجم باقیمانده ارسال کرد، و اعتبار زمانی Day بر چه مبنای زمانی سنجیده می‌شود؟",
+    "en": "When an order under the IOC policy is partially filled, why should you not submit a replacement order for the remaining volume without checking risk and the new price, and on what time basis is **Day** expiration measured?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "قواعد سیاست‌های پر شدن حجم (FOK، IOC و **Return**) و پیامد هر یک بر موقعیت باز و سفارش باقیمانده را مقایسه می‌کنم.",
+      "en": "I compare the rules of volume filling policies (FOK, IOC, and **Return**) and each one's impact on the open position and remaining order."
+    },
+    {
+      "fa": "انواع اعتبار زمانی سفارش معلق (GTC، Day بر اساس ساعت سرور، و Specified / Specified Day) را از هم تفکیک می‌کنم.",
+      "en": "I distinguish among pending order expiration types (GTC, **Day** based on server time, and **Specified / Specified Day**)."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L02-C05.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L02-C05 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, numeric risk-per-trade percentage cap, Stop Loss rule, R:R floor, or standalone summary section is present in MCFX-L02-C05; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

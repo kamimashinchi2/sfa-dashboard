@@ -3,62 +3,33 @@
   "level": "L05",
   "order": 2,
   "title": {
-    "fa": "STUB — فصل 2 از L05",
-    "en": "STUB — L05 chapter 2"
+    "fa": "خطاهای تصمیم‌گیری، سوگیری‌های شناختی و چک‌لیست اجرا",
+    "en": "Decision-Making Errors, Cognitive Biases, and Execution Checklist"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L05-C02 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L05-C02 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L05-C02.",
-    "en": "STUB summary for MCFX-L05-C02."
+    "fa": "بخش بزرگی از زیان‌های معامله‌گران نه از ناآگاهی تحلیلی، بلکه از خطاهای اجرایی و نقض قواعد از پیش تعیین‌شده ناشی می‌شود.\n\n### ۱. تفکیک خطای فرایندی از عدم قطعیت بازار\n\n| **وضعیت معامله** | **تحلیل و ارزیابی** |\n| --- | --- |\n| **مطابق قانون + سودده** | اجرای استاندارد با نتیجه مثبت |\n| **مطابق قانون + زیان‌ده** | نتیجه طبیعی عدم قطعیت بازار (نیازمند بررسی آماری در نمونه بزرگ، نه تغییر عجولانه روش) |\n| **خارج از قانون + سودده** | **خطرناک‌ترین وضعیت:** تقویت یک عادت غلط به دلیل پاداش تصادفی |\n| **خارج از قانون + زیان‌ده** | خطای فرایندی آشکار که باید در بازبینی هفتگی ریشه‌یابی شود |\n\n### ۲. چک‌لیست ده موردی پیش از ارسال سفارش\nپیش از ثبت سفارش باید از شفاف بودن موارد زیر اطمینان حاصل کرد:\n- نماد\n- تایم‌فریم مرجع\n- سناریوی اصلی و جایگزین\n- شرط فعال‌سازی\n- نقطه ابطال\n- بودجه ریسک\n- هزینه اجرا\n- همبستگی با معاملات باز",
+    "en": "A large portion of traders' losses stems not from analytical ignorance, but from execution errors and violating predetermined rules.\n\n### 1. Separating Process Error from Market Uncertainty\n\n| **Trade Status** | **Analysis and Evaluation** |\n| --- | --- |\n| **On-rule + profitable** | Standard execution with positive outcome |\n| **On-rule + losing** | Natural result of market uncertainty (requires statistical review over a large sample, not hasty method changes) |\n| **Off-rule + profitable** | **Most dangerous state:** reinforcing a bad habit due to random reward |\n| **Off-rule + losing** | Clear process error that must undergo root-cause review in the weekly check |\n\n### 2. Ten-Item Pre-Order Submission Checklist\nBefore placing an order, clarity must be ensured across the following items:\n- Symbol\n- Reference timeframe\n- Base and alternative scenarios\n- Activation condition\n- Invalidation point\n- Risk Budget\n- Execution cost\n- Correlation with open trades"
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا وضعیت «خارج از قانون + سودده» خطرناک‌ترین حالت در ارزیابی تصمیم‌گیری محسوب می‌شود، و در برابر یک معامله «مطابق قانون + زیان‌ده» چرا به جای تغییر عجولانه روش به بررسی آماری در نمونه بزرگ نیاز است؟",
+    "en": "Why is the \"off-rule + profitable\" state considered the most dangerous situation in decision evaluation, and why for an \"on-rule + losing\" trade is statistical review over a large sample needed rather than hastily changing the method?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "چهار حالت ترکیب انطباق با قانون و سود/زیان را از هم تفکیک کرده و خطر تقویت عادت غلط در حالت «خارج از قانون + سودده» را می‌شناسم.",
+      "en": "I distinguish the four combinations of rule compliance and profit/loss and recognize the risk of reinforcing a bad habit in the \"off-rule + profitable\" state."
+    },
+    {
+      "fa": "پیش از ارسال سفارش، شفافیت نماد، تایم‌فریم مرجع، سناریوی اصلی و جایگزین، شرط فعال‌سازی، نقطه ابطال، بودجه ریسک، هزینه اجرا و همبستگی با معاملات باز را کنترل می‌کنم.",
+      "en": "Before submitting an order, I verify clarity of symbol, reference timeframe, base and alternative scenarios, activation condition, invalidation point, Risk Budget, execution cost, and correlation with open trades."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L05-C02.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L05-C02 with the source chapter"
+    "NOT IN SOURCES: The heading in MCFX-L05-C02 says 'چک‌لیست ده موردی پیش از ارسال سفارش' (ten-item checklist) but the source lists only 8 items (symbol, reference timeframe, base and alternative scenarios, activation condition, invalidation point, Risk Budget, execution cost, and correlation with open trades). No extra items were invented; the source heading was left unchanged.",
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L05-C02."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

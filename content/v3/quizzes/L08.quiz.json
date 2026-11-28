@@ -5,303 +5,317 @@
       "id": "L08-Q01",
       "kind": "mc",
       "prompt": {
-        "fa": "STUB سؤال 1 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 1. Which study step comes before size?"
+        "fa": "در آماده‌سازی داده و مهندسی ویژگی برای هوش مصنوعی (فصل اول)، تنظیمات پاک‌سازی و مقیاس‌بندی (Scaling / Normalization) و تقسیم داده‌های سری زمانی باید چگونه انجام شوند؟",
+        "en": "In data preparation and feature engineering for AI (Chapter 1), how must cleaning and scaling (Scaling / Normalization) settings and time-series data splits be performed?"
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "تنظیمات Scaling / Normalization صرفاً روی داده آموزش (Train) محاسبه و سپس روی داده آزمون اعمال شوند، و تقسیم داده منحصراً بر پایه ترتیب زمانی (نه Random Split) انجام شود.",
+          "en": "Scaling / Normalization settings must be computed strictly on training data (Train) and then applied to test data, and data splitting must be performed exclusively based on chronological order (not Random Split)."
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "تنظیمات Scaling / Normalization روی کل داده شامل آینده محاسبه شود و از Random Split برای در هم ریختن ترتیب زمانی استفاده گردد.",
+          "en": "Scaling / Normalization settings must be computed across all data including the future, and Random Split must be used to scramble chronological order."
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
+          "fa": "ویژگی‌ها بر اساس متغیرهای وابسته به آینده ساخته شوند تا دقت آموزش افزایش یابد.",
+          "en": "Features must be built from future-dependent variables to increase training accuracy."
         },
         {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "داده آزمون پیش از محاسبه مقیاس‌بندی با داده آموزش ترکیب شود.",
+          "en": "Test data must be merged with training data prior to computing scaling."
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "کیفیت خروجی مدل‌های یادگیری ماشین و هوش مصنوعی به کیفیت داده و ویژگی‌های ورودی وابسته است و ورود اطلاعات آینده به آموزش یا تقسیم تصادفی سری زمانی نشت داده ایجاد می‌کند.",
+        "en": "The output quality of machine learning and AI models depends on the quality of input data and features, and bringing future information into training or splitting time series randomly creates data leakage."
+      },
+      "remediationTopic": "ai-data-scaling-and-temporal-split",
+      "chapterRef": "MCFX-L08-C01"
     },
     {
       "id": "L08-Q02",
       "kind": "mc",
       "prompt": {
-        "fa": "STUB سؤال 2 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 2. Which study step comes before size?"
+        "fa": "در مهندسی پرامپت ساختاریافته (فصل دوم)، یک درخواست حرفه‌ای از مدل زبانی باید شامل کدام اجزا باشد و از مدل بخواهد هر گزاره را به کدام چهار دسته تفکیک کند؟",
+        "en": "In structured prompt engineering (Chapter 2), what components must a professional request to a language model include, and into which four categories must it ask the model to separate each statement?"
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "تنها یک موضوع کلی بدون محدودیت یا قالب خروجی، با تفکیک به سود، زیان، حجم و اسپرد.",
+          "en": "Only a general topic without constraints or output format, separated into profit, loss, volume, and spread."
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "نقش، هدف، داده ورودی، محدودیت‌ها، قالب خروجی و شرط ابطال؛ و تفکیک هر گزاره به چهار دسته داده، محاسبه، تفسیر یا فرضیه.",
+          "en": "Role, objective, input data, constraints, output format, and invalidation condition; and separating each statement into four categories: data, calculation, interpretation, or hypothesis."
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
+          "fa": "جایگزینی کامل مدیریت ریسک با پیش‌بینی مدل زبانی بدون شرط ابطال.",
+          "en": "Completely replacing risk management with language model prediction without an invalidation condition."
         },
         {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "فقط هدف و قالب خروجی بدون ذکر داده ورودی و محدودیت‌ها.",
+          "en": "Only objective and output format without stating input data and constraints."
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "مدل‌های زبانی و الگوریتم‌های یادگیری ماشین دستیار پژوهش و تحلیل ساختاریافته هستند نه جایگزین مدیریت ریسک، و تفکیک گزاره‌ها به داده، محاسبه، تفسیر یا فرضیه به وضوح تحلیلی کمک می‌کند.",
+        "en": "Language models and machine learning algorithms are assistants for structured research and analysis rather than replacements for risk management, and separating statements into data, calculation, interpretation, or hypothesis supports analytical clarity."
+      },
+      "remediationTopic": "structured-prompting-and-ml-role",
+      "chapterRef": "MCFX-L08-C02"
     },
     {
       "id": "L08-Q03",
       "kind": "mc",
       "prompt": {
-        "fa": "STUB سؤال 3 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 3. Which study step comes before size?"
+        "fa": "در فصل سوم، در اعتبارسنجی Walk-Forward و تدوین Cross-Asset Capstone، درباره پنجره‌های آزمون و گزارش پژوهش مستقل چه اصلی بیان شده است؟",
+        "en": "In Chapter 3, in Walk-Forward validation and compiling the Cross-Asset Capstone, what principle is stated regarding test windows and the independent research report?"
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "دوره‌های ناموفق باید از پنجره‌ها حذف شوند تا ظاهر نمودار جذاب‌تر به نظر برسد.",
+          "en": "Unsuccessful periods must be deleted from windows so the chart looks more attractive."
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "مدل باید هم‌زمان روی همان پنجره آزمون آموزش ببیند تا خطا صفر شود.",
+          "en": "The model must be trained on the same test window simultaneously so error becomes zero."
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
+          "fa": "تمامی پنجره‌ها بدون حذف دوره‌های ناموفق ثبت می‌شوند و تکرارپذیری پژوهش از ظاهر نمودار مهم‌تر است.",
+          "en": "All windows are recorded without deleting unsuccessful periods, and research reproducibility is more important than chart appearance."
         },
         {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "گزارش Cross-Asset Capstone نیازی به بودجه ریسک، آزمون خارج از نمونه و شواهد مخالف ندارد.",
+          "en": "The Cross-Asset Capstone report does not need a risk budget, out-of-sample testing, or contradicting evidence."
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "پژوهش مستقل و قابل بازسازی تحلیل کلان، روابط بین‌بازاری، انضباط ریسک و اعتبارسنجی علمی را به هم پیوند می‌دهد و حفظ همه پنجره‌ها همراه با گزارش نتایج مخالف و محدودیت‌ها اعتبار علمی را حفظ می‌کند.",
+        "en": "Independent, reproducible research links macro analysis, intermarket relationships, risk discipline, and scientific validation, and retaining all windows alongside contradicting results and limitations preserves scientific validity."
+      },
+      "remediationTopic": "walk-forward-and-cross-asset-capstone",
+      "chapterRef": "MCFX-L08-C03"
     },
     {
       "id": "L08-Q04",
-      "kind": "numeric",
+      "kind": "mc",
       "prompt": {
-        "fa": "STUB عدد L08. رقم خالص نمونه را به صورت اعشار با دو رقم بنویسید.",
-        "en": "STUB L08 numeric. Enter the sample net figure as a decimal with two places."
+        "fa": "در مبانی یادگیری ماشین برای معامله‌گر (فصل چهارم)، تفاوت اصلی مسئله رگرسیون (Regression) و طبقه‌بندی (Classification) چیست؟",
+        "en": "In machine learning fundamentals for the trader (Chapter 4), what is the core difference between a Regression problem and a Classification problem?"
       },
+      "options": [
+        {
+          "fa": "رگرسیون فقط برچسب گسسته تولید می‌کند و طبقه‌بندی تنها مقدار پیوسته بازده را می‌سنجد.",
+          "en": "Regression produces only discrete labels, whereas classification measures only continuous return values."
+        },
+        {
+          "fa": "در رگرسیون نیازی به تقسیم زمانی سری زمانی نیست اما در طبقه‌بندی Random Split همیشه مجاز است.",
+          "en": "Regression requires no temporal splitting of time series, whereas Random Split is always permitted in classification."
+        },
+        {
+          "fa": "دقت آماری بالا به تنهایی سودآوری قطعی ایجاد می‌کند و نیازی به بررسی هزینه اجرا و افت سرمایه نیست.",
+          "en": "High statistical accuracy alone creates guaranteed profitability with no need to check execution costs or drawdown."
+        },
+        {
+          "fa": "رگرسیون پیش‌بینی یک مقدار پیوسته و عددی (مانند برآورد بازده آینده در یک افق مشخص) است و طبقه‌بندی پیش‌بینی یک برچسب یا کلاس مشخص (مانند جهت حرکت یا وضعیت رژیم بازار).",
+          "en": "Regression is predicting a continuous, numerical value (such as estimating future return over a defined horizon), whereas classification is predicting a discrete label or class (such as direction of movement or market regime state)."
+        }
+      ],
       "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
+        "fa": "تخمین آماری الگو از اجرای تصمیم معاملاتی منضبط جداست و معیارهای آماری مانند Accuracy، Precision، Recall و خطای میانگین باید همراه با هزینه‌های اجرا، اندازه موقعیت، آستانه تصمیم و افت سرمایه بررسی شوند.",
+        "en": "Statistical pattern estimation is separate from disciplined trading decision execution, and statistical metrics such as Accuracy, Precision, Recall, and mean error must be examined alongside execution costs, position size, decision threshold, and drawdown."
       },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01"
+      "remediationTopic": "regression-vs-classification-and-execution",
+      "chapterRef": "MCFX-L08-C04"
     },
     {
       "id": "L08-Q05",
-      "kind": "mc",
+      "kind": "order",
       "prompt": {
-        "fa": "STUB سؤال 5 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 5. Which study step comes before size?"
+        "fa": "مراحل زیر را که در فصل چهارم به‌عنوان دو مرحله جدا و گام تصمیم معاملاتی مطرح شده‌اند، به ترتیب منطقی مرتب کنید.",
+        "en": "Arrange the following steps presented in Chapter 4 as two separate stages plus the trading decision step in logical order."
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "عبور پیش‌بینی از فیلتر هزینه اجرا، اندازه موقعیت، آستانه تصمیم، ریسک و افت سرمایه در گام تصمیم معاملاتی",
+          "en": "Passing the prediction through the filter of execution cost, position size, decision threshold, risk, and drawdown at the trading decision step"
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "تخمین آماری رابطه یا الگو از نمونه‌های تاریخی در بازه آموزش (با تقسیم مبتنی بر ترتیب زمانی)",
+          "en": "Statistical estimation of a relationship or pattern from historical samples in the training period (using chronological splitting)"
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
-        },
-        {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "ارزیابی آماری روی داده جدید در کنار نتیجه اقتصادی",
+          "en": "Statistical evaluation on new data alongside economic outcome"
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "مدل آماری رابطه‌ای را از گذشته تخمین می‌زند، اما نتیجه اقتصادی واقعی پس از آزمون روی داده جدید و عبور از فیلتر هزینه، ریسک و محدودیت‌های بازار در تصمیم معاملاتی شکل می‌گیرد.",
+        "en": "The statistical model estimates a relationship from the past, whereas the real economic outcome takes shape after testing on new data and passing through cost, risk, and market constraints in the trading decision."
+      },
+      "remediationTopic": "statistical-model-vs-trading-decision",
+      "chapterRef": "MCFX-L08-C04"
     },
     {
       "id": "L08-Q06",
       "kind": "mc",
       "prompt": {
-        "fa": "STUB سؤال 6 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 6. Which study step comes before size?"
+        "fa": "در اعتبارسنجی مدل و پژوهش مستقل (فصل پنجم)، چرا نتیجه دوره آموزش برای سنجش توان تعمیم کافی نیست و تحلیل حساسیت چه چیزی را بررسی می‌کند؟",
+        "en": "In model validation and independent research (Chapter 5), why are training-period results insufficient to measure generalization ability, and what does sensitivity analysis examine?"
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "زیرا اعتبارسنجی واقعی باید در بازه زمانی و داده جدید انجام شود؛ و تحلیل حساسیت اثر تغییر هزینه‌ها، جابه‌جایی آستانه‌ها و تغییر دوره‌ها را بررسی می‌کند تا شکنندگی مدل در برابر تغییرات کوچک مشخص شود.",
+          "en": "Because true validation must take place on a new time period and data; and sensitivity analysis examines the effect of changing costs, shifting thresholds, and altering periods to see if the model collapses under small changes."
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "زیرا هرچه مدل روی داده آموزش دقیق‌تر باشد، در همه دوره‌های آینده بدون نیاز به داده جدید معتبر است.",
+          "en": "Because the more accurate a model is on training data, the more valid it is across all future periods without needing new data."
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
+          "fa": "زیرا در Walk-Forward باید پنجره‌های ناموفق حذف شوند تا مدل شکننده به نظر نرسد.",
+          "en": "Because in Walk-Forward unsuccessful windows must be deleted so the model does not look fragile."
         },
         {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "زیرا جذابیت ظاهری نمودار در پژوهش علمی مهم‌تر از تکرارپذیری توسط دیگری است.",
+          "en": "Because chart visual appeal in scientific research is more important than replication by another person."
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "مدل قابل اعتماد مدلی است که محدودیت‌های آن صریح باشد و گزارش آن شامل روش کار، داده، ویژگی‌ها، نسخه کد، معیارهای ارزیابی، نتایج مخالف و محدودیت‌ها باشد تا آزمون‌هایش توسط فردی دیگر نیز قابل تکرار باشد.",
+        "en": "A reliable model is one whose limitations are explicit and whose report states methodology, data, features, code version, evaluation metrics, contradicting results, and limitations so its tests can be replicated by another person."
+      },
+      "remediationTopic": "model-validation-sensitivity-and-replication",
+      "chapterRef": "MCFX-L08-C05"
     },
     {
       "id": "L08-Q07",
-      "kind": "order",
+      "kind": "mc",
       "prompt": {
-        "fa": "STUB سؤال 7 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 7. Which study step comes before size?"
+        "fa": "در فصل پنجم، گزارش یک پژوهش مستقل معتبر باید شامل چه مواردی باشد تا تکرارپذیری و شفافیت علمی آن حفظ شود؟",
+        "en": "In Chapter 5, what must a credible independent research report include so its reproducibility and scientific transparency are preserved?"
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "بودجه",
-          "en": "Budget"
+          "fa": "فقط تصویر نمودار سودآوری بدون ذکر کد یا محدودیت‌ها",
+          "en": "Only a profitability chart image without mentioning code or limitations"
         },
         {
-          "fa": "ابطال",
-          "en": "Invalidation"
+          "fa": "روش کار، داده، ویژگی‌ها، نسخه کد، معیارهای ارزیابی، نتایج مخالف و محدودیت‌ها",
+          "en": "Methodology, data, features, code version, evaluation metrics, contradicting results, and limitations"
         },
         {
-          "fa": "هزینه",
-          "en": "Costs"
+          "fa": "حذف نتایج مخالف و پنهان نگه داشتن تغییر دوره‌ها و آستانه‌ها",
+          "en": "Deleting contradicting results and hiding changes to periods and thresholds"
         },
         {
-          "fa": "اندازه",
-          "en": "Size"
+          "fa": "تکیه صرف بر نتیجه دوره آموزش بدون آزمون روی پنجره زمانی بعدی",
+          "en": "Relying solely on training-period results without testing on the next time window"
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "در پژوهش علمی، ثبت شفاف اجزای روش‌شناسی و داده‌ها همراه با نتایج مخالف و محدودیت‌ها، مبنای ارزیابی توقف یا اصلاح مدل و تکرارپذیری توسط شخص ثالث است.",
+        "en": "In scientific research, transparently recording methodological and data components alongside contradicting results and limitations is the basis for judging whether to stop or adjust a model and for third-party replication."
+      },
+      "remediationTopic": "independent-research-reporting-standards",
+      "chapterRef": "MCFX-L08-C05"
     },
     {
       "id": "L08-Q08",
       "kind": "mc",
       "prompt": {
-        "fa": "STUB سؤال 8 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 8. Which study step comes before size?"
+        "fa": "در فصل ششم، چرا پرسش «آیا واکنش XAUUSD به بسته‌شدن بالای یک سطح در H1، پس از کسر هزینه، در دوره خارج از نمونه تفاوت قابل اندازه‌گیری دارد؟» یک پرسش دقیق محسوب می‌شود، در حالی که «آیا هوش مصنوعی می‌تواند قیمت طلا را پیش‌بینی کند؟» مبهم است؟",
+        "en": "In Chapter 6, why is the question \"Does XAUUSD's reaction to closing above a level on H1, after deducting cost, show a measurable difference in the out-of-sample period?\" considered a precise question, whereas \"Can AI predict the price of gold?\" is vague?"
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "زیرا پرسش مبهم نیاز به تعیین داده، قانون ثابت، تقسیم زمانی و هزینه را کاملاً از بین می‌برد.",
+          "en": "Because the vague question completely removes the need to specify data, a fixed rule, temporal split, and cost."
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "زیرا در پرسش دقیق نیازی به گزارش محدودیت‌ها یا آزمون مخالف وجود ندارد.",
+          "en": "Because in the precise question there is no need to report limitations or a disconfirming test."
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
+          "fa": "زیرا پرسش دقیق دارای نماد، شرط مشخص، تایم‌فریم، لحاظ هزینه، دوره خارج از نمونه و معیار قابل اندازه‌گیری است، در حالی که در پرسش مبهم دامنه، افق زمانی، معیار و تعریف پیش‌بینی مشخص نیست.",
+          "en": "Because the precise question specifies symbol, defined condition, timeframe, cost deduction, out-of-sample period, and a measurable metric, whereas in the vague question scope, time horizon, metric, and the definition of prediction are unspecified."
         },
         {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "زیرا پیش‌بینی قیمت طلا در هر حالتی بدون نیاز به تعریف افق زمانی یا معیار قابل آزمون است.",
+          "en": "Because predicting gold price is testable in every case without defining a time horizon or metric."
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "پژوهش علمی با یک پرسش مشخص و قابل آزمون آغاز می‌شود و با داده روشن، قانون ثابت، تقسیم زمانی، هزینه‌سنجی، آزمون مخالف و گزارش محدودیت‌ها پیش می‌رود تا نتیجه قابل اتکا باشد.",
+        "en": "Scientific research starts with a specific, testable question and proceeds with clear data, a fixed rule, temporal split, cost accounting, a disconfirming test, and a report of limitations so results are reliable."
+      },
+      "remediationTopic": "formulating-testable-research-questions",
+      "chapterRef": "MCFX-L08-C06"
     },
     {
       "id": "L08-Q09",
       "kind": "mc",
       "prompt": {
-        "fa": "STUB سؤال 9 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 9. Which study step comes before size?"
+        "fa": "در فصل ششم، چرا پروژه نهایی باید دست‌کم یک نتیجه منفی یا بی‌نتیجه را نیز گزارش کند و معیار عبور بر چه پایه‌ای قرار دارد؟",
+        "en": "In Chapter 6, why must the final project also report at least one negative or inconclusive result, and on what basis does the passing criterion rest?"
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "زیرا تنها نتایج مثبت معیار عبور هستند و بیان موارد نامعلوم اعتبار پروژه را کاهش می‌دهد.",
+          "en": "Because only positive results are passing criteria and stating unknowns lowers project validity."
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "زیرا گزارش عدم‌قطعیت و کنترل نشت اطلاعات تنها در صورت نبود هزینه لازم است.",
+          "en": "Because uncertainty reporting and controlling information leakage are needed only when there are no costs."
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
+          "fa": "زیرا معامله‌گر حرفه‌ای صرفاً تحلیل‌گر قیمت است و نیازی به ثبت تصمیم یا پذیرش محدودیت ندارد.",
+          "en": "Because a professional trader is merely a price analyst with no need to record decisions or accept limitations."
         },
         {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "حذف نتایج نامطلوب پژوهش را گزینشی و غیرعلمی می‌کند؛ و معیار عبور بر بازتولیدپذیری، تفکیک واقعیت از فرض، کنترل نشت اطلاعات، هزینه‌سنجی، گزارش عدم‌قطعیت و بیان صریح آنچه هنوز نامعلوم است قرار دارد.",
+          "en": "Omitting unfavorable results makes research selective and unscientific; and the passing criterion rests on reproducibility, separating fact from assumption, controlling information leakage, accounting for costs, reporting uncertainty, and stating explicitly what remains unknown."
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "گزارش صادقانه نتایج منفی یا بی‌نتیجه و بیان صریح آنچه هنوز نامعلوم است، همراه با بازتولیدپذیری و کنترل نشت اطلاعات و هزینه‌ها، مانع از گزینش‌گری و خودفریبی تحلیلی می‌شود.",
+        "en": "Honestly reporting negative or inconclusive results and explicitly stating what remains unknown, alongside reproducibility and controlling information leakage and costs, prevents cherry-picking and analytical self-deception."
+      },
+      "remediationTopic": "negative-results-and-capstone-pass-criteria",
+      "chapterRef": "MCFX-L08-C06"
     },
     {
       "id": "L08-Q10",
-      "kind": "mc",
+      "kind": "order",
       "prompt": {
-        "fa": "STUB سؤال 10 از L08. کدام گام مطالعه پیش از اندازه است؟",
-        "en": "STUB L08 question 10. Which study step comes before size?"
+        "fa": "بخش‌های زیر را از ساختار پیشنهادی پروژه نهایی در فصل ششم به ترتیب ذکرشده در متن مرتب کنید.",
+        "en": "Arrange the following sections from the suggested final project structure in Chapter 6 in the order stated in the text."
       },
-      "rationale": {
-        "fa": "STUB. فصل، ابطال و بودجه را پیش از اندازه می‌خواهد. این یادداشت یک گزینه را نام نمی‌برد.",
-        "en": "STUB. The chapter asks for the invalidation and the budget before size. This note does not name a choice."
-      },
-      "remediationTopic": "stub-l08",
-      "chapterRef": "MCFX-L08-C01",
       "options": [
         {
-          "fa": "یادداشت مطالعه 1 برای L08",
-          "en": "Study note 1 for L08"
+          "fa": "داده و منبع",
+          "en": "Data and source"
         },
         {
-          "fa": "یادداشت مطالعه 2 برای L08",
-          "en": "Study note 2 for L08"
+          "fa": "پرسش پژوهش",
+          "en": "Research question"
         },
         {
-          "fa": "یادداشت مطالعه 3 برای L08",
-          "en": "Study note 3 for L08"
+          "fa": "فرضیه",
+          "en": "Hypothesis"
         },
         {
-          "fa": "یادداشت مطالعه 4 برای L08",
-          "en": "Study note 4 for L08"
+          "fa": "نتیجه و محدودیت",
+          "en": "Result and limitation"
         }
-      ]
+      ],
+      "rationale": {
+        "fa": "رعایت توالی ساختار پژوهش—از پرسش و فرضیه و داده و منبع تا آزمون و نتیجه و محدودیت—بررسی منظم و شفاف فرضیات را امکان‌پذیر می‌سازد.",
+        "en": "Following the sequence of the research structure—from question, hypothesis, and data and source to testing, result, and limitation—enables orderly, transparent examination of hypotheses."
+      },
+      "remediationTopic": "final-project-structure-sequence",
+      "chapterRef": "MCFX-L08-C06"
     }
   ]
 }

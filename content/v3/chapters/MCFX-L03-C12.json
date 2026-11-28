@@ -3,62 +3,32 @@
   "level": "L03",
   "order": 12,
   "title": {
-    "fa": "STUB — فصل 12 از L03",
-    "en": "STUB — L03 chapter 12"
+    "fa": "ارزیابی، ابطال و ثبت نمونه‌های معاملاتی",
+    "en": "Evaluating, Invalidating, and Logging Trade Samples"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L03-C12 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L03-C12 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L03-C12.",
-    "en": "STUB summary for MCFX-L03-C12."
+    "fa": "نخستین گام پیش از قضاوت درباره سودآوری یک قانون، ثبت منظم تمامی نمونه‌های تاریخی یا آزمایشی طبق یک قالب واحد و بدون حذف موارد ناموفق است.\n\n### ۱. چارچوب ثبت استاندارد هر نمونه\nهر نمونه باید پیش و پس از تکمیل با فیلدهای زیر ثبت شود:\n- **شناسه نمونه، نام و نسخه قانون، نماد، منبع داده و تایم‌فریم**\n- **زمان و شرط فعال‌سازی** (بر پایه کندل بسته‌شده)\n- **شرط ابطال و خروج** (مشخص‌شده پیش از مشاهده ادامه نمودار)\n- **هزینه‌های فرضی اجرا** (اسپرد، کمیسیون و لغزش برآوردی)\n- **وضعیت نهایی نمونه:** فعال‌شده و سودده، فعال‌شده و زیان‌ده، یا ابطال‌شده پیش از فعال‌سازی.\n\n### ۲. مرز میان وضوح قانون و سودآوری\nشفاف بودن یک قانون به معنای سودآور بودن آن نیست؛ یک قانون کاملاً دقیق و قابل تکرار ممکن است در آزمون تاریخی زیان‌ده باشد. هدف این مرحله تولید داده‌های تمیز و بدون سوگیری برای ورود به تحلیل‌های کلان و آماری در مراحل بعدی است.",
+    "en": "The first step before judging the profitability of a rule is systematically recording all historical or test samples under a uniform template without deleting unsuccessful cases.\n\n### 1. Standard Logging Framework for Every Sample\nEvery sample must be recorded before and after completion with the following fields:\n- Sample ID, rule name and version, symbol, data source, and timeframe\n- Activation time and condition (based on a closed candle)\n- Invalidation and exit condition (specified before viewing subsequent price action)\n- Assumed execution costs (spread, commission, and estimated slippage)\n- Final sample status: Triggered and profitable, triggered and losing, or invalidated before activation.\n\n### 2. Boundary Between Rule Clarity and Profitability\nA rule being clear does not mean it is profitable; a completely precise and repeatable rule may be losing in a historical test. The goal of this stage is to produce clean, unbiased data to enter macro and statistical analyses in later stages."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا شفاف و قابل تکرار بودن یک قانون به معنای سودآور بودن آن نیست، و چگونه ثبت منظم همه نمونه‌ها—از جمله نمونه‌های زیان‌ده یا ابطال‌شده پیش از فعال‌سازی—به تولید داده‌های تمیز و بدون سوگیری کمک می‌کند؟",
+    "en": "Why does a rule being clear and repeatable not mean it is profitable, and how does systematically recording all samples—including losing or pre-activation-invalidated samples—help produce clean, unbiased data?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "هر نمونه را پیش و پس از تکمیل با شناسه، نام و نسخه قانون، نماد، منبع داده، تایم‌فریم، **زمان و شرط فعال‌سازی** (کندل بسته‌شده)، **شرط ابطال و خروج** (پیش از ادامه نمودار)، **هزینه‌های فرضی اجرا** و وضعیت نهایی ثبت می‌کنم.",
+      "en": "I log every sample before and after completion with sample ID, rule name and version, symbol, data source, timeframe, activation time and condition (closed candle), invalidation and exit condition (prior to subsequent chart viewing), assumed execution costs, and final status."
+    },
+    {
+      "fa": "وضوح قانون را از سودآوری آن جدا می‌کنم و بدون حذف نمونه‌های زیان‌ده یا ابطال‌شده، داده‌های تمیز و بدون سوگیری برای مراحل بعدی گردآوری می‌کنم.",
+      "en": "I separate rule clarity from profitability and collect clean, unbiased data for later stages without deleting losing or invalidated samples."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L03-C12.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L03-C12 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L03-C12; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

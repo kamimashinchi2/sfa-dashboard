@@ -2,7 +2,7 @@
  * Validate content/v3 and emit client-safe modules plus a server-only key.
  * Never print answer values. Warnings name the level, not the index.
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 export const FORBIDDEN_PUBLIC_KEYS = [
@@ -53,6 +53,18 @@ function readJson(file, errors) {
   }
 }
 
+export function resolveKeysDir(packDir) {
+  const candidates = [process.env.SFA_V3_KEYS_DIR, path.join(packDir, "keys")].filter(Boolean);
+  for (const dir of candidates) {
+    try {
+      if (readdirSync(dir).some((name) => name.endsWith(".key.json"))) return dir;
+    } catch {
+      /* absent */
+    }
+  }
+  return null;
+}
+
 export function loadPack(dir) {
   const errors = [];
   const manifest = readJson(path.join(dir, "manifest.json"), errors);
@@ -63,7 +75,7 @@ export function loadPack(dir) {
   const homework = {};
   const chapterDir = path.join(dir, "chapters");
   const quizDir = path.join(dir, "quizzes");
-  const keyDir = path.join(dir, "keys");
+  const keyDir = resolveKeysDir(dir);
   const homeworkDir = path.join(dir, "homework");
   for (const name of safeList(chapterDir)) {
     if (!name.endsWith(".json")) continue;
@@ -100,7 +112,8 @@ function situationRisk(value) {
   return value === "not stated" || decimalString(value);
 }
 
-export function validatePack(pack) {
+export function validatePack(pack, options = {}) {
+  const requireKeys = options.requireKeys !== false;
   const errors = [...(pack.errors ?? [])];
   const warnings = [];
   const manifest = pack.manifest;
@@ -177,8 +190,8 @@ export function validatePack(pack) {
     const quiz = pack.quizzes[expected];
     const key = pack.keys[expected];
     const home = pack.homework[expected];
-    if (!quiz || !key || !home) {
-      errors.push(`${expected} needs a public quiz, a server key, and homework`);
+    if (!quiz || !home || (requireKeys && !key)) {
+      errors.push(`${expected} needs a public quiz, homework${requireKeys ? ", and a server key" : ""}`);
       return;
     }
     const forbidden = [];
@@ -213,6 +226,7 @@ export function validatePack(pack) {
       } else if (item.options != null) {
         errors.push(`${item.id} numeric item must not include options`);
       }
+      if (!key) return;
       const answer = key.answers ? key.answers[item.id] : undefined;
       if (item.kind === "mc") {
         if (!Number.isInteger(answer) || answer < 0 || answer >= (item.options?.length ?? 0)) {
@@ -229,6 +243,19 @@ export function validatePack(pack) {
       }
     });
     if (new Set(ids).size !== ids.length) errors.push(`${expected} quiz ids are not unique`);
+    if (!key) {
+      if (home.level !== expected || !isText(home.dailyTask) || !Array.isArray(home.groundingChapters) || !Array.isArray(home.checklist) || home.checklist.some((item) => !isText(item))) {
+        errors.push(`${expected} homework shape is invalid`);
+      }
+      if (!(home.riskDrill === null || isText(home.riskDrill)) || !Array.isArray(home.gaps)) {
+        errors.push(`${expected} homework riskDrill or gaps is invalid`);
+      }
+      const a8 = level.advancedId === "A8";
+      if (home.fridayPlanRequired !== a8) {
+        errors.push(a8 ? "A8 homework must require the Friday plan" : "fridayPlanRequired is set on a non-A8 level");
+      }
+      return;
+    }
     const answerIds = key.answers ? Object.keys(key.answers) : [];
     const provenanceIds = key.provenance ? Object.keys(key.provenance) : [];
     if (key.level !== expected || answerIds.length !== ids.length || provenanceIds.length !== ids.length) {
@@ -340,7 +367,8 @@ function emit(file, source) {
 export function generate(repoRoot) {
   const dir = path.join(repoRoot, "content", "v3");
   const pack = loadPack(dir);
-  const { errors, warnings } = validatePack(pack);
+  const requireKeys = Object.keys(pack.keys).length > 0;
+  const { errors, warnings } = validatePack(pack, { requireKeys });
   if (errors.length) return { ok: false, errors, warnings };
   const levels = pack.manifest.levels;
   const publicLevels = levels.filter((level) => level.public === true);
@@ -380,20 +408,27 @@ export function generate(repoRoot) {
     path.join(repoRoot, "app/lib/academy/generated/v3RiskRules.ts"),
     `/** Numeric risk bounds for the client grader. Situations are omitted on purpose. */\nexport const V3_RISK_RULES = ${tsString({ defaults: pack.rules.defaults, levels: riskLevels })} as const;\n`,
   );
-  const answerLines = [];
-  const provenanceLines = [];
-  for (const level of LEVELS) {
-    const key = pack.keys[level];
-    if (!key) continue;
-    for (const id of Object.keys(key.answers)) {
-      answerLines.push(`  ${JSON.stringify(id)}: ${JSON.stringify(key.answers[id])} as QuizAnswerValue,`);
-      provenanceLines.push(`  ${JSON.stringify(id)}: ${JSON.stringify(key.provenance[id])},`);
+  const keyFile = path.join(repoRoot, "app/lib/academy/server/v3AnswerKeyData.ts");
+  if (requireKeys) {
+    const answerLines = [];
+    const provenanceLines = [];
+    for (const level of LEVELS) {
+      const key = pack.keys[level];
+      if (!key) continue;
+      for (const id of Object.keys(key.answers)) {
+        answerLines.push(`  ${JSON.stringify(id)}: ${JSON.stringify(key.answers[id])} as QuizAnswerValue,`);
+        provenanceLines.push(`  ${JSON.stringify(id)}: ${JSON.stringify(key.provenance[id])},`);
+      }
     }
+    emit(
+      keyFile,
+      `import "server-only";\n\n/** Generated private v3 key. Never import from a client component. */\nexport type QuizAnswerValue = number | string | number[];\n\nexport const V3_QUIZ_ANSWER_KEY: Record<string, QuizAnswerValue> = {\n${answerLines.join("\n")}\n};\n\nexport const V3_QUIZ_PROVENANCE: Record<string, string> = {\n${provenanceLines.join("\n")}\n};\n`,
+    );
+  } else if (!existsSync(keyFile)) {
+    return { ok: false, errors: ["keys directory missing and no server key file"], warnings };
+  } else {
+    warnings.push("keys directory missing; left the server key file unchanged");
   }
-  emit(
-    path.join(repoRoot, "app/lib/academy/server/v3AnswerKeyData.ts"),
-    `import "server-only";\n\n/** Generated private v3 key. Never import from a client component. */\nexport type QuizAnswerValue = number | string | number[];\n\nexport const V3_QUIZ_ANSWER_KEY: Record<string, QuizAnswerValue> = {\n${answerLines.join("\n")}\n};\n\nexport const V3_QUIZ_PROVENANCE: Record<string, string> = {\n${provenanceLines.join("\n")}\n};\n`,
-  );
   return {
     ok: true,
     errors,

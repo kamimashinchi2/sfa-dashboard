@@ -3,62 +3,52 @@
   "level": "L04",
   "order": 5,
   "title": {
-    "fa": "STUB — فصل 5 از L04",
-    "en": "STUB — L04 chapter 5"
+    "fa": "سیاست پولی، نرخ بهره و راهنمایی آینده‌نگر (Forward Guidance)",
+    "en": "Monetary Policy, Interest Rates, and Forward Guidance"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L04-C05 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L04-C05 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "در تحلیل بنیادی بازارهای مالی، نرخ بهره به‌عنوان «قیمت پول» و شریان اصلی چرخه سرمایه شناخته می‌شود. با این حال، نگرش سنتی که حرکت بازارها را صرفاً به «تغییرات عددی نرخ بهره در روز نشست» محدود می‌کرد، در بازارهای مدرن کارایی خود را از دست داده است. بانک‌های مرکزی بزرگ، به‌ویژه فدرال رزرو، بخش عمده‌ای از مدیریت بازار را نه از طریق «اقدام فوری»، بلکه از طریق «مدیریت انتظارات» انجام می‌دهند.\n\n### ۱. تصمیم فوری نرخ بهره در برابر راهنمایی آینده‌نگر (Forward Guidance)\nتصمیم پولی بانک مرکزی در هر نشست رسمی از دو بخش کاملاً مجزا اما مرتبط تشکیل شده است:\n- **تصمیم فوری (Immediate Rate Decision):** نرخ بهره هدف برای دوره کوتاه، که تغییرات آن تأثیر روانی و نقدشوندگی آنی دارد.\n- **راهنمایی آینده‌نگر (Forward Guidance):** مجموعه ابزارهای ارتباطی بانک مرکزی (بیانیه، نمودار نقطه‌ای یا Dot Plot، پیش‌بینی‌های اقتصادی و کنفرانس خبری) که مسیر محتمل سیاست پولی را در افق‌های زمانی میان‌مدت و بلندمدت ترسیم می‌کند.\n\nارزش بازاری Forward Guidance معمولاً به مراتب از تصمیم آنی بیشتر است؛ زیرا قیمت دارایی‌های بلندمدت (مانند اوراق ۱۰ ساله یا طلا) بر اساس مجموع نرخ‌های تنزیل آتی تنزیل می‌شود، نه فقط نرخ بهره امروز.\n\n| **ویژگی** | **تصمیم فوری نرخ بهره** | **راهنمایی آینده‌نگر (Forward Guidance)** |\n| --- | --- | --- |\n| **افق زمانی** | حال (تا نشست بعدی) | میان‌مدت تا بلندمدت (چند ماه تا چند سال) |\n| **ابزار اصلی** | نرخ بهره هدف فدرال رزرو (FFTR) | بیانیه، نمودار Dot Plot، کنفرانس خبری |\n| **مکانیسم اثر** | هزینه تمویل آنی بانک‌ها | تنظیم بازدهی منحنی اوراق و نرخ تنزیل |\n| **واکنش بازار** | نوسان آنی و کوتاه‌مدت | جهت‌دهی به روند کلان (Major Trend) |\n\n\n### ۲. کالبدشکافی لحن سیاست پولی: **انقباضی (****Hawkish**) و انبساطی (Dovish)\nتفسیر دقیق ادبیات بانک مرکزی، نیازمند واکاوی طیف‌های کلامی است. تغییر در استفاده از چند واژه ساده در بیانیه پایانی می‌تواند میلیاردها دلار سرمایه را در چند ثانیه جابه‌جا کند.\n\n#### ۲.۱. لحن **انقباضی (****Hawkish**)\nاین لحن بر کنترل تورم و جلوگیری از داغ شدن بیش از حد اقتصاد تمرکز دارد.\n- سیگنال‌های زبانی FOMC: تأکید بر پایداری تورم، رشد قوی بازار کار، پذیرش کندی رشد اقتصادی در راستای کاهش قیمت‌ها.\n- **پیامد منطقی:** افزایش احتمالی نرخ بهره یا حفظ نرخ‌های بالا برای مدت طولانی‌تر (Higher for Longer).\n- **واکنش دارایی‌ها:** رشد بازده اوراق قرضه، تقویت ارز ملی (دلار)، افت طلا و بازار سهام.\n\n#### ۲.۲. لحن انبساطی (Dovish)\nاین لحن بر حمایت از رشد اقتصادی، کاهش بیکاری و رفع ریسک‌های رکودی تمرکز دارد.\n- سیگنال‌های زبانی FOMC: اشاره به افت تورم، ابراز نگرانی از تضعیف بازار کار، کاهش مخارج مصرف‌کننده.\n- **پیامد منطقی:** احتمال کاهش نرخ بهره یا توقف برنامه انقباضی (Pivot).\n- **واکنش دارایی‌ها:** افت بازده اوراق، تضعیف ارز ملی (دلار)، رشد طلا و بازارهای ریسکی.\n\n### ۳. نقش انتظارات قیمت‌گذاری‌شده (Priced-in Expectations) پیش از نشست\nبزرگ‌ترین خطای تحلیل‌گران مبتدی، ارزیابی تصمیمات بانک مرکزی در خلاء است. بازارها موجوداتی آینده‌نگر هستند و هر تصمیمی را پیش از وقوع، بر اساس ابزارهایی مانند عقود آتی نرخ بهره فدرال رزرو (Fed Funds Futures) قیمت‌گذاری می‌کنند.\n\n#### قانون غافلگیری (Surprise Element)\nارزش حرکتی بازار پس از اعلام تصمیم، تابعی از مابه‌التفاوت اقدام واقعی با انتظارات پیشین است:\n\n\\تأثیر بر بازار = \\واقعیت اعلام‌شده - \\انتظارات قیمت‌گذاری‌شده\n\n- **حالت اول (مطابق انتظار):** اگر فدرال رزرو نرخ بهره را ۲۵ نقطه پایه (bp) افزایش دهد و بازار قبلاً این اقدام را با احتمال ۹۵٪ قیمت‌گذاری کرده باشد، حرکت جدیدی در جهت تقویت دلار رخ نخواهد داد؛ حتی احتمال سقوط دلار به دلیل سودگیری (Sell the fact) وجود دارد.\n- حالت دوم (شکست انتظار / انحراف): اگر فدرال رزرو نرخ بهره را ثابت نگه دارد اما بازار انتظار افزایش داشته باشد، یا لحن کنفرانس خبری کاملاً مغایر با بیانیه باشد، شوک شدید قیمتی ایجاد می‌شود.\n\n### ۴. مکانیسم انتقال اثر سیاست پولی به بازده اوراق، دلار و طلا\nتغییرات در سیاست پولی و Forward Guidance از طریق بازارهای واسطه به دارایی‌های نهایی منتقل می‌شوند. زنجیره اثرگذاری به شرح زیر است:\n\n[ تصمیم پولی / راهنمایی آینده‌نگر ] → [ منحنی بازده اوراق قرضه (US Yields: 2Y & 10Y) ] → [ شاخص دلار (DXY) / نرخ واقعی (Real Yields) ] → [ طلا (XAUUSD) ]\n\n- بازده اوراق قرضه دولت آمریکا (Treasury Yields): اوراق ۲ ساله (US02Y) بیشترین حساسیت را به تغییرات نزدیک در نرخ بهره فدرال رزرو و Forward Guidance ۱ تا ۲ سال آتی دارد؛ اوراق ۱۰ ساله (US10Y) منعکس‌کننده چشم‌انداز کلان اقتصادی، تورم ساختاری و رشد اقتصادی بلندمدت است.\n- شاخص دلار آمریکا (DXY): دلار آمریکا مستقیماً از «تفاضل نرخ بهره» (Interest Rate Differential) میان ایالات متحده و سایر اقتصادهای بزرگ (به‌ویژه حوزه یورو و ژاپن) تغذیه می‌کند. افزایش انتظارات انقباضی در آمریکا نسبت به سایر کشورها، جذب سرمایه به سمت دارایی‌های دلاری را افزایش داده و DXY را تقویت می‌کند.\n- انس جهانی **طلا (XAUUSD):** طلا دارایی بدون بازده نقد (Zero-Yield Asset) است و هزینه فرصت نگهداری آن برابر با **نرخ بهره واقعی (****Real Interest Rate)** است:\n\n\\نرخ بهره واقعی = \\نرخ بهره اسمی (بازده اوراق) - \\انتظارات تورمی\n\nدر سیاست انقباضی، افزایش نرخ واقعی باعث افزایش هزینه فرصت نگهداری طلا و **افت قیمت طلا** می‌شود؛ در سیاست انبساطی، کاهش نرخ واقعی باعث کاهش هزینه فرصت نگهداری طلا و **رشد قیمت طلا** می‌گردد.",
+    "en": "In fundamental analysis of financial markets, the interest rate is known as the \"price of money\" and the main artery of the capital cycle. Nevertheless, the traditional view that limited market moves solely to \"numerical interest rate changes on meeting day\" has lost effectiveness in modern markets. Major central banks, especially the Federal Reserve, conduct much of their market management not through \"immediate action,\" but through \"managing expectations.\"\n\n### 1. **Immediate Rate Decision** Versus **Forward Guidance**\nA central bank's policy decision at each formal meeting consists of two completely distinct yet linked parts:\n- **Immediate Rate Decision**: The target interest rate for the short term, whose changes have an immediate psychological and liquidity impact.\n- **Forward Guidance**: The set of central bank communication tools (statement, Dot Plot, economic projections, and press conference) that outlines the probable path of monetary policy over medium- to long-term horizons.\n\nThe market value of **Forward Guidance** is typically far greater than that of the immediate decision because the prices of long-term assets (such as 10-year bonds or gold) are discounted based on the sum of future discount rates, not just today's interest rate.\n\n| **Feature** | **Immediate Rate Decision** | **Forward Guidance** |\n| --- | --- | --- |\n| **Time horizon** | Present (until next meeting) | Medium- to long-term (several months to several years) |\n| **Primary tool** | Federal Funds Target Rate (FFTR) | Statement, Dot Plot chart, press conference |\n| **Transmission mechanism** | Immediate bank funding cost | Adjusting bond curve yields and discount rate |\n| **Market reaction** | Immediate, short-term volatility | Shaping the Major Trend |\n\n\n### 2. Anatomy of Monetary Policy Tone: **Hawkish** and Dovish\nAccurate interpretation of central bank language requires analyzing verbal spectrums. Changing just a few words in the closing statement can move billions of dollars of capital in seconds.\n\n#### 2.1. **Hawkish** Tone\nThis tone focuses on containing inflation and preventing the economy from overheating.\n- FOMC Language Signals: Emphasis on inflation persistence, strong labor market growth, and accepting slower economic growth in order to bring prices down.\n- Logical Consequence: Potential interest rate hikes or keeping rates high for longer (Higher for Longer).\n- Asset Reaction: Rising bond yields, stronger domestic currency (dollar), and falling gold and equities.\n\n#### 2.2. Dovish Tone\nThis tone focuses on supporting economic growth, reducing unemployment, and mitigating recession risks.\n- FOMC Language Signals: Pointing to falling inflation, expressing concern over a weakening labor market, and slowing consumer spending.\n- Logical Consequence: Potential interest rate cuts or pausing tightening (Pivot).\n- Asset Reaction: Falling bond yields, weaker domestic currency (dollar), and rising gold and risk assets.\n\n### 3. Role of Priced-in Expectations Prior to the Meeting\nThe biggest mistake of beginner analysts is evaluating central bank decisions in a vacuum. Markets are forward-looking and price every decision in advance using instruments such as Fed Funds Futures.\n\n#### Surprise Element Rule\nMarket movement after a decision is announced is a function of the difference between actual action and prior expectations:\n\n\\Market Impact = \\Announced Reality - \\Priced-in Expectations\n\n- Case One (As Expected): If the Federal Reserve hikes rates by 25 basis points (bp) and the market had already priced in that move with a 95% probability, no new move toward dollar strengthening occurs; there is even the possibility of the dollar dropping due to profit-taking (Sell the fact).\n- Case Two (Broken Expectation / Deviation): If the Federal Reserve holds rates steady when the market expected a hike, or if the press conference tone directly contradicts the statement, a sharp price shock is created.\n\n### 4. Transmission Mechanism of Monetary Policy to Bond Yields, Dollar, and Gold\nChanges in monetary policy and **Forward Guidance** transmit through intermediary markets to final assets. The transmission chain is as follows:\n\n[ Policy Decision / **Forward Guidance** ] → [ Bond Yield Curve (US Yields: 2Y & 10Y) ] → [ Dollar Index (**DXY**) / Real Yields ] → [ Gold (**XAUUSD**) ]\n\n- US Treasury Yields: Two-year notes (US02Y)** have the highest sensitivity to near-term changes in the Federal Reserve interest rate and 1- to 2-year **Forward Guidance**; ten-year notes (US10Y)** reflect the macroeconomic outlook, structural inflation, and long-term economic growth.\n- US Dollar Index (**DXY**): The US dollar draws directly from the \"Interest Rate Differential\" between the United States and other major economies (especially the euro area and Japan). Rising tightening expectations in the US relative to other countries increase capital inflows into dollar assets and strengthen **DXY**.\n- **Spot Gold (XAUUSD):** Gold is a zero-yield asset, and the opportunity cost of holding gold equals the **Real Interest Rate**:\n\n\\**Real Interest Rate** = \\Nominal Interest Rate (Bond Yield) - \\Inflation Expectations\n\nUnder restrictive policy, a higher real interest rate raises the opportunity cost of holding gold and lowers gold prices; under accommodative policy, a lower real interest rate lowers the opportunity cost of holding gold and raises gold prices."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+    "fa": "اگر فدرال رزرو نرخ بهره را ۲۵ نقطه پایه (bp) افزایش دهد اما بازار قبلاً این اقدام را با احتمال ۹۵٪ قیمت‌گذاری کرده باشد، طبق قانون غافلگیری (واقعیت اعلام‌شده - انتظارات قیمت‌گذاری‌شده) حرکت جدیدی در جهت تقویت دلار رخ نمی‌دهد و حتی به دلیل سودگیری (Sell the fact) احتمال افت دلار وجود دارد.",
+    "en": "If the Federal Reserve hikes the interest rate by 25 basis points (bp) but the market had already priced in that move with a 95% probability, under the surprise rule (Announced Reality - Priced-in Expectations) no new move toward dollar strengthening occurs and the dollar may even fall due to profit-taking (Sell the fact)."
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "فرض کنید فدرال رزرو در نشست رسمی خود نرخ بهره را مطابق با انتظارات بازار بدون تغییر (در سطح ۵.۵۰٪) حفظ می‌کند، اما نمودار نقطه‌ای (Dot Plot) نشان می‌دهد که اکثریت اعضا انتظار یک مرحله افزایش دیگر تا پایان سال را دارند و رئیس فدرال رزرو در کنفرانس خبری اعلام می‌کند: «کاهش نرخ بهره در دستور کار قریب‌الوقوع نیست و تورم همچنان بالاتر از حد مطلوب است.»\n1. لحن کل نشست (بیانیه + Forward Guidance) را چگونه ارزیابی می‌کنید؟\n2. تأثیر پیش‌بینی‌شده بر بازده اوراق ۲ ساله (US02Y)، شاخص دلار (DXY) و طلا (XAUUSD) را تحلیل کنید.",
+        "en": "Suppose the Federal Reserve at its formal meeting keeps the interest rate unchanged (at 5.50%) in line with market expectations, yet the Dot Plot shows a majority of members expect one more hike by year-end and the Federal Reserve Chair states in the press conference: \"Rate cuts are not on the near-term agenda and inflation remains above desired levels.\"\n1. How do you evaluate the overall tone of the meeting (statement + **Forward Guidance)**?\n2. Analyze the expected impact on 2-year Treasury yields (US02Y)**, the Dollar Index (**DXY**), and gold (XAUUSD)**."
       },
       "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
+        "fa": "1. تحلیل لحن (Hawkish Pause): اگرچه اقدام آنی (حفظ نرخ در ۵.۵۰٪) خنثی به نظر می‌رسد، اما Forward Guidance (Dot Plot و سخنان رئیس) شدیداً **انقباضی (****Hawkish**) است؛ این وضعیت در ادبیات بازار «توقف انقباضی» (Hawkish Pause) نامیده می‌شود و پیام آن ماندگاری نرخ‌های بالا برای مدت طولانی‌تر و احتمال افزایش مجدد است.\n2. تحلیل حرکت دارایی‌ها:\n- **بازده اوراق ۲ ساله (US02Y):** به دلیل صعودی شدن مسیر انتظارات نرخ بهره برای ماه‌های آتی، بازده اوراق ۲ ساله افزایش می‌یابد.\n- **شاخص دلار (DXY):** با افزایش بازدهی اسمی و انتظارات انقباضی، جذابیت دارایی‌های دلاری بیشتر شده و شاخص دلار وارد یک موج صعودی می‌شود.\n- **طلا (XAUUSD):** با افزایش بازده اوراق و تثبیت نرخ‌های بالا، نرخ بهره واقعی رشد کرده و هزینه فرصت نگهداری طلا بالا می‌رود؛ در نتیجه طلا فشار فروش شدیدی تجربه کرده و روند نزولی می‌گیرد.",
+        "en": "1. Tone Analysis (**Hawkish Pause)**: Although the immediate action (holding the rate at 5.50%) appears neutral, **Forward Guidance** (Dot Plot and the Chair's remarks) is strongly **Hawkish**; in market terminology this state is known as a \"****Hawkish** Pause**,\" signaling rates staying higher for longer and a potential further hike.\n2. Asset Movement Analysis:\n- 2-Year Treasury Yield (**US02Y**): Rises due to the upward shift in rate expectations for coming months.\n- Dollar Index (**DXY**): Gains upward momentum as nominal yields and tightening expectations increase the appeal of dollar assets.\n- Gold (**XAUUSD**): Experiences strong selling pressure and a downward trend as rising bond yields and sustained high rates push up the real interest rate and raise the opportunity cost of holding gold."
       }
     }
   ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L04-C05.",
-    "en": "STUB summary for MCFX-L04-C05."
-  },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا بازارهای مالی اغلب به Forward Guidance (مانند Dot Plot، بیانیه و نشست خبری FOMC) اهمیت بیشتری نسبت به تصمیم فوری نرخ بهره می‌دهند، و چگونه تفاوت میان «واقعیت اعلام‌شده» و «انتظارات قیمت‌گذاری‌شده» می‌تواند **واکنش بازار** را حتی پس از یک افزایش نرخ بهره تغییر دهد؟",
+    "en": "Why do financial markets often attach greater importance to **Forward Guidance** (such as the Dot Plot, statement, and FOMC press conference) than to the immediate rate decision, and how can the gap between \"announced reality\" and \"priced-in expectations\" alter market reaction even after a rate hike?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "تصمیم فوری نرخ بهره (افق کوتاه‌مدت و نقدشوندگی آنی) را از Forward Guidance (مسیر میان‌مدت تا بلندمدت از طریق بیانیه، Dot Plot و نشست خبری) تفکیک می‌کنم.",
+      "en": "I distinguish the immediate rate decision (short-term horizon and immediate liquidity) from **Forward Guidance** (medium- to long-term path via statement, Dot Plot, and press conference)."
+    },
+    {
+      "fa": "سیگنال‌های زبانی FOMC و لحن Hawkish در برابر Dovish را همراه با قانون غافلگیری (واقعیت اعلام‌شده - انتظارات قیمت‌گذاری‌شده) بررسی می‌کنم.",
+      "en": "I examine FOMC language signals and **Hawkish** versus Dovish tone alongside the surprise rule (Announced Reality - Priced-in Expectations)."
+    },
+    {
+      "fa": "زنجیره انتقال اثر از تصمیم پولی و Forward Guidance به US02Y و US10Y، تفاضل نرخ بهره و DXY، و **نرخ بهره واقعی (**نرخ بهره اسمی - انتظارات تورمی) و XAUUSD را توضیح می‌دهم.",
+      "en": "I explain the transmission chain from policy decision and **Forward Guidance** to **US02Y** and **US10Y**, interest rate differentials and **DXY**, and real interest rates (Nominal Interest Rate - Inflation Expectations) and **XAUUSD**."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L04-C05.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L04-C05 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, chapter-specific risk-per-trade percentage cap, Stop Loss rule, R:R floor, or standalone summary section is present in MCFX-L04-C05; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

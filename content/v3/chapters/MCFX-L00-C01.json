@@ -3,62 +3,70 @@
   "level": "L00",
   "order": 1,
   "title": {
-    "fa": "STUB — فصل 1 از L00",
-    "en": "STUB — L00 chapter 1"
+    "fa": "معامله در بازار مالی دقیقاً چیست؟",
+    "en": "What Exactly Is a Trade in the Financial Market?"
   },
   "objectives": [
     {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
+      "fa": "تشخیص موضوع هر معامله (دارایی واقعی یا قرارداد مالی)",
+      "en": "Identify the subject of any trade (physical asset or financial contract)"
+    },
+    {
+      "fa": "تحلیل جهت موقعیت (Long و Short) و اثر تغییر قیمت بر نتیجه مالی",
+      "en": "Analyze position direction (Long and **Short**) and the impact of price changes on financial results"
+    },
+    {
+      "fa": "تفکیک هزینه‌های اجرا (Spread و کارمزد صریح) از سود ناخالص",
+      "en": "Separate execution costs (Spread and explicit commission) from gross profit"
+    },
+    {
+      "fa": "جداسازی نتیجه مالی یک معامله از کیفیت تصمیم‌گیری",
+      "en": "Separate the financial outcome of a trade from the quality of the decision"
     }
   ],
   "body": {
-    "fa": "STUB. MCFX-L00-C01 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L00-C01 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+    "fa": "وقتی در یک نرم‌افزار معاملاتی روی دکمه «خرید طلا» کلیک می‌کنید، دقیقاً مالک چه چیزی شده‌اید؟ آیا شمش یا قطعه‌ای از طلای واقعی به دارایی‌های شما اضافه شده، یا صرفاً وارد یک قرارداد مالی بر سر تغییرات قیمت شده‌اید؟ تا زمانی که پاسخ این پرسش روشن نباشد، حتی محاسبه سود و زیان یک معامله نیز می‌تواند بر پایه‌ای نادرست شکل بگیرد.\n\n### ۱. معامله چگونه شکل می‌گیرد؟\nفرض کنید سارا دوچرخه‌ای دارد و آن را به قیمت ۱۰۰ واحد پول به رضا می‌فروشد. در این مبادله، دو طرف بر سر موضوع معامله، مقدار و قیمت به توافق رسیده‌اند؛ دوچرخه به رضا تحویل داده می‌شود و وجه آن در جهت مخالف جابه‌جا می‌گردد.\n\nانجام این معامله الزاماً به این معنا نیست که سارا منتظر کاهش قیمت دوچرخه را دارد و رضا بر افزایش قیمت آن حساب کرده است. ممکن است سارا برای پرداخت یک هزینه فوری به وجه نقد نیاز داشته باشد و رضا دوچرخه را برای رفت‌وآمد روزانه خریداری کند. در بازارهای مالی نیز دقیقاً همین تنوع انگیزه‌ها وجود دارد؛ بنابراین مشاهده یک خرید و فروش در بازار انگیزه دقیق طرفین را آشکار نمی‌کند و تنها نشان می‌دهد دو طرف بر سر یک قیمت مشخص به توافق رسیده‌اند.\n\nدر زبان دقیق و کاربردی، معامله توافقی است که بر پایه آن حق یا تعهدی برای مبادله یک دارایی تحت شرایط معین ایجاد می‌شود. برای شناخت هر معامله باید چهار پرسش پایه را پاسخ داد:\n- موضوع معامله چیست؟\n- چه مقداری مبادله می‌شود؟\n- با چه قیمتی انجام می‌گیرد؟\n- تحت چه قواعدی تسویه می‌شود؟\n\n### ۲. موضوع معامله: خرید دارایی یا ورود به قرارداد؟\nدر موقعیت نخست، شما یک قطعه طلای واقعی خریداری می‌کنید و مالک آن می‌شوید. در موقعیت دوم، قراردادی می‌بندید که نتیجه مالی آن به تغییر قیمت طلا وابسته است. هر دو موقعیت می‌توانند از افزایش قیمت طلا سود ببرند، اما حقوق، تعهدات و هزینه‌های آن‌ها یکسان نیست.\n\n| **معیار مقایسه** | **خرید طلای واقعی** | **قرارداد فرضی بر روی قیمت طلا** |\n| --- | --- | --- |\n| **آنچه در اختیار دارید** | خود دارایی و حقوق ناشی از مالکیت | حقوق و تعهدات تعریف‌شده در قرارداد |\n| **نحوه خروج از معامله** | فروش دارایی طبق شرایط بازار | بستن یا تسویه قرارداد طبق قواعد آن |\n| **موارد نیازمند بررسی پیش از اجرا** | اصالت، مقدار، قیمت و هزینه خرید | اندازه قرارداد، شیوه تسویه، هزینه و شرایط |\n\n### ۳. جهت موقعیت و هزینه معامله\n- **موقعیت خرید (Long):** موقعیتی که از افزایش قیمت سود می‌برد و از کاهش قیمت زیان می‌بیند.\n- **موقعیت فروش (Short):** موقعیتی که از کاهش قیمت سود می‌برد و از افزایش قیمت زیان می‌بیند.\n- **اسپرد (Spread):** فاصله میان قیمت قابل خرید (Ask)** و قیمت قابل فروش (**Bid**) هم‌زمان. اگر قیمت خرید ۱۰۱ و قیمت فروش ۹۹ باشد، خرید و فروش فوری بدون تغییر بازار ۲ واحد زیان ایجاد می‌کند.\n- **کارمزد صریح:** هزینه‌ای که کارگزار برای ورود و خروج دریافت می‌کند و باید جداگانه از سود ناخالص کسر شود (بدون شمارش دوباره Spread).",
+    "en": "When you click the \"Buy Gold\" button in trading software, what exactly do you own? Has a physical bar or piece of gold been added to your assets, or have you simply entered into a financial contract over price changes? Until the answer to this question is clear, even calculating the profit and loss of a trade can rest on a false foundation.\n\n### 1. How Does a Trade Form?\nSuppose Sara has a bicycle and sells it to Reza for 100 currency units. In this exchange, the two parties have agreed on the subject of the trade, the quantity, and the price; the bicycle is delivered to Reza and the money moves in the opposite direction.\n\nExecuting this trade does not necessarily mean Sara expects the bicycle's price to fall and Reza is counting on its price to rise. Sara may need cash to pay an urgent expense, while Reza buys the bicycle for daily commuting. In financial markets, this exact same diversity of motives exists; therefore, observing a purchase and sale in the market does not reveal the exact motive of the parties and only shows that two parties agreed on a specific price.\n\nIn precise, practical terms, a trade is an agreement upon which a right or obligation is created to exchange an asset under specified conditions. To understand any trade, four basic questions must be answered:\n- What is the subject of the trade?\n- What quantity is being exchanged?\n- At what price is it executed?\n- Under what rules is it settled?\n\n### 2. Subject of the Trade: Buying an Asset or Entering a Contract?\nIn the first situation, you purchase a physical piece of gold and become its owner. In the second situation, you enter into a contract whose financial outcome depends on changes in the price of gold. Both positions can profit from a rise in the price of gold, but their rights, obligations, and costs are not the same.\n\n| Comparison Criterion | Buying Physical Gold | Hypothetical Contract on Gold Price |\n| --- | --- | --- |\n| What you hold | The asset itself and ownership rights | Rights and obligations defined in the contract |\n| How to exit the trade | Selling the asset according to market conditions | Closing or settling the contract according to its rules |\n| Items requiring pre-execution check | Authenticity, quantity, price, and purchase cost | Contract size, settlement method, cost, and terms |\n\n### 3. Position Direction and Trade Cost\n- Long Position: A position that profits from a price increase and loses from a price decrease.\n- Short Position: A position that profits from a price decrease and loses from a price increase.\n- Spread: The gap between the simultaneous buy price (**Ask**) and sell price (Bid)**. If the buy price is 101 and the sell price is 99, an immediate buy and sell with no market change creates a 2-unit loss.\n- Explicit Commission: The fee charged by the broker for entry and exit, which must be deducted separately from gross profit (without double-counting the **Spread**)."
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "یک قرارداد خطی تک‌واحدی با جهت فروش تعریف کنید که قیمت آغاز آن ۱۵۰، قیمت بستن آن ۱۴۲ و کارمزد کل آن ۳ واحد پول باشد. نتیجه ناخالص و نتیجه خالص را محاسبه کنید.",
+        "en": "Define a single-unit linear contract in the Short direction with an opening price of 150, a closing price of 142, and a total commission of 3 currency units. Calculate the gross result and the net result."
       },
       "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
+        "fa": "نتیجه پیش از کارمزد برابر ۸ واحد سود (۱۵۰ منهای ۱۴۲) و نتیجه خالص پس از کسر ۳ واحد کارمزد برابر ۵ واحد سود است.",
+        "en": "The result before commission is 8 units of profit (150 minus 142), and the net result after deducting 3 units of commission is 5 units of profit."
       }
     }
   ],
   "summary": {
-    "fa": "STUB خلاصه MCFX-L00-C01.",
-    "en": "STUB summary for MCFX-L00-C01."
+    "fa": "پیش از ورود به نمودارها و ابزارهای تحلیلی، باید تشخیص دهید که موضوع معامله شما دارایی واقعی است یا قرارداد مالی، جهت موقعیت (Long یا Short) چگونه از تغییر قیمت اثر می‌پذیرد، و هزینه‌های اجرا (Spread و کارمزد صریح) چگونه بدون شمارش دوباره از نتیجه ناخالص کسر می‌شوند.",
+    "en": "Before moving to charts and analytical tools, you must identify whether the subject of your trade is a physical asset or a financial contract, how position direction (Long or **Short**) is affected by price changes, and how execution costs (Spread and explicit commission) are deducted from the gross result without double-counting."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا مشاهده انجام یک معامله در بازار به تنهایی انگیزه خریدار و فروشنده را مشخص نمی‌کند، و پیش از کلیک روی دکمه خرید یا فروش در نرم‌افزار معاملاتی چه چهار پرسش پایه‌ای را باید درباره آن معامله روشن کنید؟",
+    "en": "Why does observing a trade take place in the market not by itself reveal the motives of the buyer and seller, and what four basic questions must you clarify about a trade before clicking buy or sell in trading software?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "تفاوت میان خرید دارایی واقعی و ورود به قرارداد مالی بر سر تغییرات قیمت را از نظر حقوق، نحوه خروج و موارد نیازمند بررسی تشخیص می‌دهم.",
+      "en": "I can distinguish between buying a physical asset and entering a financial contract on price changes in terms of rights, exit method, and pre-execution checks."
+    },
+    {
+      "fa": "اثر تغییر قیمت بر موقعیت‌های Long و Short را به درستی توضیح می‌دهم.",
+      "en": "I can accurately explain the effect of price changes on Long and Short positions."
+    },
+    {
+      "fa": "تفاوت Spread و کارمزد صریح را می‌شناسم و کارمزد را بدون شمارش دوباره از نتیجه ناخالص کسر می‌کنم.",
+      "en": "I understand the difference between Spread and explicit commission and deduct commission from the gross result without double-counting."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L00-C01.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L00-C01 with the source chapter"
+    "NOT IN SOURCES: No chapter-specific risk-per-trade percentage cap, Stop Loss placement rule, or R:R ratio rule is stated in MCFX-L00-C01; riskExample omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

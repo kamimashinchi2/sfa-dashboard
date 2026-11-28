@@ -3,62 +3,49 @@
   "level": "L08",
   "order": 5,
   "title": {
-    "fa": "STUB — فصل 5 از L08",
-    "en": "STUB — L08 chapter 5"
+    "fa": "اعتبارسنجی مدل و پژوهش مستقل",
+    "en": "Model Validation and Independent Research"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L08-C05 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L08-C05 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "اعتبارسنجی واقعی یک مدل یا قانون معاملاتی باید در بازه زمانی و داده جدید انجام شود؛ زیرا نتیجه دوره آموزش برای سنجش توان تعمیم کافی نیست.\n\n### ۱. اعتبارسنجی **Walk-Forward** و **تحلیل حساسیت**\n- در اعتبارسنجی **Walk-Forward**، مدل روی گذشته آموزش می‌بیند و روی پنجره زمانی بعدی آزموده می‌شود؛ هر پنجره باید به‌صورت مستقل ثبت شود و هیچ پنجره ناموفقی نباید حذف گردد.\n- **تحلیل حساسیت** اثر تغییر هزینه‌ها، جابه‌جایی آستانه‌ها و تغییر دوره‌ها را بررسی می‌کند؛ اگر خروجی مدل با تغییرات کوچک به‌سرعت فروبپاشد، مدل شکننده است.\n\n### ۲. گزارش پژوهش مستقل و معیار توقف یا اصلاح\n- یک گزارش پژوهش معتبر باید روش کار، داده، ویژگی‌ها، نسخه کد، معیارهای ارزیابی، نتایج مخالف و محدودیت‌ها را شفاف بیان کند؛ در پژوهش علمی، تکرارپذیری از جذابیت ظاهری نمودار مهم‌تر است.",
+    "en": "True validation of a model or trading rule must take place on a new time period and data, because training-period results are insufficient to measure generalization ability.\n\n### 1. Walk-Forward Validation and Sensitivity Analysis\n- In **Walk-Forward** validation, the model is trained on the past and tested on the next time window; each window must be recorded independently and no unsuccessful window may be deleted.\n- Sensitivity analysis examines the effect of changing costs, shifting thresholds, and altering periods; if model output collapses quickly under small changes, the model is fragile.\n\n### 2. Independent Research Report and Stop or Adjustment Criterion\n- A credible research report must state methodology, data, features, code version, evaluation metrics, contradicting results, and limitations transparently; in scientific research, reproducibility is more important than chart visual appeal."
   },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+  "riskExample": {
+    "fa": "در این فصل، اعتبارسنجی باید در بازه و داده جدید انجام شود، هیچ پنجره ناموفقی در آزمون **Walk-Forward** حذف نشود، اثر تغییر هزینه‌ها و جابه‌جایی آستانه‌ها در **تحلیل حساسیت** بررسی شود، و نتیجه نامطلوب یا شکنندگی در برابر تغییرات کوچک و آزمون‌های مخالف مبنای توقف یا اصلاح مدل قرار گیرد تا محدودیت‌های مدل صریح و آزمون‌ها برای دیگری قابل تکرار باشند. (درصد ریسک ثابت حساب، حد زیان نقطه‌ای/قیمتی و حداقل نسبت R:R عددی در این فصل ذکر نشده است.)",
+    "en": "In this chapter, validation must occur on a new period and data, no unsuccessful window may be deleted in **Walk-Forward** testing, the impact of changing costs and shifting thresholds must be checked in sensitivity analysis, and unfavorable results or fragility under small changes and disconfirming tests govern stopping or adjusting the model so limitations are explicit and tests are reproducible by another person. (No fixed account risk percentage, price/point Stop Loss, or numeric minimum R:R ratio is stated in this chapter.)"
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "برای یک مدل فرضی، سه آزمون مخالف طراحی کنید و توضیح دهید کدام نتیجه موجب توقف یا اصلاح مدل می‌شود.",
+        "en": "Design three disconfirming tests for a hypothetical model and explain which outcome leads to stopping or adjusting the model."
       },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
+      "selfCheck": null
     }
   ],
   "summary": {
-    "fa": "STUB خلاصه MCFX-L08-C05.",
-    "en": "STUB summary for MCFX-L08-C05."
+    "fa": "مدل قابل اعتماد مدلی است که محدودیت‌های آن صریح باشد و آزمون‌هایش توسط فردی دیگر نیز قابل تکرار باشد.",
+    "en": "A reliable model is one whose limitations are explicit and whose tests can also be replicated by another person."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا نتیجه دوره آموزش برای سنجش توان تعمیم کافی نیست، و چرا در پژوهش مستقل ثبت همه پنجره‌های **Walk-Forward** بدون حذف دوره‌های ناموفق و گزارش نتایج مخالف و محدودیت‌ها ضروری است؟",
+    "en": "Why are training-period results insufficient to measure generalization ability, and why in independent research are recording all **Walk-Forward** windows without deleting unsuccessful periods and reporting contradicting results and limitations essential?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "مدل یا قانون را در بازه زمانی و داده جدید و از طریق **Walk-Forward** بدون حذف هیچ پنجره ناموفقی اعتبارسنجی می‌کنم.",
+      "en": "I validate the model or rule on a new time period and data and via **Walk-Forward** without deleting any unsuccessful window."
+    },
+    {
+      "fa": "**تحلیل حساسیت** را روی هزینه‌ها، آستانه‌ها و دوره‌ها انجام داده و گزارش پژوهش را همراه با روش کار، داده، ویژگی‌ها، نسخه کد، معیارها، نتایج مخالف و محدودیت‌ها برای تکرارپذیری توسط دیگری تدوین می‌کنم.",
+      "en": "I perform sensitivity analysis across costs, thresholds, and periods and compile the research report with methodology, data, features, code version, metrics, contradicting results, and limitations for replication by another person."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L08-C05.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L08-C05 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, fixed account risk percentage cap, Stop Loss rule, or numeric R:R floor is stated in MCFX-L08-C05."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

@@ -3,62 +3,44 @@
   "level": "L02",
   "order": 6,
   "title": {
-    "fa": "STUB — فصل 6 از L02",
-    "en": "STUB — L02 chapter 6"
+    "fa": "کارگاه یکپارچه اجرای سفارش در MetaTrader 5",
+    "en": "Integrated Order Execution Workshop in MetaTrader 5"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L02-C06 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L02-C06 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "این کارگاه تمام مفاهیم مرحله دوم — از خواندن نرخ‌های دوطرفه و انتخاب نوع سفارش تا محاسبه حجم، مدیریت اجرای جزئی و کنترل وضعیت نهایی حساب — را در یک پرونده یکپارچه به هم متصل می‌کند.\n\n### ۱. روال استاندارد هفت‌مرحله‌ای پیش و پس از ارسال سفارش\n1. **بررسی حساب و سرور:** تشخیص نوع حساب (Netting یا Hedging) و نام سرور فعال.\n2. **خواندن مشخصات نماد:** بررسی اندازه قرارداد، حداقل حجم و گام تغییر حجم در بخش **Specification**.\n3. **ثبت نرخ‌های مرجع:** یادداشت دقیق Bid، Ask و ساعت ثبت پیش از تصمیم‌گیری.\n4. **انتخاب نوع دستور:** تطبیق شرط ورود با دستور مناسب (Market، Limit یا Stop).\n5. **محاسبه حجم بر پایه بودجه ریسک:** لحاظ کردن فاصله حد ضرر، اندازه قرارداد و کارمزد، و گرد کردن رو به پایین.\n6. **تنظیم سیاست اجرا و اعتبار زمانی:** انتخاب گزینه‌های مجاز نماد (FOK، IOC یا Return و تاریخ انقضا).\n7. **کنترل سه‌گانه پس از ارسال:** تطبیق مجزای سربرگ‌های **Orders**، **Deals** و **Positions** برای اطمینان از حجم واقعی باز و نبود سفارش معلق ناخواسته.\n\n### ۲. پرونده مطالعاتی جامع: مدیریت اجرای جزئی و اصلاح سفارش (GOLD-C)\n- **مشخصات پرونده:** قرارداد فرضی GOLD-C با اندازه ۱۰۰ اونس به ازای هر لات، گام حجم 0.01 لات، کارمزد رفت‌وبرگشت ۶ دلار به ازای هر لات، بودجه ریسک ۱۲ دلار، سطح ورود خرید محدود در 2395.00 و سطح حد ضرر در Bid = 2390.00.\n- **محاسبه حجم مجاز:**\n - زیان برنامه‌ریزی‌شده هر لات: (2395.00 - 2390.00) × 100 + 6 = 506 USD\n - حداکثر حجم مجاز: 12 ÷ 506 ≈ 0.0237 lot که پس از گرد کردن رو به پایین برابر **0.02 لات** است.\n- **سناریوی اجرای جزئی و سفارش مکمل:** سفارش Buy Limit به حجم **0.02 لات** در قیمت 2395.00 با سیاست IOC ثبت می‌شود. تنها 0.01 لات در 2395.00 اجرا شده و 0.01 لات باقیمانده لغو می‌گردد. چند دقیقه بعد، معامله‌گر سفارش جداگانه‌ای برای 0.01 لات دیگر ارسال می‌کند که در قیمت 2395.20 اجرا می‌شود.\n- **محاسبه میانگین موزون ورود و کل ریسک برنامه‌ریزی‌شده:**\n - حجم کل موقعیت باز: 0.01 + 0.01 = 0.02 lot\n - میانگین موزون قیمت ورود: ((0.01 × 2395.00) + (0.01 × 2395.20)) ÷ 0.02 = 2395.10\n - کل زیان برنامه‌ریزی‌شده تا حد ضرر 2390.00: (2395.10 - 2390.00) × (0.02 × 100) + (0.02 × 6) = 10.20 + 0.12 = 10.32 USD (همچنان زیر بودجه ۱۲ دلاری).",
+    "en": "This workshop connects all concepts of Module 2—from reading two-way quotes and choosing an order type to calculating volume, managing partial fills, and checking final account status—into an integrated case.\n\n### 1. Seven-Step Standard Procedure Before and After Order Submission\n1. Check account and server: Identify account type (Netting or Hedging) and active server name.\n2. Read symbol specifications: Check contract size, minimum volume, and volume step in the **Specification** section.\n3. Record reference quotes: Note exact Bid, Ask, and recording time before making a decision.\n4. Choose order type: Match the entry condition with the appropriate order (Market, Limit, or Stop).\n5. Calculate volume based on Risk Budget: Account for Stop Loss distance, contract size, and commission, and round down.\n6. Set execution policy and expiration: Choose symbol-permitted options (FOK, IOC, or Return and expiration date).\n7. Perform post-submission triple check: Reconcile the **Orders**, **Deals**, and **Positions** tabs separately to verify actual open volume and the absence of unwanted pending orders.\n\n### 2. Comprehensive Case Study: Managing Partial Execution and Order Adjustment (GOLD-C)\n- Case specifications: Hypothetical contract GOLD-C with 100 ounces per lot, 0.01 lot volume step, $6 round-trip commission per lot, $12 Risk Budget, Buy Limit entry level at 2395.00, and Stop Loss level at Bid = 2390.00.\n- Allowed volume calculation:\n - Planned loss per lot: (2395.00 - 2390.00) × 100 + 6 = 506 USD\n - Maximum allowed volume: 12 ÷ 506 ≈ 0.0237 lot, which after rounding down equals 0.02 lots.\n- Partial fill and follow-up order scenario: A Buy Limit order for 0.02 lots at 2395.00 is placed with the IOC policy. Only 0.01 lot is executed at 2395.00 and the remaining 0.01 lot is canceled. A few minutes later, the trader submits a separate order for another 0.01 lot, which executes at 2395.20.\n- Weighted average entry and total planned risk calculation:\n - Total open position volume: 0.01 + 0.01 = 0.02 lot\n - Weighted average entry price: ((0.01 × 2395.00) + (0.01 × 2395.20)) ÷ 0.02 = 2395.10\n - Total planned loss down to Stop Loss 2390.00: (2395.10 - 2390.00) × (0.02 × 100) + (0.02 × 6) = 10.20 + 0.12 = 10.32 USD (still below the $12 budget)."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
+    "fa": "در پرونده GOLD-C (اندازه قرارداد ۱۰۰ اونس، گام حجم 0.01 لات، کارمزد رفت‌وبرگشت ۶ دلار/لات، بودجه ریسک ۱۲ دلار، Buy Limit در 2395.00 و Stop Loss در Bid = 2390.00): زیان هر لات 506 USD و حجم مجاز گردشده به پایین **0.02 لات** (12 ÷ 506 ≈ 0.0237) است. پس از اجرای جزئی 0.01 لات در 2395.00 با سیاست IOC و اجرای 0.01 لات مکمل در 2395.20، حجم کل 0.02 lot، میانگین موزون ورود 2395.10 و کل زیان برنامه‌ریزی‌شده تا حد ضرر 2390.00 برابر 10.32 USD (10.20 + 0.12) می‌شود.",
+    "en": "In the GOLD-C case (100-ounce contract size, 0.01 lot volume step, $6/lot round-trip commission, $12 Risk Budget, Buy Limit at 2395.00, and Stop Loss at Bid = 2390.00): loss per lot is 506 USD and the rounded-down allowed volume is 0.02 lots (12 ÷ 506 ≈ 0.0237). After a partial fill of 0.01 lot at 2395.00 under IOC and a follow-up 0.01 lot fill at 2395.20, total volume is 0.02 lot, weighted average entry is 2395.10, and total planned loss to Stop Loss 2390.00 is 10.32 USD (10.20 + 0.12)."
   },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
+  "riskExample": {
+    "fa": "در پرونده GOLD-C با بودجه ریسک ۱۲ دلار و حد ضرر در Bid = 2390.00 (فاصله ۵ دلار از ورود 2395.00، اندازه قرارداد ۱۰۰ اونس و کارمزد ۶ دلار/لات)، حجم مجاز با گرد کردن رو به پایین **0.02 لات** است. با اجرای 0.01 لات در 2395.00 و 0.01 لات در 2395.20 (میانگین موزون 2395.10)، کل زیان برنامه‌ریزی‌شده تا حد ضرر 2390.00 برابر 10.32 USD است که همچنان زیر بودجه ۱۲ دلاری باقی می‌ماند.",
+    "en": "In the GOLD-C case with a $12 Risk Budget and Stop Loss at Bid = 2390.00 ($5 distance from 2395.00 entry, 100-ounce contract size, and $6/lot commission), rounded-down allowed volume is 0.02 lots. With 0.01 lot filled at 2395.00 and 0.01 lot filled at 2395.20 (weighted average 2395.10), total planned loss down to Stop Loss 2390.00 is 10.32 USD, which remains below the $12 budget."
   },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
   "summary": {
-    "fa": "STUB خلاصه MCFX-L02-C06.",
-    "en": "STUB summary for MCFX-L02-C06."
+    "fa": "با تسلط بر چرخه کامل سفارش‌گذاری، اجرای جزئی و کنترل ریسک خروج، بخش زیرساخت اجرایی دوره به پایان می‌رسد و دانشجو آماده ورود به **مرحله سوم (سواد چارت، ساختار بازار و تبدیل ایده تحلیلی به قاعده قابل آزمون**) خواهد بود.",
+    "en": "By mastering the full cycle of order placement, partial execution, and exit risk control, the execution infrastructure section of the course concludes and the student is ready to enter Module 3 (Chart Literacy, Market Structure, and Turning Analytical Ideas into Testable Rules)."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "در پرونده GOLD-C، وقتی بخش دوم سفارش (0.01 لات) در قیمت 2395.20 به جای 2395.00 اجرا شد، میانگین موزون ورود به 2395.10 و کل زیان برنامه‌ریزی‌شده تا حد ضرر 2390.00 به 10.32 USD تغییر کرد؛ چرا باید پس از اجرای جزئی و سفارش مکمل، مجموع حجم و کل ریسک را دوباره با حد ضرر بررسی کرد؟",
+    "en": "In the GOLD-C case, when the second part of the order (0.01 lot) executed at 2395.20 instead of 2395.00, the weighted average entry shifted to 2395.10 and total planned loss to Stop Loss 2390.00 became 10.32 USD; why must total volume and total risk against the Stop Loss be re-checked after a partial fill and a follow-up order?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "روال هفت‌مرحله‌ای پیش و پس از ارسال سفارش (از بررسی حساب و سرور تا تطبیق مجزای سربرگ‌های **Orders**، **Deals** و **Positions**) را اجرا می‌کنم.",
+      "en": "I execute the seven-step procedure before and after order submission (from checking account and server to reconciling the **Orders**, **Deals**, and **Positions** tabs separately)."
+    },
+    {
+      "fa": "در صورت اجرای جزئی و سفارش مکمل، حجم کل، میانگین موزون قیمت ورود و کل زیان برنامه‌ریزی‌شده تا حد ضرر را با در نظر گرفتن کارمزد بازمحاسبه می‌کنم.",
+      "en": "When a partial fill and follow-up order occur, I recalculate total volume, weighted average entry price, and total planned loss to the Stop Loss including commission."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L02-C06.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L02-C06 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, numeric risk-per-trade percentage cap, R:R floor, or standalone exercise prompt is present in MCFX-L02-C06; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

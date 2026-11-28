@@ -41,6 +41,7 @@ yarn-error.log*
 **/answer-key*.json
 **/ANSWER_KEY*
 *.answer-key.json
+content/v3/keys/
 
 # vercel
 .vercel

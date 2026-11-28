@@ -17,7 +17,7 @@ export default function L00Level() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-8 px-6 py-10 sm:px-8">
       <header className="space-y-3">
-        <p className="text-[10px] tracking-[0.18em] text-gold-soft uppercase">L00 · STUB</p>
+        <p className="text-[10px] tracking-[0.18em] text-gold-soft uppercase">L00</p>
         <h1 className="font-display text-4xl text-paper">
           {locale === "fa" ? "آمادگی" : "Readiness"}
         </h1>

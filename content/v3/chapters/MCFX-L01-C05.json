@@ -3,62 +3,75 @@
   "level": "L01",
   "order": 5,
   "title": {
-    "fa": "STUB — فصل 5 از L01",
-    "en": "STUB — L01 chapter 5"
+    "fa": "دفتر ثبت معاملات (ژورنال) و مرور عملکرد",
+    "en": "Trading Journal and Performance Review"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L01-C05 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L01-C05 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "ذهن انسان پس از بسته شدن معامله به‌طور طبیعی روایت‌های کوتاهی مانند «عجله کردم» یا «تحلیلم درست بود» می‌سازد. این جملات تا زمانی که به داده، زمان و شواهد مشخص متصل نشوند، برای اصلاح عملکرد کافی نیستند. دفتر ثبت معاملات (ژورنال) فاصله میان تصمیم، اجرا و نتیجه را قابل مشاهده و بررسی می‌کند.\n\n### ۱. تفاوت گزارش نرم‌افزار با دفتر ثبت معاملات\nگزارش رسمی پلتفرم معاملاتی نشان می‌دهد چه عملیاتی انجام شده است، اما دفتر ثبت معاملات مشخص می‌کند پیش از ورود چه قصدی داشته‌اید و پس از خروج چگونه نتیجه را ارزیابی کرده‌اید.\n\n| **پرسش کلیدی در مرور** | **منبع شواهد** |\n| --- | --- |\n| پیش از ورود چه تصمیمی داشتم؟ | برگه زمان‌دار پیش از ارسال سفارش |\n| دقیقاً چه چیزی اجرا شد؟ | سابقه سفارش‌ها و اجراهای حساب |\n| چرا از طرح اولیه فاصله گرفتم؟ | یادداشت زمان‌دار تغییر به همراه دلیل |\n| نتیجه خالص چه شد؟ | تطبیق قیمت اجرا، حجم و هزینه‌ها |\n| دفعه بعد چه چیزی تغییر می‌کند؟ | اقدام اصلاحی مشخص و قابل سنجش |\n\n**قانون طلایی ثبت:** پس از مشخص شدن نتیجه معامله، هرگز طرح اولیه را بازنویسی نکنید. اگر اطلاعاتی پیش از ورود ثبت نشده است، آن را با عنوان «بازسازی پس از معامله» اضافه کنید و به عنوان دلیل تصمیم قبلی معرفی نکنید. همچنین تصمیم به انجام ندادن معامله (مثلاً به دلیل کافی نبودن داده یا بیشتر بودن حداقل حجم از بودجه ریسک) نیز باید ثبت شود.\n\n### ۲. ساختار سه‌مرحله‌ای ثبت هر معامله\n- **پیش از ورود:** ثبت شناسه، تاریخ و ساعت با منطقه زمانی، نوع حساب (آزمایشی)، نماد، اندازه قرارداد، جهت معامله، قیمت مرجع، سطح خروج، هزینه‌ها، ارزش لحظه‌ای حساب (Equity)، بودجه ریسک، حجم مجاز و دلیل تمرین.\n- **هنگام اجرا:** تفکیک سفارش درخواستی (Order)**، اجرای ثبت‌شده (**Deal**) و وضعیت موقعیت (Position)**. اگر قیمت اجرای واقعی با قیمت مرجع تفاوت داشت (مثلاً ورود در 2401.00 به جای 2400.50 که ریسک را از ۱۵.۱۸ به ۱۶.۶۸ دلار می‌رساند)، هر دو عدد و علت تفاوت ثبت می‌شوند بدون آنکه عدد اولیه پاک شود.\n- **پس از خروج:** بررسی بسته شدن کامل حجم و نبود سفارش معلق، سپس محاسبه نتیجه خالص (سود/زیان قیمتی − هزینه‌ها) و تطبیق با تغییر موجودی حساب پس از کسر واریز و برداشت‌ها.\n\n### ۳. تعریف واحد مقایسه ($R$) و ارزیابی کیفیت اجرا\nدر این دفتر، **یک واحد ریسک اولیه** ($1R$) برابر با زیان برنامه‌ریزی‌شده همراه با هزینه بر اساس طرح ثبت‌شده پیش از ارسال سفارش است (نه سقف کل بودجه مجاز حساب).\n\n$$\\text{R Multiple} = \\frac{\\text{Net P/L}}{\\text{Initial Planned Risk}}$$\n\n**مثال:** اگر ریسک اولیه طرحی ۱۵.۱۸ دلار باشد و معامله با زیان خالص ۶.۱۸ دلار بسته شود، نتیجه برابر با $-0.41R$ است. اگر قیمت اجرای خروج ۱ دلار بدتر از حد تعیین‌شده باشد و زیان به ۱۸.۱۸ دلار برسد، نتیجه برابر با $-1.20R$ خواهد بود.\n\n#### تفکیک نتیجه مالی از کیفیت اجرا\n- **اجرای مطابق طرح + سود:** نتیجه مثبت، اما به تنهایی شاهد کافی برای برتری آماری روش نیست.\n- **اجرای مطابق طرح + زیان:** زیان می‌تواند با اجرای کاملاً درست رخ دهد.\n- **تخطی از طرح + سود:** سود خطا را پاک نمی‌کند؛ مثلاً ورود با حجم 0.30 لات به جای 0.03 لات حتی در صورت سوددهی، خطای ده‌برابر شدن حجم است و باید ثبت شود.\n- **تخطی از طرح + زیان:** اثر تخطی و علت آن جدا از نتیجه بازار بررسی می‌شود.\n\n### ۴. مرور منظم و تغییر یک متغیر در هر نوبت\nدر پایان هر دوره، به جای جملات کلی مانند «بی‌انضباط بودم»، رفتار دقیق و اقدام اصلاحی قابل سنجش ثبت می‌شود؛ مثلاً: «پیش از ارسال هر سفارش، حجم فرم را با برگه محاسبه تطبیق می‌دهم و با صدای بلند می‌خوانم». در هر دوره تمرینی تنها یک خطای اصلی برای اصلاح انتخاب می‌شود تا اثر آن قابل مشاهده باشد.",
+    "en": "After a trade closes, the human mind naturally constructs brief narratives such as \"I rushed\" or \"my analysis was right.\" Until these statements are anchored to specific data, timestamps, and evidence, they are insufficient for improving performance. The trading journal makes the gap between decision, execution, and outcome observable and reviewable.\n\n### 1. Difference Between Platform Reports and a Trading Journal\nThe official report of the trading platform shows what operations were executed, whereas the trading journal specifies what intention you had before entry and how you evaluated the outcome after exit.\n\n| Key Review Question | Source of Evidence |\n| --- | --- |\n| What decision did I have before entry? | Timestamped sheet prior to order submission |\n| What exactly was executed? | Account order and execution history |\n| Why did I deviate from the initial plan? | Timestamped change note along with the reason |\n| What was the net result? | Reconciliation of execution price, volume, and costs |\n| What changes next time? | Specific and measurable corrective action |\n\nGolden Rule of Logging: Once the outcome of a trade is known, never rewrite the initial plan. If information was not recorded prior to entry, add it under the label \"Post-Trade Reconstruction\" and do not present it as the reason for the prior decision. Likewise, a decision not to take a trade (for example, due to insufficient data or the minimum volume exceeding the Risk Budget) must also be recorded.\n\n### 2. Three-Stage Structure for Logging Each Trade\n- Before Entry: Record the ID, date and time with time zone, account type (Demo), symbol, contract size, trade direction, reference price, exit level, costs, account Equity, Risk Budget, allowed volume, and practice reason.\n- During Execution: Separate the requested order (**Order**), the recorded execution (Deal)**, and the position status (**Position**). If the actual execution price differed from the reference price (for example, entering at 2401.00 instead of 2400.50, increasing risk from $15.18 to $16.68), both numbers and the reason for the difference are recorded without erasing the initial figure.\n- After Exit: Verify full volume closure and the absence of pending orders, then calculate the net result (price profit/loss − costs) and reconcile it with the change in account balance after deducting deposits and withdrawals.\n\n### 3. Defining the Unit of Comparison ($R$) and Evaluating Execution Quality\nIn this journal, one unit of initial risk ($1R$) equals the planned loss including costs based on the plan recorded prior to order submission (not the total allowed Risk Budget of the account).\n\n$$\\text{R Multiple} = \\frac{\\text{Net P/L}}{\\text{Initial Planned Risk}}$$\n\nExample: If a plan's initial risk is $15.18 and the trade closes with a net loss of $6.18, the result equals $-0.41R$. If the exit execution price is $1 worse than the specified level and the loss reaches $18.18, the result will be $-1.20R$.\n\n#### Separating Financial Outcome from Execution Quality\n- On-Plan Execution + Profit: A positive result, but by itself not sufficient evidence of statistical edge.\n- On-Plan Execution + Loss: A loss can occur with completely proper execution.\n- Plan Violation + Profit: Profit does not erase an error; for instance, entering with 0.30 lots instead of 0.03 lots, even if profitable, is a tenfold volume error and must be logged.\n- Plan Violation + Loss: The impact of the violation and its cause are examined separately from the market outcome.\n\n### 4. Periodic Review and Changing One Variable at a Time\nAt the end of each period, instead of vague statements like \"I was undisciplined,\" record the exact behavior and a measurable corrective action—for example: \"Before submitting any order, I match the form volume with the calculation sheet and read it aloud.\" In each practice period, only one primary error is selected for correction so its effect remains observable."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
+    "fa": "اگر ریسک اولیه طرحی بر اساس برگه پیش از ورود برابر با ۱۵.۱۸ دلار باشد و معامله با زیان خالص ۶.۱۸ دلار بسته شود، ضریب $R$ برابر است با −6.18 ÷ 15.18 ≈ −0.41R. اگر قیمت اجرای خروج ۱ دلار بدتر از حد تعیین‌شده باشد و زیان خالص به ۱۸.۱۸ دلار برسد، نتیجه برابر با −18.18 ÷ 15.18 ≈ −1.20R خواهد بود.",
+    "en": "If a plan's initial risk based on the pre-entry sheet is $15.18 and the trade closes with a net loss of $6.18, the $R$ multiple is −6.18 ÷ 15.18 ≈ −0.41R. If the exit execution price is $1 worse than the specified level and the net loss reaches $18.18, the result is −18.18 ÷ 15.18 ≈ −1.20R."
+  },
+  "riskExample": {
+    "fa": "**یک واحد ریسک اولیه** ($1R$) برابر با زیان برنامه‌ریزی‌شده همراه با هزینه بر اساس طرح ثبت‌شده پیش از ارسال سفارش است (نه سقف کل بودجه مجاز حساب). در مثال فصل، ریسک اولیه طرح ۱۵.۱۸ دلار است و ورود واقعی در 2401.00 به جای 2400.50 ریسک را از ۱۵.۱۸ به ۱۶.۶۸ دلار افزایش می‌دهد؛ همچنین عدم ورود به معامله زمانی که حداقل حجم از بودجه ریسک بیشتر است باید در ژورنال ثبت شود.",
+    "en": "One unit of initial risk ($1R$) equals the planned loss including costs based on the plan recorded before order submission (not the account's total allowed Risk Budget). In the chapter's example, the plan's initial risk is $15.18 and actual entry at 2401.00 instead of 2400.50 raises risk from $15.18 to $16.68; likewise, refraining from entering a trade when the minimum volume exceeds the Risk Budget must be logged in the journal."
   },
   "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
+    "fa": "بازنویسی طرح اولیه پس از مشخص شدن نتیجه معامله، یا نادیده گرفتن خطاهایی مانند ورود با حجم 0.30 لات به جای 0.03 لات صرفاً به این دلیل که معامله با سود بسته شده است.",
+    "en": "Rewriting the initial plan after the trade outcome is known, or ignoring errors such as entering with 0.30 lots instead of 0.03 lots simply because the trade closed in profit."
   },
   "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+    "fa": "هرگز طرح اولیه را پس از نتیجه بازنویسی نکنید (موارد ثبت‌نشده را فقط با برچسب «بازسازی پس از معامله» اضافه کنید) و نتیجه مالی را از کیفیت اجرا جدا سازید: ورود با 0.30 لات به جای 0.03 لات حتی در صورت سوددهی یک خطای ده‌برابر شدن حجم است و باید ثبت شود.",
+    "en": "Never rewrite the initial plan after the outcome (add unrecorded details only under the label \"Post-Trade Reconstruction\") and separate financial outcome from execution quality: entering with 0.30 lots instead of 0.03 lots is a tenfold volume error even when profitable and must be logged."
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "با بودجه مجاز ۲۵ دلار، ریسک اولیه طرح ۱۲ دلار و سود خالص ۱۸ دلار، نتیجه بر حسب $R$ چقدر است؟",
+        "en": "With an allowed Risk Budget of $25, an initial planned risk of $12, and a net profit of $18, what is the result in terms of $R$?"
       },
       "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
+        "fa": "برابر $+1.5R$ (18 ÷ 12). تقسیم بر ۲۵ دلار نادرست است زیرا ۲۵ دلار سقف بودجه بوده و ریسک برنامه‌ریزی‌شده همان معامله ۱۲ دلار ثبت شده است.",
+        "en": "Equal to $+1.5R$ (18 ÷ 12). Dividing by $25 is incorrect because $25 was the budget ceiling and the planned risk registered for that specific trade was $12."
+      }
+    },
+    {
+      "prompt": {
+        "fa": "موجودی آغاز دوره ۱٬۰۰۰ دلار، سود قیمتی معاملات بسته‌شده ۲۴ دلار، هزینه‌ها ۴ دلار، واریز ۱۰۰ دلار و برداشت ۵۰ دلار است. سود خالص معاملات و موجودی پایان دوره چقدر است؟",
+        "en": "Starting balance for the period is $1,000, gross price profit of closed trades is $24, costs are $4, deposits are $100, and withdrawals are $50. What are the net trading profit and the ending balance?"
+      },
+      "selfCheck": {
+        "fa": "سود خالص معاملات برابر ۲۰ دلار (24 − 4) و موجودی پایان دوره برابر ۱٬۰۷۰ دلار (1000 + 20 + 100 − 50) است.",
+        "en": "Net trading profit is $20 (24 − 4) and ending balance is $1,070 (1000 + 20 + 100 − 50)."
       }
     }
   ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L01-C05.",
-    "en": "STUB summary for MCFX-L01-C05."
-  },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا مبنای محاسبه ضریب $R$ زیان برنامه‌ریزی‌شده همان طرح ثبت‌شده پیش از ارسال سفارش است نه سقف کل بودجه مجاز حساب، و چرا سودآور شدن یک معامله با حجم 0.30 لات به جای 0.03 لات خطای اجرایی آن را پاک نمی‌کند؟",
+    "en": "Why is the $R$ multiple calculated using the planned risk of the specific pre-order plan rather than the account's total allowed Risk Budget, and why does a trade turning profitable with 0.30 lots instead of 0.03 lots not erase its execution error?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "بدون بازنویسی طرح اولیه پس از معامله، هر معامله را در سه مرحله (پیش از ورود، هنگام اجرا و پس از خروج) با تفکیک **Order**، **Deal** و **Position** ثبت می‌کنم.",
+      "en": "Without rewriting the initial plan post-trade, I log every trade across three stages (Before Entry, During Execution, After Exit) while distinguishing **Order**, **Deal**, and **Position**."
+    },
+    {
+      "fa": "ضریب $R$ را از تقسیم سود یا زیان خالص بر ریسک اولیه برنامه‌ریزی‌شده همان معامله محاسبه می‌کنم و نتیجه مالی را از کیفیت اجرا جدا می‌سازم.",
+      "en": "I calculate the $R$ multiple by dividing net P/L by that trade's initial planned risk and separate financial outcome from execution quality."
+    },
+    {
+      "fa": "در مرور دوره‌ای به جای کلی‌گویی، تنها یک خطای اصلی را با یک اقدام اصلاحی مشخص و قابل سنجش انتخاب می‌کنم.",
+      "en": "During periodic review, instead of vague remarks, I select only one primary error with a specific, measurable corrective action."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L01-C05.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L01-C05 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block or standalone summary section is present in MCFX-L01-C05; objectives and summary omitted.",
+    "NOT IN SOURCES: No chapter-specific risk-per-trade percentage cap or R:R ratio floor is stated in MCFX-L01-C05."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

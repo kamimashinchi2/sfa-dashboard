@@ -1,25 +1,41 @@
 {
   "level": "L05",
   "dailyTask": {
-    "fa": "STUB کار روزانه بررسی بین‌بازاری. آنچه خواندید را ثبت کنید. سفارش نفرستید.",
-    "en": "STUB daily task for Cross-asset check. Record what you studied. Do not send an order."
+    "fa": "از دوشنبه تا جمعه (حداقل ۳ روز معاملاتی)، چرخه سه‌مرحله‌ای معامله‌گری (پیش از معامله، هنگام اجرا و پس از معامله)، روابط بین‌بازاری (بازده اسمی و واقعی، DXY و طلا)، چک‌لیست پیش از ورود، مدیریت تغییرات مشروط در برابر هیجانی، ثبت نمونه‌ها (از جمله نمونه‌های ارزی، طلا یا BTCUSDT در صورت استفاده در ثبت نمونه‌ها) و بازبینی اصلاحی تک‌متغیره را اجرا و در دفتر ثبت معاملات / پروژه فرایند مستند کنید.",
+    "en": "From Monday to Friday (at least 3 trading days), execute and document in your trading journal / process project the three-stage trading process (pre-trade, at-execution, and post-trade), intermarket relationships (nominal and real yields, DXY, and gold), pre-entry checklist, conditional versus emotional change management, sample logging (including currency pairs, gold, or BTCUSDT where used in logging samples), and single-variable corrective review."
   },
   "groundingChapters": [
     "MCFX-L05-C01",
-    "MCFX-L05-C02"
+    "MCFX-L05-C02",
+    "MCFX-L05-C03",
+    "MCFX-L05-C04",
+    "MCFX-L05-C05",
+    "MCFX-L05-C06"
   ],
   "checklist": [
     {
-      "fa": "یادداشت فصل را نام می‌برد.",
-      "en": "The note names the chapter."
+      "fa": "بازده اسمی و واقعی (Real Yield = بازده اسمی − انتظارات تورمی)، همبستگی با طلا و DXY و احتمال تغییر همبستگی در بحران‌های نقدینگی، و سه بخش ژورنال (پیش از معامله، هنگام اجرا و بازبینی پس از خروج) ثبت شده باشد.",
+      "en": "Nominal and real yields (Real Yield = nominal yield − inflation expectations), correlation with gold and DXY and potential correlation shifts during liquidity crises, and the three journal sections (pre-trade, at-execution, and post-exit review) are recorded."
+    },
+    {
+      "fa": "نام فصل مرجع و قاعده درصد ریسک، حد زیان یا خروج و نسبت R:R به‌کاررفته ذکر شده باشد—به‌تفکیک هر فصل همان‌طور که در منابع آمده است: در MCFX-L05-C04 «ریسک مجاز استاندارد: ۲٪ در هر معامله» (و در تمرین آن فصل ۱.۵٪ ریسک مجاز، حد زیان در پشت سطح ساختاری معتبر، نسبت ریسک به ریوارد پتانسیل حداقل ۱ به ۲، سقف ریسک روزانه، و تغییرات مشروط از پیش‌نوشته‌شده مانند انتقال به نقطه ورود در 1.5R در برابر گشاد کردن هیجانی حد زیان یا مارتینگل)؛ در MCFX-L05-C03 تغییر هم‌زمان چند متغیر از جمله «حد خروج» و «حجم» ممنوع و تدوین «بودجه ریسک» و جدول حداقل ۲۰ نمونه با گزارش شواهد مخالف الزامی است؛ در MCFX-L05-C05 میانگین زیان در تمرین ماهانه -1R و -1.2R، تغییر هم‌زمان حد زیان با سایر متغیرها ممنوع و حجم نمونه ساختاری ۳۰ تا ۵۰ معامله مطرح است؛ در MCFX-L05-C06 تعیین بودجه ریسک، حد زیان و حد سود و حداقل ۲۰ نمونه در پروژه مطرح است و ارقام ۱٪ در هر معامله و حداکثر ۳٪ مواجهه شناور فقط به‌صورت مثال (مثلاً) آمده‌اند، نه به‌عنوان سقف الزامی آن فصل؛ سقف ریسک فعال روزانه همان حدی است که دانشجو از پیش اعلام کرده (عدد پیش‌فرض در فصل نیامده) و در نرخ پایبندی هفتگی C04، بازه ۷۵٪ تا ۸۹٪ کاهش ۲۵٪ حجم هفته بعد و کمتر از ۷۵٪ توقف ۳ روزه معاملات زنده را به‌دنبال دارد؛ و در MCFX-L05-C01 و MCFX-L05-C02 درصد ریسک ثابت یا نسبت R:R نیامده است—همراه با توضیح اینکه چرا این انتخاب با وضعیت بازار (رونددار، رنج، پرنوسان/خبری، بحران نقدینگی یا جلسات آسیا/لندن/نیویورک) و ذهنیت تفکیک خطای فرایندی از عدم قطعیت بازار، پرهیز از تقویت عادت غلط در «خارج از قانون + سودده»، پرهیز از خطای حجم نمونه کوچک، اصلاح تک‌متغیره با اقدام SMART و ثبت شواهد مخالف هم‌خوانی دارد.",
+      "en": "The reference chapter and applied risk percentage, stop/exit rule, and R:R ratio are named—per chapter as stated in the sources: in MCFX-L05-C04 \"standard permitted risk: 2% per trade\" (and in that chapter's exercise 1.5% permitted risk, Stop Loss behind a valid structural level, potential risk-to-reward ratio of at least 1 to 2, daily risk cap, and pre-written conditional changes such as moving to Break-Even at 1.5R versus emotionally widening Stop Loss or martingale); in MCFX-L05-C03 changing multiple variables including \"exit limit\" and \"volume\" at once is prohibited and setting a \"Risk Budget\" plus a table of at least 20 samples with a contradicting evidence report is required; in MCFX-L05-C05 average loss in the monthly exercise is -1R and -1.2R, changing Stop Loss simultaneously with other variables is prohibited, and a structural sample size of 30 to 50 trades is noted; in MCFX-L05-C06 setting Risk Budget, Stop Loss, and Take Profit and at least 20 samples in the project is noted, and the 1% per-trade and maximum 3% aggregate floating-risk figures appear only as examples (\"for example\"), not as a mandatory cap for that chapter; the daily active-risk cap is the limit the student has pre-stated (no default number is given in the chapter), and under C04's weekly Compliance Rate a 75–89% band cuts next week's volume by 25% and a rate below 75% pauses live trading for 3 days; and MCFX-L05-C01 and MCFX-L05-C02 state no fixed risk percentage or R:R ratio—along with why that choice fits the market situation (trending, ranging, volatile/news, liquidity crisis, or Asian/London/New York sessions) and a mindset of separating process error from market uncertainty, avoiding reinforcing bad habits in \"off-rule + profitable,\" avoiding the Small Sample Size Fallacy, single-variable SMART adjustment, and logging contradicting evidence."
+    },
+    {
+      "fa": "چک‌لیست پیش از سفارش (شامل نماد، تایم‌فریم مرجع، سناریوی اصلی و جایگزین، شرط فعال‌سازی، نقطه ابطال، بودجه ریسک، هزینه اجرا و همبستگی با معاملات باز و نیز موارد چک‌لیست ده‌موردی فصل چهارم)، قیمت درخواستی و اجراشده، لغزش ( Executed Price - Requested Price )، دسته‌بندی پنج‌گانه هفتگی (شامل عدم معامله به دلیل نبود شرط) و نرخ پایبندی هفتگی (Compliance Rate) ثبت شده باشد.",
+      "en": "Pre-order checklist items (including symbol, reference timeframe, base and alternative scenarios, activation condition, invalidation point, Risk Budget, execution cost, and correlation with open trades, as well as the Chapter 4 ten-item checklist), requested and executed prices, slippage ( Executed Price - Requested Price ), the weekly five-category classification (including no trade due to lack of setup), and weekly Compliance Rate are recorded."
+    },
+    {
+      "fa": "پروژه جمع‌بندی فرایند (شامل تعریف دامنه، طبقه‌بندی وضعیت بازار، سناریوی اصلی و جایگزین، بودجه ریسک، جدول حداقل ۲۰ نمونه معاملاتی بدون حذف موارد ناموفق و گزارش شواهد مخالف) و اصل اصلاح تک‌متغیره با اقدام SMART ثبت شده باشد.",
+      "en": "The process capstone project (including scope definition, market state classification, base and alternative scenarios, Risk Budget, a table of at least 20 trade samples without deleting unsuccessful cases, and contradicting evidence report) and the single-variable adjustment principle with a SMART action are recorded."
     }
   ],
   "fridayPlanRequired": false,
   "riskDrill": {
-    "fa": "یک بودجه آموزشی ۱٪ روی equity کاغذی بنویسید.",
-    "en": "Write one illustrative 1% budget on paper equity."
+    "fa": "تمرین عددی بر پایه فصل چهارم و فصل پنجم: (۱) در حساب $10,000 با ریسک مجاز استاندارد ۲٪، در ۳ زیان متوالی با ریسک ثابت ۲٪ ($200، $196 و $192) افت حساب به $588 (5.88%) و با رفتار مارتینگل ۲٪، ۴٪ و ۸٪ ($200، $392 و $752.64) افت حساب به $1,344.64 (13.45%) می‌رسد؛ و در تمرین $5,000 با ریسک ۱.۵٪ ($75) روی EURUSD (ورود 1.0800، حد زیان 1.0770 معادل ۳۰ پیپ، $10/پیپ)، حجم اولیه 0.25 لات است و انتقال هیجانی حد زیان به 1.0760 (۴۰ پیپ) زیان را به $100 (+$25 اضافه زیان) می‌رساند. (۲) در کارنامه ماهانه ۴۰ معامله فصل پنجم (۳۰ معامله طبق طرح: ۲۰ برنده با میانگین +2R و ۱۰ بازنده با میانگین -1R؛ ۱۰ معامله خارج از طرح: ۳ برنده با میانگین +1.5R و ۷ بازنده با میانگین -1.2R)، بازده کل +26.1R (+30.0R سود سیستم و -3.9R اثر بی‌نظمی) و امید ریاضی (EV) سیستم اصیل +1.001R ((0.667 × 2R) - (0.333 × 1R)) است.",
+    "en": "Numeric drill based on Chapter 4 and Chapter 5: (1) on a $10,000 account with 2% standard permitted risk, across 3 consecutive losses with fixed 2% risk ($200, $196, and $192) drawdown reaches $588 (5.88%), whereas with martingale at 2%, 4%, and 8% ($200, $392, and $752.64) drawdown reaches $1,344.64 (13.45%); and in the $5,000 exercise at 1.5% risk ($75) on EURUSD (entry 1.0800, Stop Loss 1.0770 or 30 pips, $10/pip), initial volume is 0.25 lots and emotionally moving Stop Loss to 1.0760 (40 pips) raises loss to $100 (+$25 extra loss). (2) In the Chapter 5 40-trade monthly record (30 on-plan trades: 20 wins averaging +2R and 10 losses averaging -1R; 10 off-strategy trades: 3 wins averaging +1.5R and 7 losses averaging -1.2R), total return is +26.1R (+30.0R system profit and -3.9R indiscipline impact) and the core system's Expected Value (EV) is +1.001R ((0.667 × 2R) - (0.333 × 1R))."
   },
   "gaps": [
-    "STUB"
+    "NOT IN SOURCES: Chapters MCFX-L05-C01 through MCFX-L05-C06 do not state a single uniform academy-wide risk cap. MCFX-L05-C04 states a 2% per-trade standard in its worked example and 1.5% in its exercise, a checklist item of at least 1:2 potential R:R, a student-prestated daily active-risk cap (no default number), and weekly compliance pauses (75–89% cut next week's volume 25%; below 75% pause live trading for 3 days). MCFX-L05-C06's 1% per-trade and 3% aggregate floating-risk figures are illustrative only (introduced with «مثلاً»)."
   ]
 }

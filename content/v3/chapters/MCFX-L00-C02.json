@@ -3,62 +3,38 @@
   "level": "L00",
   "order": 2,
   "title": {
-    "fa": "STUB — فصل 2 از L00",
-    "en": "STUB — L00 chapter 2"
+    "fa": "نقشه بازارهای مالی و جایگاه هر ابزار",
+    "en": "Map of Financial Markets and the Place of Each Instrument"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L00-C02 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L00-C02 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "بازار مالی یک تابلوی واحد با قوانین یکسان نیست؛ بلکه مجموعه‌ای از بازارهای به‌هم‌پیوسته است که هر یک دارایی پایه، شیوه قیمت‌گذاری، ساعت فعالیت و ساختار تسویه متفاوتی دارند.\n\n### ۱. گروه‌های اصلی دارایی در بازارهای مالی\n- **بازار ارز (Forex):** مبادله نرخ برابری یک ارز در برابر ارز دیگر (مانند EUR/USD). این بازار عمدتاً به‌صورت خارج از بورس (OTC) و در شبکه بانک‌ها و کارگزاران فعال است.\n- **سهام و شاخص‌های سهام:** سهام بیانگر مالکیت بخشی از یک شرکت است، در حالی که شاخص‌ها (مانند US30 یا GER40) میانگین وزنی عملکرد مجموعه‌ای از شرکت‌ها را نمایش می‌دهند.\n- **اوراق بدهی و نرخ بهره:** اوراق خزانه و دولتی که بازده آن‌ها مستقیماً بازتاب‌دهنده انتظارات تورمی و سیاست‌های بانک مرکزی است.\n- **کالاها (Commodities):** دارایی‌های فیزیکی مانند طلا (XAU/USD)، نقره و نفت که هم در بازار نقدی و هم در قراردادهای آتی معامله می‌شوند.\n- **دارایی‌های دیجیتال:** شبکه‌های مبتنی بر دفترکل توزیع‌شده که ساختار تسویه و نوسان خاص خود را دارند.\n\n### ۲. تفاوت ساختار متمرکز (بورس) و خارج از بورس (OTC)\n\n| **ویژگی** | **بازار متمرکز (Exchange)** | **بازار خارج از بورس (OTC)** |\n| --- | --- | --- |\n| **محل تطبیق سفارش** | دفتر سفارش مرکزی واحد | شبکه کارگزاران و تأمین‌کنندگان نقدینگی |\n| **شفافیت عمق بازار** | حجم کل سفارش‌های ثبت‌شده قابل مشاهده است | عمق بازار محدود به نقدینگی همان کارگزار است |\n| **یکسان بودن مشخصات قرارداد** | استانداردشده برای همه معامله‌گران | وابسته به مشخصات قرارداد هر کارگزار |",
+    "en": "The financial market is not a single board with uniform rules; rather, it is a set of interconnected markets, each with its own underlying asset, pricing method, operating hours, and settlement structure.\n\n### 1. Major Asset Classes in Financial Markets\n- Foreign Exchange Market (**Forex**): Exchanging the parity rate of one currency against another (such as EUR/USD). This market operates primarily over-the-counter (**OTC**) across a network of banks and brokers.\n- Equities and Equity Indices: Equities represent ownership of a share in a company, whereas indices (such as US30 or GER40) display the weighted average performance of a group of companies.\n- Debt Securities and Interest Rates: Treasury and government bonds whose yields directly reflect inflation expectations and central bank policies.\n- Commodities: Physical assets such as gold (XAU/USD), silver, and oil that are traded both in the spot market and in futures contracts.\n- Digital Assets: Distributed-ledger-based networks that have their own specific settlement structure and volatility.\n\n### 2. Differences Between Centralized (**Exchange**) and Over-the-Counter (OTC)** Structures\n\n| Feature | Centralized Market (**Exchange**) | Over-the-Counter Market (OTC)** |\n| --- | --- | --- |\n| Order matching venue | Single central order book | Network of brokers and liquidity providers |\n| Market depth transparency | Total volume of registered orders is visible | Market depth is limited to that broker's liquidity |\n| Uniformity of contract specifications | Standardized for all traders | Dependent on each broker's contract specifications |"
   },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
   "summary": {
-    "fa": "STUB خلاصه MCFX-L00-C02.",
-    "en": "STUB summary for MCFX-L00-C02."
+    "fa": "پیش از تحلیل هر نماد در پلتفرم معاملاتی، باید مشخصات قرارداد آن را در بخش Specification بررسی کنید تا بدانید با دارایی نقدی، قرارداد آتی یا قرارداد مابه‌تفاوت (CFD) طرف هستید.",
+    "en": "Before analyzing any symbol on a trading platform, you must check its contract specifications in the Specification section so you know whether you are dealing with a spot asset, a futures contract, or a Contract for Difference (CFD)."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا در یک **بازار خارج از بورس (OTC)** بررسی بخش Specification هر نماد پیش از تحلیل ضروری است، در حالی که در یک **بازار متمرکز (Exchange)** مشخصات قرارداد برای همه یکسان است؟",
+    "en": "Why is checking the Specification section of each symbol before analysis essential in an over-the-counter (**OTC**) market, whereas in a centralized market (Exchange)** contract specifications are identical for everyone?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "پنج گروه اصلی دارایی در بازارهای مالی (ارز، سهام و شاخص‌ها، اوراق بدهی، کالاها و دارایی‌های دیجیتال) و **ویژگی** پایه هر یک را تشخیص می‌دهم.",
+      "en": "I can identify the five major asset classes in financial markets (Forex, equities and indices, debt securities, commodities, and digital assets) and the basic feature of each."
+    },
+    {
+      "fa": "تفاوت **بازار متمرکز (Exchange)** و خارج از بورس (OTC) را از نظر **محل تطبیق سفارش**، **شفافیت عمق بازار** و **یکسان بودن مشخصات قرارداد** توضیح می‌دهم.",
+      "en": "I can explain the differences between centralized (**Exchange**) and over-the-counter (OTC)** markets in terms of order matching venue, market depth transparency, and contract specification uniformity."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L00-C02.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L00-C02 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block in MCFX-L00-C02; objectives omitted.",
+    "NOT IN SOURCES: No exercise prompt under section 3 (جمع‌بندی و تمرین) in MCFX-L00-C02; exercises omitted.",
+    "NOT IN SOURCES: No chapter-specific risk-per-trade percentage cap, Stop Loss rule, or R:R rule in MCFX-L00-C02; riskExample omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

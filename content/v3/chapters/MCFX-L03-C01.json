@@ -3,62 +3,32 @@
   "level": "L03",
   "order": 1,
   "title": {
-    "fa": "STUB — فصل 1 از L03",
-    "en": "STUB — L03 chapter 1"
+    "fa": "خواندن نمودار و ساختار کندل‌های ژاپنی",
+    "en": "Reading Charts and Japanese Candlestick Structure"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L03-C01 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L03-C01 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L03-C01.",
-    "en": "STUB summary for MCFX-L03-C01."
+    "fa": "نمودار نمایش دیداری تغییرات قیمت در طول زمان است. پیش از تشخیص هر الگویی، باید داده‌های خام هر بازه زمانی را بدون سوگیری بخوانیم.\n\n### ۱. چهار داده کلیدی هر کندل (OHLC)\n- **Open:** قیمت آغاز بازه زمانی.\n- **High:** بالاترین قیمت ثبت‌شده در همان بازه.\n- **Low:** پایین‌ترین قیمت ثبت‌شده در همان بازه.\n- **Close:** قیمت پایانی بازه زمانی.\n\n### ۲. اندازه بدنه، سایه‌ها و محدودیت دیداری\n- **بدنه (Body):** قدر مطلق اختلاف Close و Open؛ نشان‌دهنده جابه‌جایی خالص قیمت از آغاز تا پایان کندل.\n- **دامنه کل (Range):** اختلاف High و Low. نسبت بدنه به کل دامنه معیار بی‌طرفانه‌تری برای مقایسه قدرت حرکت کندل‌ها نسبت به ظاهر بصری و مقیاس بزرگ‌نمایی نمودار است.\n\nیک کندل منفرد ترتیب حرکت قیمت در درون بازه (مثلاً اینکه ابتدا سقف ثبت شده یا کف) را فاش نمی‌کند و به تنهایی تضمین‌کننده جهت کندل بعدی نیست.",
+    "en": "A chart is a visual representation of price changes over time. Before identifying any pattern, we must read the raw data of each timeframe without bias.\n\n### 1. Four Key Data Points of Every Candle (OHLC)\n- **Open**: The opening price of the time period.\n- **High**: The highest price recorded during that period.\n- **Low**: The lowest price recorded during that period.\n- **Close**: The closing price of the time period.\n\n### 2. Body Size, Shadows, and Visual Limitations\n- Body: The absolute difference between **Close** and **Open**; it indicates net price displacement from the start to the end of the candle.\n- Total Range: The difference between **High** and **Low**. The ratio of Body to total Range is a more objective measure for comparing candle movement strength than visual appearance and chart zoom scale.\n\nA single candle does not reveal the sequence of price movement within the period (for example, whether the high or the low was recorded first) and does not by itself guarantee the direction of the next candle."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا نسبت بدنه (Body) به دامنه کل (Range) معیار بی‌طرفانه‌تری برای مقایسه قدرت حرکت کندل‌ها نسبت به ظاهر بصری و بزرگ‌نمایی نمودار است، و یک کندل منفرد چه اطلاعاتی را درباره درون بازه زمانی آشکار نمی‌کند؟",
+    "en": "Why is the ratio of Body to total Range a more objective measure for comparing candle movement strength than visual appearance and chart zoom, and what information within a timeframe does a single candle not reveal?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "چهار داده کلیدی هر کندل (Open، High، Low و Close) و تعریف بدنه (Body) و دامنه کل (Range) را بیان می‌کنم.",
+      "en": "I state the four key data points of each candle (**Open**, **High**, **Low**, and **Close**) and define Body and total Range."
+    },
+    {
+      "fa": "محدودیت یک کندل منفرد را در نشان ندادن ترتیب حرکت قیمت درون بازه و تضمین نکردن جهت کندل بعدی توضیح می‌دهم.",
+      "en": "I explain the limitation of a single candle in not showing the sequence of price movement within the period and not guaranteeing the next candle's direction."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L03-C01.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L03-C01 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L03-C01; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

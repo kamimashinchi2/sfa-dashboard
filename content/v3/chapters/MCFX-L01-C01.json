@@ -3,62 +3,32 @@
   "level": "L01",
   "order": 1,
   "title": {
-    "fa": "STUB — فصل 1 از L01",
-    "en": "STUB — L01 chapter 1"
+    "fa": "ساختار بازار FX، کارگزار و قراردادهای معاملاتی",
+    "en": "FX Market Structure, Broker, and Trading Contracts"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L01-C01 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L01-C01 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L01-C01.",
-    "en": "STUB summary for MCFX-L01-C01."
+    "fa": "پس از تسلط بر زبان پایه بازار و حساب معامله‌گری در سطح صفر، اکنون وارد نخستین گام عملی می‌شویم: شناخت کارگزار، حساب معاملاتی و مشخصات قراردادی که قرار است روی آن تمرین کنیم.\n\n### ۱. تفاوت پلتفرم معاملاتی، کارگزار و سرور\n- **پلتفرم معاملاتی (مانند MetaTrader 5):** نرم‌افزاری است که نمودارها را نمایش می‌دهد و دستورهای شما را منتقل می‌کند.\n- **کارگزار (Broker):** نهاد واسطه‌ای است که حساب شما نزد آن نگهداری می‌شود و طرف قرارداد یا مجری سفارش‌های شماست.\n- **سرور (Server):** زیرساخت فنی مشخصی است که اطلاعات قیمتی و سفارش‌های حساب آزمایشی یا واقعی شما روی آن پردازش می‌شود.\n\n### ۲. بررسی اعتبار و مشخصات قرارداد (**Specification**)\nپیش از ثبت هر سفارش، باید در پنجره **Market Watch** روی نماد کلیک‌راست کرده و بخش **Specification** را مطالعه کنید تا موارد زیر شفاف شوند:\n- **اندازه قرارداد (Contract Size):** مثلاً ۱۰۰ اونس به ازای هر ۱ لات طلا، یا ۱۰۰٬۰۰۰ واحد ارز پایه در جفت‌ارزها.\n- **حداقل حجم و گام تغییر حجم (Minimum Volume & Volume Step):** مثلاً حداقل 0.01 لات با گام تغییر 0.01.\n- **نوع اجرا (Execution):** اجرای بازار (Market Execution) یا اجرای فوری (Instant Execution).",
+    "en": "After mastering the basic language of the market and the trading account in Level 0, we now take the first practical step: understanding the broker, the trading account, and the specifications of the contract on which we will practice.\n\n### 1. Differences Between Trading Platform, Broker, and Server\n- Trading Platform (such as **MetaTrader 5)**: The software that displays charts and transmits your instructions.\n- Broker: The intermediary entity with which your account is held and which acts as the counterparty or executor of your orders.\n- Server: The specific technical infrastructure on which the price data and orders of your demo or live account are processed.\n\n### 2. Checking Validity and Contract **Specification**s (Specification)**\nBefore placing any order, you must right-click the symbol in the **Market Watch** window and examine the **Specification** section so that the following items are clear:\n- Contract Size: For example, 100 ounces per 1 lot of gold, or 100,000 units of the base currency in currency pairs.\n- **Minimum Volume** & Volume Step: For example, a minimum of 0.01 lot with a volume step of 0.01.\n- Execution Type: Market Execution or Instant Execution."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا تفکیک نقش پلتفرم معاملاتی (مانند MetaTrader 5)، کارگزار (Broker) و سرور (Server)، و بررسی پنجره **Specification** هر نماد پیش از ثبت سفارش ضروری است؟",
+    "en": "Why is separating the roles of the trading platform (such as **MetaTrader 5)**, Broker, and Server, as well as checking each symbol's **Specification** window before placing an order, essential?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "تفاوت نقش پلتفرم معاملاتی (MetaTrader 5)، کارگزار (Broker) و سرور (Server) را به درستی توضیح می‌دهم.",
+      "en": "I can accurately explain the distinct roles of the trading platform (**MetaTrader 5)**, Broker, and Server."
+    },
+    {
+      "fa": "پیش از ثبت سفارش، اندازه قرارداد (Contract Size)، حداقل حجم و گام تغییر حجم (Minimum Volume & Volume Step) و نوع اجرا (Execution) را از پنجره **Specification** در **Market Watch** استخراج می‌کنم.",
+      "en": "Before placing an order, I extract Contract Size, **Minimum Volume** & Volume Step, and Execution type from the **Specification** window in **Market Watch**."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L01-C01.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L01-C01 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk rule, exercise, or summary section is present in MCFX-L01-C01; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

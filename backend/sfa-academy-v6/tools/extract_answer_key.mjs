@@ -2,7 +2,7 @@
 // Read-only: builds an answer key JSON from a local checkout of sfa-dashboard.
 // Usage: node extract_answer_key.mjs <repoDir> [commitLabel] > answer-key.json
 // Requires Node >= 22.6 (native TypeScript type stripping). Never writes into the repo.
-import { mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, statSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
@@ -64,12 +64,16 @@ for (const m of cur.missions) add(m.id, hydrate(m.quiz));
 for (const a of adv.advancedModules) add(a.id, hydrate(a.quiz));
 const packDir = join(repo, "content/v3");
 const manifest = JSON.parse(readFileSync(join(packDir, "manifest.json"), "utf8"));
+const generatedKey = stripServerOnly(readFileSync(join(repo, "app/lib/academy/server/v3AnswerKeyData.ts"), "utf8"));
+writeFileSync(join(tmp, "v3AnswerKeyData.ts"), generatedKey);
+const { V3_QUIZ_ANSWER_KEY } = await import(pathToFileURL(join(tmp, "v3AnswerKeyData.ts")).href);
 for (const level of manifest.levels) {
   if (!level.graded) continue;
   const quiz = JSON.parse(readFileSync(join(packDir, "quizzes", level.level + ".quiz.json"), "utf8"));
-  const key = JSON.parse(readFileSync(join(packDir, "keys", level.level + ".key.json"), "utf8"));
+  const jsonKey = join(packDir, "keys", level.level + ".key.json");
+  const fromJson = existsSync(jsonKey) ? JSON.parse(readFileSync(jsonKey, "utf8")).answers : null;
   const items = quiz.items.map((item) => {
-    const answer = key.answers[item.id];
+    const answer = fromJson ? fromJson[item.id] : V3_QUIZ_ANSWER_KEY[item.id];
     if (answer === undefined) {
       console.error("Missing private answer for " + item.id);
       process.exit(1);

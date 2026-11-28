@@ -3,62 +3,32 @@
   "level": "L02",
   "order": 1,
   "title": {
-    "fa": "STUB — فصل 1 از L02",
-    "en": "STUB — L02 chapter 1"
+    "fa": "نقدینگی و سازوکار اجرای معامله",
+    "en": "Liquidity and Trade Execution Mechanics"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L02-C01 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L02-C01 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L02-C01.",
-    "en": "STUB summary for MCFX-L02-C01."
+    "fa": "نقدینگی به این پرسش پاسخ می‌دهد که چه حجمی از یک دارایی را، در چه مدت زمانی و با چه میزان هزینه یا جابه‌جایی قیمت می‌توان معامله کرد.\n\n### ۱. عمق بازار، میانگین موزون اجرا و لغزش (Slippage)\nدر سفارش‌های بزرگ‌تر از حجم موجود در بهترین قیمت تابلو، سفارش در چند سطح قیمتی پر می‌شود و **میانگین قیمت اجرا** بر اساس میانگین موزون حجم‌های مصرف‌شده محاسبه می‌گردد.\n\n- **لغزش (Slippage):** اختلاف میان قیمت مرجع هنگام تصمیم‌گیری و قیمت اجرای واقعی معامله. اگر قیمت اجرای واقعی در خرید بالاتر از **Ask** مرجع یا در فروش پایین‌تر از **Bid** مرجع باشد، لغزش نامطلوب رخ داده است.\n\n### ۲. تفکیک مشاهده از تفسیر در رفتار قیمت\nعبور قیمت از یک سقف یا کف قبلی و بازگشت آن یک **مشاهده قابل ثبت** است، اما نسبت دادن آن به قصد مشخص یک بازیگر خاص بدون شواهد دفتر سفارش، **فرضیه یا تفسیر** محسوب می‌شود و نباید به عنوان حقیقت قطعی ثبت شود.",
+    "en": "Liquidity answers the question of what volume of an asset can be traded, within what timeframe, and with what amount of cost or price displacement.\n\n### 1. Market Depth, Weighted Average Execution, and Slippage\nIn orders larger than the volume available at the best quoted price, the order is filled across multiple price levels, and the average execution price is calculated based on the weighted average of the consumed volumes.\n\n- Slippage: The difference between the reference price at the time of decision-making and the actual execution price of the trade. If the actual execution price is higher than the reference **Ask** on a buy or lower than the reference **Bid** on a sell, adverse slippage has occurred.\n\n### 2. Separating Observation from Interpretation in Price Behavior\nPrice crossing above a prior high or below a prior low and reversing is a recordable observation, whereas attributing it to the specific intent of a particular market participant without order book evidence is considered a hypothesis or interpretation and must not be recorded as an established fact."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا هنگامی که قیمت از یک سقف یا کف قبلی عبور کرده و بازمی‌گردد، باید خودِ حرکت قیمت را به‌عنوان یک **مشاهده قابل ثبت** از هرگونه نسبت دادن آن به قصد یک بازیگر خاص تفکیک کنیم؟",
+    "en": "Why is it necessary, when price crosses a prior high or low and reverses, to separate the price movement itself as a recordable observation from attributing it to the intent of a specific participant?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "تأثیر عمق بازار و پر شدن سفارش‌های بزرگ‌تر از بهترین قیمت تابلو در چند سطح قیمتی بر میانگین موزون قیمت اجرا و لغزش (Slippage) را توضیح می‌دهم.",
+      "en": "I can explain how market depth and orders exceeding the volume at the best quote fill across multiple price levels, affecting the weighted average execution price and Slippage."
+    },
+    {
+      "fa": "تفاوت میان **مشاهده قابل ثبت** در حرکت قیمت و تفسیر یا فرضیه درباره قصد بازیگران بازار را رعایت می‌کنم.",
+      "en": "I maintain the distinction between a recordable price observation and an interpretation or hypothesis regarding market participants' intentions."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L02-C01.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L02-C01 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L02-C01; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

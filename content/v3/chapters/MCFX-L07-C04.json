@@ -3,62 +3,45 @@
   "level": "L07",
   "order": 4,
   "title": {
-    "fa": "STUB — فصل 4 از L07",
-    "en": "STUB — L07 chapter 4"
+    "fa": "شبیه‌سازی و توزیع مسیر سرمایه",
+    "en": "Equity-Path Simulation and Distribution"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L07-C04 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L07-C04 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+    "fa": "دو استراتژی یا مدل با **سود نهایی** برابر می‌توانند مسیرهای کاملاً متفاوتی را در طول زمان تجربه کنند. شبیه‌سازی ترتیب‌های مختلف نتایج کمک می‌کند دامنه احتمالی مسیر سرمایه، عمق افت‌ها و توالی زیان‌ها را پیش از اتکا به یک منحنی واحد درک کنیم.\n\n### ۱. منطق شبیه‌سازی مسیر سرمایه و خروجی‌های ضروری\nدر شبیه‌سازی، نتایج تاریخی معاملات با یک قاعده مشخص بازچینش یا نمونه‌گیری می‌شوند تا ببینیم تغییر ترتیب معاملات چه اثری بر مسیر سرمایه می‌گذارد.\n\nخروجی یک شبیه‌سازی منظم نباید به **سود نهایی** محدود بماند؛ بلکه باید موارد زیر را گزارش کند:\n- **سود نهایی**\n- **بیشترین افت سرمایه (Max Drawdown)**\n- **طولانی‌ترین توالی زیان**\n- **احتمال رسیدن به آستانه زیان یا توقف**\n\n### ۲. محدودیت‌های شبیه‌سازی و وابستگی به کیفیت داده\nشبیه‌سازی هیچ‌گاه کیفیت داده خام را اصلاح نمی‌کند؛ اگر نمونه اولیه کوچک، هم‌بسته (مثلاً معاملات وابسته به یک خبر یا حرکت مشترک) یا انتخاب‌شده به‌صورت سلیقه‌ای باشد، خروجی شبیه‌سازی نیز تصویر محدود یا خوش‌بینانه‌ای خواهد داد.",
+    "en": "Two strategies or models with equal final profit can experience completely different paths over time. Simulating different orderings of outcomes helps us understand the probable range of the equity path, drawdown depth, and loss sequences before relying on a single curve.\n\n### 1. Logic of Equity-Path Simulation and Required Outputs\nIn simulation, historical trade results are reshuffled or sampled under a defined rule to see how changing the order of trades affects the equity path.\n\nThe output of a structured simulation must not be limited to final profit; rather, it should report:\n- Final profit\n- Maximum drawdown (**Max Drawdown**)\n- Longest losing streak\n- Probability of reaching a loss or stop threshold\n\n### 2. Simulation Limitations and Dependence on Data Quality\nSimulation never fixes raw data quality; if the initial sample is small, correlated (for example, trades tied to a single news release or common move), or selected arbitrarily, simulation output will also present a narrow or overly optimistic picture."
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "۲۰ نتیجه معاملاتی بر حسب ضریب ریسک (R) را صدها بار با ترتیب‌های متفاوت بازچینش کنید و کمینه، میانه و صدک نودم افت سرمایه را ثبت نمایید.",
+        "en": "Reshuffle 20 trade results in risk multiples (R) hundreds of times in different orders and record the minimum, median, and ninetieth percentile of drawdown."
       },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
+      "selfCheck": null
     }
   ],
   "summary": {
-    "fa": "STUB خلاصه MCFX-L07-C04.",
-    "en": "STUB summary for MCFX-L07-C04."
+    "fa": "شبیه‌سازی ابزاری برای شناخت ریسک مسیر و درک عدم‌قطعیت توالی است، نه تضمین محدوده عملکرد در آینده.",
+    "en": "Simulation is a tool for understanding path risk and sequence uncertainty, not a guarantee of future performance bounds."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا در شبیه‌سازی مسیر سرمایه گزارش صرفِ **سود نهایی** کافی نیست و باید Max Drawdown، **طولانی‌ترین توالی زیان** و **احتمال رسیدن به آستانه زیان یا توقف** را هم‌زمان بررسی کرد، و چرا وابستگی معاملات به یک خبر یا حرکت مشترک اعتبار شبیه‌سازی را محدود می‌کند؟",
+    "en": "Why in equity-path simulation is reporting final profit alone insufficient without also examining **Max Drawdown**, longest losing streak, and probability of reaching a loss or stop threshold, and why does correlation of trades to a single news release or common move limit simulation validity?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "خروجی شبیه‌سازی مسیر سرمایه را شامل **سود نهایی**، Max Drawdown، **طولانی‌ترین توالی زیان** و **احتمال رسیدن به آستانه زیان یا توقف** گزارش می‌کنم و به جای یک منحنی واحد به توزیع مسیرها توجه دارم.",
+      "en": "I report equity-path simulation outputs including final profit, **Max Drawdown**, longest losing streak, and probability of reaching a loss or stop threshold, attending to the distribution of paths rather than a single curve."
+    },
+    {
+      "fa": "کیفیت نمونه اولیه را پیش از شبیه‌سازی از نظر حجم کوچک، هم‌بستگی (مانند وابستگی به یک خبر یا حرکت مشترک) و گزینش سلیقه‌ای بررسی می‌کنم.",
+      "en": "Before simulating, I check initial sample quality for small size, correlation (such as dependence on a single news release or common move), and arbitrary selection."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L07-C04.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L07-C04 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, fixed per-trade risk percentage cap, Stop Loss rule, or R:R floor is stated in MCFX-L07-C04; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

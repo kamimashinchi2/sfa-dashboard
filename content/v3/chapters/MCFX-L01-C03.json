@@ -3,62 +3,44 @@
   "level": "L01",
   "order": 3,
   "title": {
-    "fa": "STUB — فصل 3 از L01",
-    "en": "STUB — L01 chapter 3"
+    "fa": "**بودجه ریسک** حساب معاملاتی، مارجین و محاسبه حجم",
+    "en": "Trading Account Risk Budget, Margin, and Position Sizing"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L01-C03 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L01-C03 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "پیش از کلیک روی دکمه خرید یا فروش، باید دقیقاً بدانید اگر بازار برخلاف تحلیل شما حرکت کند، چه مبلغی از حساب کسر می‌شود و حداکثر حجم مجاز شما چقدر است.\n\n### ۱. پنج عدد بنیادین در پنجره حساب\n- **موجودی (Balance):** حاصل معاملات بسته‌شده و واریز و برداشت‌ها (بدون احتساب سود و زیان باز).\n- **ارزش لحظه‌ای (Equity):** Balance + Floating P/L.\n- **وجه تضمین (Margin):** مبلغی که برای پشتیبانی از موقعیت‌های باز بلوکه می‌شود.\n- **مارجین آزاد (Free Margin):** Equity - Margin.\n- **سطح مارجین (Margin Level):** (Equity ÷ Margin) × 100.\n\n### ۲. فرمول تعیین **بودجه ریسک** و محاسبه حجم\nدر مدیریت ریسک حرفه‌ای، ابتدا **بودجه ریسک** **(Risk Budget)** مشخص می‌شود و سپس حجم معامله از روی آن به دست می‌آید:\n\nزیان برنامه‌ریزی‌شده مجاز = سرمایه مبنا × درصد ریسک مجاز\n\nحجم مجاز (لات) = **بودجه ریسک** ÷ [ (فاصله تا حد خروج × اندازه قرارداد) + کارمزد هر لات ]\n\n**مثال:** سرمایه ۲٬۰۰۰ دلار، ریسک مجاز ۱ درصد (۲۰ دلار)، قرارداد ۱۰۰ اونس، فاصله حد خروج ۵ دلار و کمیسیون رفت‌وبرگشت ۶ دلار به ازای هر لات:\n20 ÷ (500 + 6) = 20 ÷ 506 ≈ 0.0395 لات\n\nبا گرد کردن رو به پایین مطابق گام 0.01، حجم مجاز برابر **0.03 لات** (زیان برنامه‌ریزی‌شده ۱۵.۱۸ دلار) است.",
+    "en": "Before clicking the buy or sell button, you must know exactly how much will be deducted from the account if the market moves against your analysis, and what your maximum permitted volume is.\n\n### 1. Five Fundamental Numbers in the Account Window\n- Balance: The result of closed trades plus deposits and withdrawals (excluding open profit and loss).\n- Equity: Balance + Floating P/L.\n- Margin: The amount blocked to support open positions.\n- Free Margin: Equity - Margin.\n- Margin Level: (Equity ÷ **Margin**) × 100.\n\n### 2. Formula for Determining Risk Budget and Calculating Volume\nIn professional risk management, the Risk Budget is determined first, and the trade volume is then derived from it:\n\nAllowed Planned Loss = Base Capital × Allowed Risk Percentage\n\nAllowed Volume (Lots) = Risk Budget ÷ [ (Distance to Exit Limit × Contract Size) + Commission per Lot ]\n\nExample: Capital of $2,000, allowed risk of 1 percent ($20), contract size of 100 ounces, exit limit distance of $5, and round-trip commission of $6 per lot:\n20 ÷ (500 + 6) = 20 ÷ 506 ≈ 0.0395 lots\n\nBy rounding down according to the 0.01 step, the allowed volume equals 0.03 lots (planned loss of $15.18)."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
+    "fa": "با سرمایه ۲٬۰۰۰ دلار، ریسک مجاز ۱ درصد (**بودجه ریسک** ۲۰ دلار)، قرارداد ۱۰۰ اونس، فاصله تا حد خروج ۵ دلار و کمیسیون رفت‌وبرگشت ۶ دلار به ازای هر لات، ابتدا هزینه هر لات را محاسبه می‌کنیم: (5 × 100) + 6 = 506 دلار. سپس **بودجه ریسک** را بر آن تقسیم می‌کنیم: 20 ÷ 506 ≈ 0.0395 لات. با گرد کردن رو به پایین مطابق گام 0.01، حجم مجاز برابر **0.03 لات** به دست می‌آید که زیان برنامه‌ریزی‌شده آن 0.03 × 506 = 15.18 دلار است.",
+    "en": "With $2,000 capital, 1 percent allowed risk ($20 **Risk Budget)**, a 100-ounce contract, a $5 distance to the exit limit, and a $6 round-trip commission per lot, we first calculate the cost per lot: (5 × 100) + 6 = $506. Dividing the Risk Budget by this cost gives 20 ÷ 506 ≈ 0.0395 lots. Rounding down according to the 0.01 step yields an allowed volume of 0.03 lots, corresponding to a planned loss of 0.03 × 506 = $15.18."
   },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L01-C03.",
-    "en": "STUB summary for MCFX-L01-C03."
+  "riskExample": {
+    "fa": "در مثال فصل: سرمایه مبنا ۲٬۰۰۰ دلار و درصد ریسک مجاز ۱ درصد (**بودجه ریسک** ۲۰ دلار) است. با فرمول **بودجه ریسک** ÷ [ (فاصله تا حد خروج × اندازه قرارداد) + کارمزد هر لات ]، حجم خام 0.0395 لات می‌شود که با گرد کردن رو به پایین مطابق گام 0.01 به **0.03 لات** (زیان برنامه‌ریزی‌شده ۱۵.۱۸ دلار) محدود می‌گردد تا از **بودجه ریسک** تجاوز نشود.",
+    "en": "In the chapter's example: base capital is $2,000 and the allowed risk percentage is 1 percent ($20 **Risk Budget)**. Using Risk Budget ÷ [ (Distance to Exit Limit × Contract Size) + Commission per Lot ], the raw volume is 0.0395 lots, which is rounded down according to the 0.01 step to 0.03 lots ($15.18 planned loss) so the Risk Budget is not exceeded."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا در فرمول محاسبه حجم مجاز، کمیسیون رفت‌وبرگشت هر لات به (فاصله تا حد خروج × اندازه قرارداد) اضافه می‌شود و چرا عدد 0.0395 لات باید به سمت پایین به **0.03 لات** گرد شود؟",
+    "en": "Why is the round-trip commission per lot added to (Distance to Exit Limit × Contract Size) in the allowed volume formula, and why must 0.0395 lots be rounded down to 0.03 lots?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "پنج عدد بنیادین پنجره حساب (Balance، Equity، Margin، Free Margin و Margin Level) و رابطه محاسباتی میان آن‌ها را توضیح می‌دهم.",
+      "en": "I can explain the five fundamental account numbers (Balance, Equity, Margin, Free Margin, and **Margin Level)** and the formulas connecting them."
+    },
+    {
+      "fa": "**بودجه ریسک** را از حاصل‌ضرب سرمایه مبنا در درصد ریسک مجاز به دست می‌آورم و کارمزد هر لات را در مخرج کسر محاسبه حجم لحاظ می‌کنم.",
+      "en": "I calculate the Risk Budget from base capital times allowed risk percentage and include commission per lot in the denominator of the volume formula."
+    },
+    {
+      "fa": "حجم خام محاسبه‌شده را مطابق گام تغییر حجم نماد به سمت پایین گرد می‌کنم تا زیان برنامه‌ریزی‌شده از **بودجه ریسک** عبور نکند.",
+      "en": "I round the raw calculated volume down according to the symbol's volume step so the planned loss does not exceed the Risk Budget."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L01-C03.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L01-C03 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, R:R ratio floor, labeled exercise, or summary section is present in MCFX-L01-C03; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

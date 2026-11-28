@@ -3,62 +3,49 @@
   "level": "L08",
   "order": 6,
   "title": {
-    "fa": "STUB — فصل 6 از L08",
-    "en": "STUB — L08 chapter 6"
+    "fa": "پروژه نهایی پژوهش مستقل و جمع‌بندی کل دوره",
+    "en": "Final Independent Research Project and Full-Course Summary"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L08-C06 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L08-C06 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "در پروژه نهایی، دانشجو یک پرسش مشخص و قابل آزمون درباره رفتار بازار انتخاب می‌کند و آن را با داده روشن، قانون ثابت، آزمون بی‌طرف و گزارش محدودیت‌ها بررسی می‌کند.\n\n### ۱. ساختار پروژه نهایی و تفکیک پرسش دقیق از پرسش مبهم\nساختار پیشنهادی پروژه شامل موارد زیر است:\n- پرسش پژوهش\n- فرضیه\n- داده و منبع\n- روش پاک‌سازی\n- ویژگی‌ها\n- قانون یا مدل\n- تقسیم زمانی\n- هزینه\n- معیار ارزیابی\n- آزمون مخالف\n- نتیجه و محدودیت\n\n### ۲. ثبت نتایج منفی، معیار عبور و جمع‌بندی کل دوره\n- پروژه باید دست‌کم یک نتیجه منفی یا بی‌نتیجه را نیز گزارش کند؛ حذف نتایج نامطلوب پژوهش را گزینشی و غیرعلمی می‌کند.\n- معیار عبور بر پایه بازتولیدپذیری، تفکیک واقعیت از فرض، کنترل نشت اطلاعات، هزینه‌سنجی، گزارش عدم‌قطعیت و بیان صریح آنچه هنوز نامعلوم است قرار دارد.\n- **جمع‌بندی کل دوره:** معامله‌گر حرفه‌ای صرفاً تحلیل‌گر قیمت نیست؛ داده را می‌شناسد، ریسک را اندازه می‌گیرد، تصمیم را ثبت می‌کند، ادعا را آزمون می‌کند و محدودیت‌های خود را می‌پذیرد. این نقطه پایان نسخه اولیه دوره و آغاز مرحله بازبینی مستمر، تکمیل مثال‌ها و ساخت تمرین‌های اجرایی است.",
+    "en": "In the final project, the student selects a specific, testable question about market behavior and examines it with clear data, a fixed rule, an impartial test, and a report of limitations.\n\n### 1. Final Project Structure and Distinguishing a Precise Question from a Vague One\nThe suggested project structure includes:\n- Research question\n- Hypothesis\n- Data and source\n- Cleaning method\n- Features\n- Rule or model\n- Temporal split\n- Cost\n- Evaluation metric\n- Disconfirming test\n- Result and limitation\n\n### 2. Recording Negative Results, Passing Criterion, and Full-Course Summary\n- The project must also report at least one negative or inconclusive result; omitting unfavorable results makes research selective and unscientific.\n- The passing criterion rests on reproducibility, separating fact from assumption, controlling information leakage, accounting for costs, reporting uncertainty, and stating explicitly what remains unknown.\n- Full-Course Summary: A professional trader is not merely a price analyst; they know the data, measure risk, record decisions, test claims, and accept their limitations. This marks the end of the initial course version and the beginning of ongoing review, completing examples, and building practical exercises."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
+    "fa": "مقایسه پرسش دقیق با پرسش مبهم:\n- **نمونه پرسش دقیق:** «آیا واکنش XAUUSD به بسته‌شدن بالای یک سطح در H1، پس از کسر هزینه، در دوره خارج از نمونه تفاوت قابل اندازه‌گیری دارد؟»\n- **نمونه پرسش مبهم:** «آیا هوش مصنوعی می‌تواند قیمت طلا را پیش‌بینی کند؟» (زیرا دامنه، افق زمانی، معیار و تعریف پیش‌بینی در آن مشخص نیست).",
+    "en": "Contrast between a precise question and a vague one:\n- Precise question example: \"Does XAUUSD's reaction to closing above a level on H1, after deducting cost, show a measurable difference in the out-of-sample period?\"\n- Vague question example: \"Can AI predict the price of gold?\" (because scope, time horizon, metric, and the definition of prediction are not specified)."
   },
   "exercises": [
     {
       "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
+        "fa": "یک پروژه نهایی پژوهش مستقل با یک پرسش مشخص و قابل آزمون تدوین کنید و تمام بخش‌های پیشنهادی پروژه (پرسش پژوهش، فرضیه، داده و منبع، روش پاک‌سازی، ویژگی‌ها، قانون یا مدل، تقسیم زمانی، هزینه، معیار ارزیابی، آزمون مخالف، و نتیجه و محدودیت شامل دست‌کم یک نتیجه منفی یا بی‌نتیجه و بیان صریح آنچه هنوز نامعلوم است) را مستند سازید.",
+        "en": "Compile a final independent research project with a specific, testable question and document all suggested project sections (research question, hypothesis, data and source, cleaning method, features, rule or model, temporal split, cost, evaluation metric, disconfirming test, and result and limitation including at least one negative or inconclusive result and an explicit statement of what remains unknown)."
       },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
+      "selfCheck": null
     }
   ],
   "summary": {
-    "fa": "STUB خلاصه MCFX-L08-C06.",
-    "en": "STUB summary for MCFX-L08-C06."
+    "fa": "معامله‌گر حرفه‌ای صرفاً تحلیل‌گر قیمت نیست؛ داده را می‌شناسد، ریسک را اندازه می‌گیرد، تصمیم را ثبت می‌کند، ادعا را آزمون می‌کند و محدودیت‌های خود را می‌پذیرد؛ معیار عبور پروژه نهایی نیز بر بازتولیدپذیری، تفکیک واقعیت از فرض، کنترل نشت اطلاعات، هزینه‌سنجی، گزارش عدم‌قطعیت و بیان صریح موارد نامعلوم استوار است.",
+    "en": "A professional trader is not merely a price analyst; they know the data, measure risk, record decisions, test claims, and accept their limitations; the passing criterion for the final project rests on reproducibility, separating fact from assumption, controlling information leakage, accounting for costs, reporting uncertainty, and stating explicitly what remains unknown."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا پرسش «آیا واکنش XAUUSD به بسته‌شدن بالای یک سطح در H1، پس از کسر هزینه، در دوره خارج از نمونه تفاوت قابل اندازه‌گیری دارد؟» دقیق‌تر از «آیا هوش مصنوعی می‌تواند قیمت طلا را پیش‌بینی کند؟» است، و چرا حذف نتایج منفی یا بی‌نتیجه پژوهش را غیرعلمی می‌کند؟",
+    "en": "Why is the question \"Does XAUUSD's reaction to closing above a level on H1, after deducting cost, show a measurable difference in the out-of-sample period?\" more precise than \"Can AI predict the price of gold?\", and why does omitting negative or inconclusive results make research unscientific?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "پرسش پژوهش را دقیق و قابل آزمون (همراه با مشخص بودن دامنه، افق/دوره، هزینه و معیار) تدوین کرده و بخش‌های ساختار پروژه را به‌صورت کامل مستند می‌کنم.",
+      "en": "I formulate a specific, testable research question (with clear scope, horizon/period, cost, and metric) and document the project structure sections thoroughly."
+    },
+    {
+      "fa": "دست‌کم یک نتیجه منفی یا بی‌نتیجه را بدون حذف گزارش می‌کنم و معیارهای عبور (بازتولیدپذیری، تفکیک واقعیت از فرض، کنترل نشت اطلاعات، هزینه‌سنجی، گزارش عدم‌قطعیت و بیان صریح موارد نامعلوم) را رعایت می‌نمایم.",
+      "en": "I report at least one negative or inconclusive result without omission and uphold the passing criteria (reproducibility, separating fact from assumption, controlling information leakage, accounting for costs, reporting uncertainty, and stating what remains unknown)."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L08-C06.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L08-C06 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, riskExample numeric risk percentage cap, Stop Loss rule, or R:R floor is stated in MCFX-L08-C06."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

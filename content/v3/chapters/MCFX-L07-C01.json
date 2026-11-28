@@ -3,62 +3,36 @@
   "level": "L07",
   "order": 1,
   "title": {
-    "fa": "STUB — فصل 1 از L07",
-    "en": "STUB — L07 chapter 1"
+    "fa": "مدل‌سازی احتمال، امید ریاضی و توزیع‌های دنباله‌سنگین",
+    "en": "Probability Modeling, Expectancy, and Heavy-Tailed Distributions"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L07-C01 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L07-C01 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
+    "fa": "مدل کمی ابزار تصمیم‌گیری تحت عدم قطعیت است، نه دستگاه پیش‌گویی نتیجه معامله بعدی.\n\n### ۱. فرمول امید ریاضی (Expectancy)\nامید ریاضی میانگین بازده مورد انتظار به ازای هر واحد ریسک در بلندمدت را نشان می‌دهد:\n\nExpectancy = (Win Rate × Average Win) - (Loss Rate × Average Loss)\n\n### ۲. دنباله‌های سنگین (Fat Tails) و چولگی\nتوزیع بازده در بازارهای مالی معمولاً نرمال نیست و زیان‌های شدید (دنباله‌های سنگین) بیش از پیش‌بینی مدل‌های استاندارد رخ می‌دهند؛ بنابراین تکیه صرف بر میانگین بدون بررسی صدک دهم و ریسک دنباله‌ای خطرناک است.",
+    "en": "A quantitative model is a decision-making tool under uncertainty, not a fortune-telling machine for the next trade's outcome.\n\n### 1. Expectancy Formula\nExpectancy represents the average expected return per unit of risk over the long run:\n\nExpectancy = (Win Rate × Average Win) - (Loss Rate × Average Loss)\n\n### 2. Fat Tails and Skewness\nReturn distributions in financial markets are typically non-normal and severe losses (heavy tails / fat tails) occur more often than standard models predict; therefore, relying solely on the mean without examining the tenth percentile and tail risk is dangerous."
   },
   "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L07-C01.",
-    "en": "STUB summary for MCFX-L07-C01."
+    "fa": "اگر نرخ برد ۴۰ درصد (0.40) با میانگین سود 2R و نرخ باخت ۶۰ درصد (0.60) با میانگین زیان 1R باشد، امید ریاضی برابر +0.2R است (0.40 × 2R - 0.60 × 1R = +0.2R).",
+    "en": "If the win rate is 40 percent (0.40) with an average win of 2R and the loss rate is 60 percent (0.60) with an average loss of 1R, expectancy equals +0.2R (0.40 × 2R - 0.60 × 1R = +0.2R)."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا امید ریاضی مثبت در بلندمدت معامله بعدی را قطعی نمی‌کند، و چرا تکیه صرف بر میانگین بدون بررسی صدک دهم و دنباله‌های سنگین (Fat Tails) در بازارهای مالی خطرناک است؟",
+    "en": "Why does positive long-term expectancy not make the next trade certain, and why is relying solely on the mean without checking the tenth percentile and fat tails dangerous in financial markets?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "امید ریاضی را با فرمول (Win Rate × Average Win) - (Loss Rate × Average Loss) به‌عنوان بازده مورد انتظار بلندمدت به ازای هر واحد ریسک درک می‌کنم، نه پیش‌گویی معامله بعدی.",
+      "en": "I understand expectancy via (Win Rate × Average Win) - (Loss Rate × Average Loss) as long-term expected return per risk unit, not a prediction of the next trade."
+    },
+    {
+      "fa": "غیرنرمال بودن توزیع بازده، خطر دنباله‌های سنگین (Fat Tails) و اهمیت صدک دهم در کنار میانگین را در نظر می‌گیرم.",
+      "en": "I account for non-normal return distributions, the hazard of fat tails, and the importance of the tenth percentile alongside the mean."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L07-C01.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L07-C01 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, fixed per-trade risk percentage cap, Stop Loss rule, R:R floor rule, labeled exercise, or summary section is present in MCFX-L07-C01; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }

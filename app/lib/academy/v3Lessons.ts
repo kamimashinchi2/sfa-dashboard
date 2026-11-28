@@ -44,13 +44,18 @@ function textOr(value: Text | undefined, fallback: Text): Text {
   return value ?? fallback;
 }
 
+function textList(value: readonly Text[] | null | undefined): Text[] | undefined {
+  if (!value) return undefined;
+  return value.map((item) => ({ fa: item.fa, en: item.en }));
+}
+
 export function packLessons(
   level: string,
   missionId: MissionId | AdvancedId | "L00",
 ): Lesson[] {
   const meta = levelMeta(level);
   if (!meta) return [];
-  const empty: Text = { fa: "STUB", en: "STUB" };
+  const empty: Text = { fa: "", en: "" };
   return meta.chapters.map((code) => {
     const chapter = V3_CHAPTERS[code as keyof typeof V3_CHAPTERS] as ChapterRow | undefined;
     if (!chapter) throw new Error(`MISSING_CHAPTER:${code}`);
@@ -61,20 +66,21 @@ export function packLessons(
       stages: [meta.stage as StageId],
       title: chapter.title,
       core: chapter.body,
-      trap: textOr(chapter.trap, empty),
-      reality: textOr(chapter.reality, empty),
+      trap: textOr("trap" in chapter ? chapter.trap : undefined, empty),
+      reality: textOr("reality" in chapter ? chapter.reality : undefined, empty),
       question: chapter.question,
       selfReviewRubric: [...chapter.selfReviewRubric],
-      workedExample: chapter.workedExample,
-      objectives: chapter.objectives ? [...chapter.objectives] : undefined,
-      riskExample: "riskExample" in chapter ? (chapter.riskExample as Text) : undefined,
-      exercises: chapter.exercises
-        ? chapter.exercises.map((row) => ({
-            prompt: row.prompt,
-            selfCheck: row.selfCheck,
-          }))
-        : undefined,
-      summary: chapter.summary,
+      workedExample: "workedExample" in chapter ? chapter.workedExample : undefined,
+      objectives: "objectives" in chapter ? textList(chapter.objectives) : undefined,
+      riskExample: "riskExample" in chapter ? chapter.riskExample : undefined,
+      exercises:
+        "exercises" in chapter && chapter.exercises
+          ? chapter.exercises.map((row) => ({
+              prompt: row.prompt,
+              selfCheck: row.selfCheck,
+            }))
+          : undefined,
+      summary: "summary" in chapter ? chapter.summary : undefined,
       sourceRefs: [...chapter.sourceRefs],
       gaps,
       enReviewed: chapter.enReviewed,

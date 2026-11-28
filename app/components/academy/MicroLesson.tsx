@@ -38,18 +38,22 @@ export default function MicroLesson({ lesson }: { lesson: Lesson }) {
           <SafeMarkdown source={t(lesson.core, locale)} />
         </div>
       </section>
-      <section>
-        <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">
-          {locale === "fa" ? "اشتباه رایج" : "Common mistake"}
-        </h4>
-        <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.trap, locale)}</p>
-      </section>
-      <section>
-        <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">
-          {locale === "fa" ? "آنچه مهم است" : "What matters"}
-        </h4>
-        <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.reality, locale)}</p>
-      </section>
+      {t(lesson.trap, locale) ? (
+        <section>
+          <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">
+            {locale === "fa" ? "اشتباه رایج" : "Common mistake"}
+          </h4>
+          <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.trap, locale)}</p>
+        </section>
+      ) : null}
+      {t(lesson.reality, locale) ? (
+        <section>
+          <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">
+            {locale === "fa" ? "آنچه مهم است" : "What matters"}
+          </h4>
+          <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.reality, locale)}</p>
+        </section>
+      ) : null}
       {lesson.summary ? (
         <section>
           <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">

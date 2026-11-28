@@ -3,62 +3,32 @@
   "level": "L04",
   "order": 1,
   "title": {
-    "fa": "STUB — فصل 1 از L04",
-    "en": "STUB — L04 chapter 1"
+    "fa": "نقشه اقتصاد کلان، رژیم‌های کلان و تقویم اقتصادی",
+    "en": "Macroeconomic Map, Macro Regimes, and the Economic Calendar"
   },
-  "objectives": [
-    {
-      "fa": "این فصل نمونه است.",
-      "en": "This chapter is a stub."
-    }
-  ],
   "body": {
-    "fa": "STUB. MCFX-L04-C01 با متن اصلی جایگزین می‌شود.\n\nاین تمرین است، نه سیگنال.",
-    "en": "STUB. MCFX-L04-C01 is replaced when the real chapter is copied in.\n\nThis is practice, not a signal."
-  },
-  "workedExample": {
-    "fa": "فقط آموزشی.",
-    "en": "Illustrative only."
-  },
-  "trap": {
-    "fa": "تصویر را سفارش ندانید.",
-    "en": "Do not treat a picture as an order."
-  },
-  "reality": {
-    "fa": "ابطال پیش از اندازه نوشته می‌شود.",
-    "en": "Write the invalidation before the size."
-  },
-  "exercises": [
-    {
-      "prompt": {
-        "fa": "پیش از اندازه چه می‌نویسید؟",
-        "en": "What do you write before size?"
-      },
-      "selfCheck": {
-        "fa": "ابطال و بودجه.",
-        "en": "The invalidation and the budget."
-      }
-    }
-  ],
-  "summary": {
-    "fa": "STUB خلاصه MCFX-L04-C01.",
-    "en": "STUB summary for MCFX-L04-C01."
+    "fa": "داده‌های کلان اقتصادی تعیین‌کننده محیط کلی نرخ بهره، انتظارات تورمی و جریان نقدینگی در بازارهای جهانی هستند.\n\n### ۱. چهار رژیم اصلی اقتصاد کلان\n\n| **رژیم کلان** | **وضعیت رشد و تورم** | **واکنش معمول سیاست پولی** |\n| --- | --- | --- |\n| **رشد قوی + تورم بالا** | تقاضای بالا و فشار قیمت‌ها | تمایل به سیاست انقباضی و نرخ بهره بالاتر |\n| **رشد ضعیف + تورم پایین** | رکود و کاهش فشار قیمتی | تمایل به سیاست انبساطی و حمایت پولی |\n| **رشد قوی + تورم پایین** | رشد پایدار بدون فشار تورمی | ثبات سیاستی و فضای مطلوب دارایی‌های ریسکی |\n| **رشد ضعیف + تورم بالا (رکود تورمی)** | هم‌زمانی افت تولید و رشد قیمت‌ها | پیچیده‌ترین معمای بانک مرکزی میان مهار تورم و حمایت از رشد |\n\n\n### ۲. خواندن تقویم اقتصادی و مفهوم غافلگیری (Surprise)\nواکنش بازار بیش از آنکه به خودِ عدد منتشرشده (**Actual**) وابسته باشد، به تفاوت آن با پیش‌بینی اجماع (Forecast)** و بازنگری داده‌های قبلی (**Revision**) بستگی دارد:\n\nSurprise = **Actual** - **Forecast**\n\nهمچنین میزان قیمت‌گذاری قبلی بازار (Pre-pricing)** تعیین می‌کند که یک داده قوی یا ضعیف تا چه حد حرکت جدید ایجاد کند.",
+    "en": "Macroeconomic data determine the overall interest-rate environment, inflation expectations, and liquidity flows in global markets.\n\n### 1. Four Main Macroeconomic Regimes\n\n| **Macro Regime** | **Growth and Inflation State** | **Typical Monetary Policy Response** |\n| --- | --- | --- |\n| **Strong growth + high inflation** | High demand and price pressure | Inclination toward restrictive policy and higher interest rates |\n| **Weak growth + low inflation** | Recession and easing price pressure | Inclination toward accommodative policy and monetary support |\n| **Strong growth + low inflation** | Sustainable growth without inflationary pressure | Policy stability and a favorable environment for risk assets |\n| **Weak growth + high inflation (stagflation)** | Simultaneous output drop and rising prices | The central bank's most complex dilemma between containing inflation and supporting growth |\n\n\n### 2. Reading the Economic Calendar and the Concept of Surprise\nMarket reaction depends less on the released number itself (**Actual**) than on its difference from consensus expectations (Forecast)** and revisions to prior data (**Revision**):\n\nSurprise = **Actual** - **Forecast**\n\nIn addition, the degree of prior market pricing (Pre-pricing)** determines how much new movement a strong or weak data release generates."
   },
   "question": {
-    "fa": "چه چیز هنوز کم است؟",
-    "en": "What is still missing?"
+    "fa": "چرا واکنش بازار به یک داده اقتصادی بیش از آنکه به خودِ عدد **Actual** وابسته باشد، به تفاوت **Actual** با **Forecast** (Surprise)، بازنگری داده‌های قبلی (**Revision**) و میزان **Pre-pricing** بازار بستگی دارد، و چرا رژیم «رشد ضعیف + تورم بالا» برای بانک مرکزی معمای پیچیده‌ای ایجاد می‌کند؟",
+    "en": "Why does market reaction to an economic data release depend less on the **Actual** figure itself than on the difference between **Actual** and **Forecast** (Surprise), prior data **Revision**s, and market **Pre-pricing**, and why does the \"weak growth + high inflation\" regime create a complex dilemma for a central bank?"
   },
   "selfReviewRubric": [
     {
-      "fa": "مطالعه را از سفارش جدا کردم.",
-      "en": "I separated study from an order."
+      "fa": "چهار رژیم اصلی اقتصاد کلان (**رشد قوی + تورم بالا**، **رشد ضعیف + تورم پایین**، **رشد قوی + تورم پایین**، و رکود تورمی رشد ضعیف + تورم بالا) و **واکنش معمول سیاست پولی** هر یک را تشخیص می‌دهم.",
+      "en": "I identify the four main macroeconomic regimes (strong growth + high inflation, weak growth + low inflation, strong growth + low inflation, and stagflation with weak growth + high inflation) and the typical monetary policy response to each."
+    },
+    {
+      "fa": "مفهوم Surprise (**Actual** - **Forecast**) را در کنار بازنگری داده‌های قبلی (**Revision**) و میزان قیمت‌گذاری قبلی بازار (**Pre-pricing**) در تحلیل تقویم اقتصادی در نظر می‌گیرم.",
+      "en": "I account for Surprise (**Actual** - **Forecast**) alongside prior data **Revision**s and market **Pre-pricing** when analyzing the economic calendar."
     }
   ],
   "sourceRefs": [
-    "STUB"
+    "md/MCFX-L04-C01.md"
   ],
   "gaps": [
-    "STUB: replace MCFX-L04-C01 with the source chapter"
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L04-C01; those optional fields are omitted."
   ],
-  "enReviewed": false
+  "enReviewed": true
 }
