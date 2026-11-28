@@ -461,8 +461,9 @@ describe("account API proxy", () => {
     };
     expect(upstream.shuffleNonce).toBeUndefined();
     for (const item of upstream.items) {
-      if (item.kind === "mc") expect(item.studentAnswer).toBe(1);
-      if (item.kind === "order") expect(item.studentAnswer).toEqual([0, 1, 2, 3]);
+      const author = bank.find((row) => row.id === item.itemId)!;
+      const expected = item.kind === "numeric" ? String(author.answer) : author.answer;
+      expect(item.studentAnswer).toEqual(expected);
     }
     const mc = items.find((item) => item.kind === "mc" && item.studentAnswer !== 1);
     expect(mc).toBeTruthy();

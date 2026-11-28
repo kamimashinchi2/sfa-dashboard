@@ -496,6 +496,11 @@ def test_answer_key_extractor_usage_and_repo_smoke():
     assert sample["hashVersion"] == 2
     assert len(sample["itemHash"]) == 64
     assert {"M1", "M2", "M3", "M4", "M5", "A6", "A7", "A8", "L01", "L02", "L03", "L04", "L05", "L06", "L07", "L08"} <= set(payload["quizzes"])
-    assert payload["quizzes"]["M1"][0]["itemId"].startswith("M1-")
+    week_ids = [row["itemId"] for row in payload["quizzes"]["M1"]]
+    assert len(week_ids) == 10
+    assert all(item_id.startswith("L01-") for item_id in week_ids)
+    legacy_ids = [row["itemId"] for row in payload["legacyQuizzes"]["M1"]]
+    assert len(legacy_ids) == 10
+    assert all(item_id.startswith("M1-") for item_id in legacy_ids)
     assert len(payload["quizzes"]["L01"]) == 10
     assert payload["quizzes"]["L01"][0]["itemId"].startswith("L01-")

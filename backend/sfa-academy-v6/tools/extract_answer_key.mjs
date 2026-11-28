@@ -35,7 +35,12 @@ const answerSource=stripServerOnly(readFileSync(join(src,"server/answerKeyData.t
 writeFileSync(join(tmp,"answerKeyData.ts"),answerSource);
 const {QUIZ_ANSWER_KEY}=await import(pathToFileURL(join(tmp,"answerKeyData.ts")).href);
 const {itemHash, legacyItemHash, ITEM_HASH_VERSION}=await import(pathToFileURL(join(tmp,"quizHash.ts")).href);
-const hydrate=(items)=>items.map(i=>{ const answer=QUIZ_ANSWER_KEY[i.id]; if(answer===undefined) throw new Error("Missing private answer: "+i.id); return {...i,answer}; });
+const weeks=await import(pathToFileURL(join(tmp,"weekQuizzes.ts")).href);
+const generatedKey = stripServerOnly(readFileSync(join(repo, "app/lib/academy/server/v3AnswerKeyData.ts"), "utf8"));
+writeFileSync(join(tmp, "v3AnswerKeyData.ts"), generatedKey);
+const { V3_QUIZ_ANSWER_KEY } = await import(pathToFileURL(join(tmp, "v3AnswerKeyData.ts")).href);
+const hydrate=(items, key)=>items.map(i=>{ const answer=key[i.id]; if(answer===undefined) throw new Error("Missing private answer: "+i.id); return {...i,answer}; });
+const LEGACY_BY_WEEK={M1:weeks.M1_QUIZ,M2:weeks.M2_QUIZ,M3:weeks.M3_QUIZ,M4:weeks.M4_QUIZ,M5:weeks.M5_QUIZ,A6:weeks.A6_QUIZ,A7:weeks.A7_QUIZ,A8:weeks.A8_QUIZ};
 
 function readHmacSecret() {
   const file = process.env.SFA_QUIZ_ITEM_HMAC_FILE;
@@ -49,24 +54,27 @@ function readHmacSecret() {
 }
 const secret = readHmacSecret();
 
-const out = { format: "sfa-answer-key", hashVersion: ITEM_HASH_VERSION, commit, assessmentCriteriaVersion: quizzes.ASSESSMENT_CRITERIA_VERSION, quizzes: {} };
-const add = (quizId, items) => {
-  out.quizzes[quizId] = items.map((i) => {
-    const mac = itemHash(i, secret);
-    if (mac === legacyItemHash(i)) {
-      console.error("item hash collided with the legacy unsalted digest");
-      process.exit(1);
-    }
-    return { itemId: i.id, kind: i.kind, answer: i.answer, remediationTopic: i.remediationTopic, optionCount: i.options?.length ?? null, itemHash: mac, hashVersion: ITEM_HASH_VERSION };
-  });
-};
-for (const m of cur.missions) add(m.id, hydrate(m.quiz));
-for (const a of adv.advancedModules) add(a.id, hydrate(a.quiz));
+const out = { format: "sfa-answer-key", hashVersion: ITEM_HASH_VERSION, commit, assessmentCriteriaVersion: quizzes.ASSESSMENT_CRITERIA_VERSION, quizzes: {}, legacyQuizzes: {} };
+const rowsFor = (items) => items.map((i) => {
+  const mac = itemHash(i, secret);
+  if (mac === legacyItemHash(i)) {
+    console.error("item hash collided with the legacy unsalted digest");
+    process.exit(1);
+  }
+  return { itemId: i.id, kind: i.kind, answer: i.answer, remediationTopic: i.remediationTopic, optionCount: i.options?.length ?? null, itemHash: mac, hashVersion: ITEM_HASH_VERSION };
+});
+const add = (quizId, items) => { out.quizzes[quizId] = rowsFor(items); };
+const addLegacy = (quizId, items) => { out.legacyQuizzes[quizId] = rowsFor(items); };
+for (const m of cur.missions) {
+  add(m.id, hydrate(m.quiz, V3_QUIZ_ANSWER_KEY));
+  addLegacy(m.id, hydrate(LEGACY_BY_WEEK[m.id], QUIZ_ANSWER_KEY));
+}
+for (const a of adv.advancedModules) {
+  add(a.id, hydrate(a.quiz, V3_QUIZ_ANSWER_KEY));
+  addLegacy(a.id, hydrate(LEGACY_BY_WEEK[a.id], QUIZ_ANSWER_KEY));
+}
 const packDir = join(repo, "content/v3");
 const manifest = JSON.parse(readFileSync(join(packDir, "manifest.json"), "utf8"));
-const generatedKey = stripServerOnly(readFileSync(join(repo, "app/lib/academy/server/v3AnswerKeyData.ts"), "utf8"));
-writeFileSync(join(tmp, "v3AnswerKeyData.ts"), generatedKey);
-const { V3_QUIZ_ANSWER_KEY } = await import(pathToFileURL(join(tmp, "v3AnswerKeyData.ts")).href);
 for (const level of manifest.levels) {
   if (!level.graded) continue;
   const quiz = JSON.parse(readFileSync(join(packDir, "quizzes", level.level + ".quiz.json"), "utf8"));

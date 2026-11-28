@@ -1,7 +1,7 @@
 import type { Lesson, MissionId, PracticalPlan, StageId, Text } from "./contracts";
 import { PLANS } from "./practicalPlans";
 import { packLessons } from "./v3Lessons";
-import { M1_QUIZ, M2_QUIZ, M3_QUIZ, M4_QUIZ, M5_QUIZ } from "./weekQuizzes";
+import { v3QuizItemsForWeek } from "./weekQuizSource";
 
 export type QuizItem = {
   id: string;
@@ -11,7 +11,8 @@ export type QuizItem = {
   options?: Text[];
   /**
    * Correct option index, numeric string, or ordered option indices.
-   * Client-safe banks omit this — answers live in server/answerKeyData.
+   * Client-safe banks omit this. Current answers live in the server v3 key.
+   * The previous week bank stays in server/answerKeyData for attempts already submitted.
    * Server hydration and unit fixtures may set it.
    */
   answer?: number | string | number[];
@@ -87,7 +88,7 @@ export const missions: MissionDef[] = [
     },
     href: "/academy/missions/M1",
     lessons: packLessons("L01", "M1"),
-    quiz: M1_QUIZ,
+    quiz: v3QuizItemsForWeek("M1")!,
     practicalTask: PLANS.M1.practicalTask,
     practicalPlan: PLANS.M1.practicalPlan,
   },
@@ -104,7 +105,7 @@ export const missions: MissionDef[] = [
     },
     href: "/academy/missions/M2",
     lessons: packLessons("L02", "M2"),
-    quiz: M2_QUIZ,
+    quiz: v3QuizItemsForWeek("M2")!,
     practicalTask: PLANS.M2.practicalTask,
     practicalPlan: PLANS.M2.practicalPlan,
   },
@@ -121,7 +122,7 @@ export const missions: MissionDef[] = [
     },
     href: "/academy/missions/M3",
     lessons: packLessons("L03", "M3"),
-    quiz: M3_QUIZ,
+    quiz: v3QuizItemsForWeek("M3")!,
     practicalTask: PLANS.M3.practicalTask,
     practicalPlan: PLANS.M3.practicalPlan,
   },
@@ -138,7 +139,7 @@ export const missions: MissionDef[] = [
     },
     href: "/academy/missions/M4",
     lessons: packLessons("L04", "M4"),
-    quiz: M4_QUIZ,
+    quiz: v3QuizItemsForWeek("M4")!,
     practicalTask: PLANS.M4.practicalTask,
     practicalPlan: PLANS.M4.practicalPlan,
   },
@@ -149,7 +150,7 @@ export const missions: MissionDef[] = [
     summary: PLANS.M5.summary!,
     href: "/academy/missions/M5",
     lessons: packLessons("L05", "M5"),
-    quiz: M5_QUIZ,
+    quiz: v3QuizItemsForWeek("M5")!,
     practicalTask: PLANS.M5.practicalTask,
     practicalPlan: PLANS.M5.practicalPlan,
   },

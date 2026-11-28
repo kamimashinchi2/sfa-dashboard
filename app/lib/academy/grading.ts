@@ -45,6 +45,22 @@ export function numericAnswersEqual(
   return decCompare(a, b) === 0;
 }
 
+function sameOrder(given: QuizAnswer, expected: number[]): boolean {
+  return (
+    Array.isArray(given) &&
+    given.length === expected.length &&
+    given.every((value, index) => value === expected[index])
+  );
+}
+
+/** Multi-select is a set of indexes. Order does not matter; duplicates do. */
+function sameSelection(given: QuizAnswer, expected: number[]): boolean {
+  if (!Array.isArray(given) || given.length !== expected.length) return false;
+  const left = [...given].sort((a, b) => a - b);
+  const right = [...expected].sort((a, b) => a - b);
+  return left.every((value, index) => value === right[index]);
+}
+
 export function scoreQuiz(
   items: QuizItem[],
   answers: Record<string, QuizAnswer>,
@@ -98,13 +114,18 @@ export function scoreQuiz(
         unanswered = true;
         pass = false;
         allAnswered = false;
-      } else if (Array.isArray(given) && Array.isArray(item.answer)) {
-        pass =
-          given.length === item.answer.length &&
-          given.every((v, i) => v === (item.answer as number[])[i]);
+      } else if (Array.isArray(item.answer)) {
+        pass = sameOrder(given, item.answer);
       }
     } else if (item.kind === "mc") {
-      if (typeof given !== "number") {
+      if (Array.isArray(item.answer)) {
+        if (!Array.isArray(given)) {
+          unanswered = true;
+          allAnswered = false;
+        } else {
+          pass = sameSelection(given, item.answer);
+        }
+      } else if (typeof given !== "number") {
         unanswered = true;
         allAnswered = false;
       } else {

@@ -27,6 +27,35 @@ def numeric(value):
         return d if d.is_finite() else None
     except (InvalidOperation,ValueError): return None
 
+def index_list(value):
+    return isinstance(value, list) and all(type(v) is int for v in value)
+
+def answer_shape_ok(kind, expected):
+    if kind=='mc': return type(expected) is int or index_list(expected)
+    if kind=='numeric': return numeric(expected) is not None
+    if kind=='order': return index_list(expected)
+    return False
+
+def answer_correct(kind, value, expected, touched):
+    """MC index, multi-select list, ordered list, or numeric int/string.
+    Numerics use the same decimal equality as the old bank (۱۰۰ = 100 = 100.00).
+    """
+    if kind=='numeric': return numeric(value) is not None and numeric(value)==numeric(expected)
+    if kind=='mc' and type(expected) is int: return type(value) is int and value==expected
+    if kind=='mc': return index_list(value) and sorted(value)==sorted(expected) and touched
+    return index_list(value) and value==expected and touched
+
+def usable_bank(bank):
+    return isinstance(bank, list) and len(bank)>0 and all(isinstance(i, dict) and all(k in i for k in ('itemId','itemHash','kind','answer')) for i in bank) and len({i['itemId'] for i in bank})==len(bank)
+
+def candidate_banks(key, quiz_id):
+    banks=[]
+    quizzes=key.get('quizzes') if isinstance(key.get('quizzes'), dict) else {}
+    if quiz_id in quizzes: banks.append(quizzes.get(quiz_id))
+    legacy=key.get('legacyQuizzes')
+    if isinstance(legacy, dict) and quiz_id in legacy: banks.append(legacy.get(quiz_id))
+    return banks
+
 def load_key(path,commit):
     if not path: return None
     norm=normalize_commit(commit)
@@ -49,20 +78,22 @@ def assess(p,cfg):
     try: key=load_key(cfg.answer_key_path,p['buildCommit'])
     except (ValueError,OSError,TypeError,AttributeError): return pending('ANSWER_KEY_UNAVAILABLE_OR_INVALID')
     if key is None: return pending('ANSWER_KEY_MISSING')
-    bank=key.get('quizzes',{}).get(p['quizId'])
-    if not bank: return pending('QUIZ_KEY_MISSING')
-    if not isinstance(bank,list) or any(not isinstance(i,dict) or not all(k in i for k in ('itemId','itemHash','kind','answer')) for i in bank): return pending('ANSWER_KEY_INVALID')
+    candidates=candidate_banks(key, p['quizId'])
+    if not candidates: return pending('QUIZ_KEY_MISSING')
+    submitted={i['itemId'] for i in p['items']}
+    matches=[bank for bank in candidates if usable_bank(bank) and {i['itemId'] for i in bank}==submitted]
+    if len(matches)!=1:
+        if not any(usable_bank(bank) for bank in candidates): return pending('ANSWER_KEY_INVALID')
+        return pending('ITEM_SET_MISMATCH')
+    bank=matches[0]
     lookup={i['itemId']:i for i in bank}
-    if len(lookup)!=len(bank) or set(lookup)!={i['itemId'] for i in p['items']}: return pending('ITEM_SET_MISMATCH')
     rows=[]
     for item in p['items']:
         k=lookup[item['itemId']]
         if k['itemHash']!=item['itemHash'] or k['kind']!=item['kind']: return pending('ITEM_HASH_OR_KIND_DRIFT')
         value=item['studentAnswer']; expected=k['answer']; kind=k['kind']
-        if (kind=='mc' and type(expected) is not int) or (kind=='numeric' and numeric(expected) is None) or (kind=='order' and (not isinstance(expected,list) or any(type(v) is not int for v in expected))): return pending('ANSWER_KEY_INVALID')
-        if kind=='numeric': correct=numeric(value) is not None and numeric(value)==numeric(expected)
-        elif kind=='mc': correct=type(value) is int and value==expected
-        else: correct=isinstance(value,list) and value==expected and item['touched']
+        if not answer_shape_ok(kind, expected): return pending('ANSWER_KEY_INVALID')
+        correct=answer_correct(kind, value, expected, item['touched'])
         rows.append({'itemId':item['itemId'],'itemHash':item['itemHash'],'correct':bool(correct),'studentAnswer':value,'correctAnswer':expected,'topic':k.get('remediationTopic') or item['topic'],'clientMismatch':correct!=item['clientCorrect']})
     correct=sum(i['correct'] for i in rows); total=len(rows); score=int(100*correct/total+0.5)
     return {'status':'RECOMPUTED','correct':correct,'total':total,'score':score,'verdict':verdict(score,cfg.quiz_approved,cfg.quiz_partial),'items':rows,'clientClaims':'UNVERIFIED'}
