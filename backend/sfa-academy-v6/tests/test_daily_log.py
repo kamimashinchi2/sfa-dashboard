@@ -171,7 +171,7 @@ def test_packet_is_server_built_and_hides_answer_keys(svc, account):
     svc.create_daily_entry(s, body)
     view=svc.daily_log_view(s)
     blob=json.dumps(view)
-    for banned in ('correctAnswer','echoNotes','answerKey','ECHO_ACADEMY_API_KEY','contentDigest','academyRules','approval','Kamyar'):
+    for banned in ('correctAnswer','echoNotes','answerKey','ECHO_ACADEMY_API_KEY','contentDigest','academyRules','approval','Kamyar','minNetRRByStyle','stopMoveReasons'):
         assert banned not in blob
     svc.clock=lambda: at(2026,11,27,18)
     sid=svc.draft(s)
@@ -182,8 +182,14 @@ def test_packet_is_server_built_and_hides_answer_keys(svc, account):
     assert 'contentDigest' in item['dailyLog']['entries'][0]
     assert 'correctAnswer' not in json.dumps(item['dailyLog'])
     assert item['academyRules']['effective']['stopBlockMode']=='NO_STOP_ONLY'
+    assert item['academyRules']['effective']['minNetRRByStyle']=={'SCALP':'2.00','SWING':None}
+    assert item['academyRules']['effective']['stopMoveReasons']['OTHER']['unplannedWideningOrRemoval']=='HARD_BLOCK'
+    assert item['dailyLog']['academyRules']['effective']['minNetRRByStyle']['SWING'] is None
+    assert 'stopMoveReasons' in item['dailyLog']['academyRules']['effective']
     assert 'approval' not in item['academyRules']
     assert item['dailyLog']['academyRules']['level']=='L02'
+    after=json.dumps({'log':svc.daily_log_view(s),'report':svc.report(s['student'], audience='student')})
+    assert 'minNetRRByStyle' not in after and 'stopMoveReasons' not in after and 'academyRules' not in after
     assert item['weekPlanRequired'] is False and item['dailyLog']['weekPlanRequired'] is False
     assert item['planPolicy']=='optional'
 

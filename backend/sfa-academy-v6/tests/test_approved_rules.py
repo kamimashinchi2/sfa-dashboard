@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from sfa_api.academy_rules import effective_rules, rules_for_stage
+from sfa_api.service import redact_student
 from sfa_api.paper_fields import classify_stop, parse_lenient_decimal
 from sfa_api.risk import hard_block
 
@@ -64,6 +65,85 @@ def test_l05_packet_carries_situations_and_hides_approval():
     assert "Kamyar" not in json.dumps(packet)
 
 
+EFFECTIVE_KEYS = {
+    "maxRiskPctPerTrade",
+    "minRiskPctPerTrade",
+    "stopRequirement",
+    "mentalStopIsHardBlock",
+    "minNetRR",
+    "stopBlockMode",
+    "unplannedStopMoveIsHardBlock",
+    "plannedStopMoveAllowed",
+    "dailyLossCapPct",
+    "minNetRRByStyle",
+    "stopMoveReasons",
+}
+
+
+def test_effective_includes_style_floors_and_stop_move_reasons():
+    defaults = APPROVED["defaults"]
+    # Stage 1 (L01) and stage 4 (L04) keep the default maps. L05 overrides risk only.
+    for stage in (1, 4, 5):
+        packet = rules_for_stage(stage, APPROVED)
+        effective = packet["effective"]
+        assert set(effective) == EFFECTIVE_KEYS
+        assert effective["minNetRRByStyle"] == {"SCALP": "2.00", "SWING": None}
+        assert effective["minNetRRByStyle"] == defaults["minNetRRByStyle"]
+        assert effective["stopMoveReasons"] == defaults["stopMoveReasons"]
+        assert effective["unplannedStopMoveIsHardBlock"] is True
+        assert effective["plannedStopMoveAllowed"] is True
+        assert "dailyActiveRiskCap" not in effective
+        assert "weeklyCompliancePause" not in effective
+        assert "approval" not in packet
+        assert "Kamyar" not in json.dumps(packet)
+    assert rules_for_stage(1, APPROVED)["effective"]["maxRiskPctPerTrade"] == "1.00"
+    assert rules_for_stage(4, APPROVED)["effective"]["maxRiskPctPerTrade"] == "1.00"
+    assert rules_for_stage(4, APPROVED)["situations"] == []
+    l05 = rules_for_stage(5, APPROVED)
+    assert l05["level"] == "L05"
+    assert l05["effective"]["maxRiskPctPerTrade"] == "2.00"
+    assert l05["dailyActiveRiskCap"] == "STUDENT_PRESTATED"
+    assert l05["weeklyCompliancePause"] == APPROVED["levels"]["L05"]["weeklyCompliancePause"]
+    overridden = {
+        **APPROVED,
+        "levels": {
+            **APPROVED["levels"],
+            "L01": {
+                **APPROVED["levels"]["L01"],
+                "minNetRRByStyle": {"SWING": "3.00"},
+                "stopMoveReasons": {"OTHER": {"unplannedWideningOrRemoval": "MENTOR_REVIEW"}},
+            },
+        },
+    }
+    merged = rules_for_stage(1, overridden)["effective"]
+    assert merged["minNetRRByStyle"] == {"SCALP": "2.00", "SWING": "3.00"}
+    assert merged["stopMoveReasons"]["PLANNED"] == defaults["stopMoveReasons"]["PLANNED"]
+    assert merged["stopMoveReasons"]["INVALIDATION_EXIT"] == defaults["stopMoveReasons"]["INVALIDATION_EXIT"]
+    assert merged["stopMoveReasons"]["OTHER"] == {"unplannedWideningOrRemoval": "MENTOR_REVIEW"}
+    # The packet copy does not retune the gate. OTHER stays a hard block in code.
+    rules = effective_rules("L01", overridden)
+    assert hard_block(evidence(stopMove="OTHER"), rules=rules) is True
+    assert hard_block(evidence(tradeStyle="SWING", netReward="250"), rules=rules) is True
+    assert hard_block(evidence(tradeStyle="SWING", netReward="300"), rules=rules) is False
+
+
+def test_student_redaction_drops_the_mentor_rule_maps():
+    hidden = redact_student({
+        "academyRules": {
+            "effective": {
+                "minNetRRByStyle": {"SCALP": "2.00", "SWING": None},
+                "stopMoveReasons": {"OTHER": {"unplannedWideningOrRemoval": "HARD_BLOCK"}},
+            }
+        },
+        "note": {
+            "minNetRRByStyle": {"SWING": None},
+            "stopMoveReasons": {"PLANNED": {"hardBlock": False}},
+            "ok": 1,
+        },
+    })
+    assert hidden == {"note": {"ok": 1}}
+
+
 def test_reset_test_account_refuses_a_student_and_clears_a_flagged_one(svc, account):
     from sfa_api.contracts import Invalid
     import pytest
@@ -95,6 +175,10 @@ def test_echo_packet_markers_and_a_level_style_override(svc, account):
     assert packet['academyRules']['situations']
     view = json.dumps(svc.daily_log_view(student))
     assert 'swingRRJudgement' not in view and 'HEAVY_PENALTY' not in view and 'invalidationExitJudgement' not in view
+    assert 'minNetRRByStyle' not in view and 'stopMoveReasons' not in view
+    echo_rules = packet['academyRules']['effective']
+    assert echo_rules['minNetRRByStyle']['SWING'] is None
+    assert echo_rules['stopMoveReasons']['INVALIDATION_EXIT']['emotionalOrUnexplained'] == 'HEAVY_PENALTY'
     rules = effective_rules('L09', {**APPROVED, 'levels': {**APPROVED['levels'], 'L09': {'minNetRRByStyle': {'SWING': '3.00'}}}})
     assert 'NET_RR_UNDER_2' in _unsafe_reasons({'stopType': 'hard', 'riskPct': '1', 'netRR': '2.5', 'tradeStyle': 'SWING'}, rules)
     assert 'NET_RR_UNDER_2' not in _unsafe_reasons({'stopType': 'hard', 'riskPct': '1', 'netRR': '1.2', 'tradeStyle': 'SWING'}, effective_rules(None, APPROVED))
