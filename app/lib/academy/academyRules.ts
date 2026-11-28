@@ -24,6 +24,7 @@ export type LevelRiskFields = {
   unplannedStopMoveIsHardBlock?: boolean;
   plannedStopMoveAllowed?: boolean;
   dailyLossCapPct?: string | null;
+  minNetRRByStyle?: { SCALP?: string | null; SWING?: string | null };
   situations?: RiskSituation[];
   dailyActiveRiskCap?: string;
   weeklyCompliancePause?: string;
@@ -39,6 +40,7 @@ export type RiskRulesDocument = {
     unplannedStopMoveIsHardBlock?: boolean;
     plannedStopMoveAllowed?: boolean;
     dailyLossCapPct?: string | null;
+    minNetRRByStyle?: { SCALP?: string | null; SWING?: string | null };
   };
   levels: Record<string, LevelRiskFields>;
 };
@@ -54,6 +56,7 @@ export type EffectiveRiskRules = {
   unplannedStopMoveIsHardBlock: boolean;
   plannedStopMoveAllowed: boolean;
   dailyLossCapPct: string | null;
+  minNetRRByStyle: { SCALP?: string | null; SWING?: string | null };
   situations: RiskSituation[];
   dailyActiveRiskCap: string | null;
   weeklyCompliancePause: string | null;
@@ -96,6 +99,10 @@ export function effectiveRiskRules(
       "dailyLossCapPct" in row
         ? (row.dailyLossCapPct ?? null)
         : (defaults.dailyLossCapPct ?? null),
+    minNetRRByStyle: {
+      ...(defaults.minNetRRByStyle ?? {}),
+      ...(row.minNetRRByStyle ?? {}),
+    },
     situations: row.situations ?? [],
     dailyActiveRiskCap: row.dailyActiveRiskCap ?? null,
     weeklyCompliancePause: row.weeklyCompliancePause ?? null,
@@ -126,6 +133,7 @@ export function rulesForStage(
       unplannedStopMoveIsHardBlock: rules.unplannedStopMoveIsHardBlock,
       plannedStopMoveAllowed: rules.plannedStopMoveAllowed,
       dailyLossCapPct: rules.dailyLossCapPct,
+      minNetRRByStyle: rules.minNetRRByStyle,
     },
     situations: rules.situations,
     ...(rules.dailyActiveRiskCap ? { dailyActiveRiskCap: rules.dailyActiveRiskCap } : {}),

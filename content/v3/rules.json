@@ -4,9 +4,27 @@
     "stopRequirement": "REGISTERED_STOP",
     "mentalStopIsHardBlock": false,
     "minNetRR": "2.00",
+    "minNetRRByStyle": {
+      "SCALP": "2.00",
+      "SWING": null
+    },
     "stopBlockMode": "NO_STOP_ONLY",
     "unplannedStopMoveIsHardBlock": true,
     "plannedStopMoveAllowed": true,
+    "stopMoveReasons": {
+      "PLANNED": {
+        "writtenReasonRequired": false,
+        "hardBlock": false
+      },
+      "INVALIDATION_EXIT": {
+        "writtenReasonRequired": true,
+        "hardBlockWhenReasonMissing": true,
+        "emotionalOrUnexplained": "HEAVY_PENALTY"
+      },
+      "OTHER": {
+        "unplannedWideningOrRemoval": "HARD_BLOCK"
+      }
+    },
     "dailyLossCapPct": null
   },
   "levels": {
@@ -485,14 +503,16 @@
     }
   },
   "approval": {
-    "by": "Kamyar",
+    "by": "Kamyar via Echo, confirmed in DM",
     "date": "2026-11-22",
     "decisions": [
       "1% all levels, L05 up to 2% with chapter citation (L05-C04)",
       "hard block only when no stop is registered; mental stop not a hard block",
       "pre-planned stop move (e.g. 1.5R to break-even) allowed; unplanned widening/removal after entry = hard block",
       "no numeric daily loss cap; L05 enforces student pre-stated daily active-risk cap + weekly compliance pauses",
-      "L04/L08 use defaults"
+      "L04/L08 use defaults",
+      "minNetRR remains 2.00 as the scalp/default; minNetRRByStyle.SCALP is 2.00; minNetRRByStyle.SWING is null (situation-based). The grader does not block on R:R for swing trades. The Mentor judges whether the planned swing R:R fits the chapter's rules and the market conditions.",
+      "stop-move reason model on the daily card: PLANNED, INVALIDATION_EXIT, OTHER. INVALIDATION_EXIT requires a written non-emotional reason; the hard block applies only when that reason is missing; an emotional or unexplained exit gets the heavy penalty from the Mentor rubric. OTHER: unplanned widening or removal is still a hard block."
     ]
   }
 }

@@ -5,10 +5,10 @@ Limits come from content/v3/rules.json. The shipped defaults match the old 1% / 
 from decimal import Decimal,InvalidOperation,localcontext
 from .academy_rules import effective_rules
 from .contracts import require
-from .paper_fields import classify_stop
+from .paper_fields import classify_stop, rr_floor, stop_move_is_hard_block
 
 _REQUIRED={'currentEquity','riskAmount','netReward','stopType','evidenceRefs'}
-_OPTIONAL={'stopMoved'}
+_OPTIONAL={'stopMoved','tradeStyle','stopMove','stopMoveReason'}
 
 def _stop_blocks(stop_type, rules):
     kind=classify_stop(stop_type)
@@ -32,10 +32,9 @@ def hard_block(e, level=None, rules=None):
     with localcontext() as ctx:
         ctx.prec=120
         max_pct=Decimal(rules['maxRiskPctPerTrade'])
-        min_rr=Decimal(rules['minNetRR'])
-        blocked=_stop_blocks(e['stopType'], rules) or risk*100>equity*max_pct or reward<risk*min_rr
+        floor=rr_floor(rules, e.get('tradeStyle') if e.get('tradeStyle') in ('SCALP','SWING') else None)
+        rr_blocked=floor is not None and reward<risk*Decimal(str(floor))
+        blocked=_stop_blocks(e['stopType'], rules) or risk*100>equity*max_pct or rr_blocked or stop_move_is_hard_block(e)
         minimum=rules.get('minRiskPctPerTrade')
         if minimum: blocked=blocked or risk*100<equity*Decimal(minimum)
-        if e.get('stopMoved')=='unplanned' and rules['unplannedStopMoveIsHardBlock']: blocked=True
-        if e.get('stopMoved')=='planned' and not rules.get('plannedStopMoveAllowed', True): blocked=True
         return blocked

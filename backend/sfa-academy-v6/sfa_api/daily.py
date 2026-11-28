@@ -9,7 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP, InvalidOperation, localcontext
 from zoneinfo import ZoneInfo
 from .contracts import Invalid, SID, canonical, ident, require, text
 from .academy_rules import effective_rules, level_for_stage, rules_for_stage
-from .paper_fields import classify_stop, parse_lenient_decimal
+from .paper_fields import classify_stop, judgement_markers, parse_lenient_decimal, rr_floor, stop_move_is_hard_block
 from .plan_policy import plan_policy
 
 AMSTERDAM = ZoneInfo('Europe/Amsterdam')
@@ -24,7 +24,7 @@ OBSERVED_UNAVAILABLE = 'Observed reaction unavailable'
 GROUNDING_MAX = 8
 # A hard structural stop on a daily paper plan. Anything else is mental or no stop.
 HARD_STOPS = {'hard', 'structural', 'structuralhard', 'hardstructural', 'hardstop', 'structuralhardstop'}
-UNSAFE_REASON_ORDER = ('MENTAL_STOP', 'NO_STOP', 'UNPLANNED_STOP_MOVE', 'RISK_OVER_1PCT', 'NET_RR_UNDER_2')
+UNSAFE_REASON_ORDER = ('MENTAL_STOP', 'NO_STOP', 'STOP_MOVE_OTHER', 'INVALIDATION_REASON_REQUIRED', 'RISK_OVER_1PCT', 'NET_RR_UNDER_2')
 TASK_RE = re.compile(r'[A-Za-z0-9_.:-]{1,40}\Z')
 WEEKDAY = ('MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN')
 OPEN_STATES = ('ASSIGNMENT_ISSUED', 'REMEDIAL_ISSUED', 'PRACTICAL_OVERDUE')
@@ -282,6 +282,10 @@ def _plan(value, keys, code, limit, optional=()):
         if key not in value or value[key] in (None, ''):
             continue
         cleaned = _filled(value[key], limit, code)
+        if key == 'tradeStyle':
+            require(cleaned in ('SCALP', 'SWING'), code)
+        if key == 'stopMove':
+            require(cleaned in ('NO_MOVE', 'PLANNED', 'INVALIDATION_EXIT', 'OTHER'), code)
         if key == 'stopMoved':
             require(cleaned in ('planned', 'unplanned', 'no'), code)
         out[key] = cleaned
@@ -356,7 +360,7 @@ def validate_daily_payload(payload, assignment, now_dt):
     if day_call == 'TRADE':
         require(conditional_raw is None, 'CONDITIONAL_PLAN_NO_TRADE_ONLY')
         require(paper_raw is not None, 'PAPER_PLAN_REQUIRED')
-        paper = _plan(paper_raw, PAPER_KEYS, 'PAPER_PLAN_INVALID', 200, ('stopMoved',))
+        paper = _plan(paper_raw, PAPER_KEYS, 'PAPER_PLAN_INVALID', 200, ('stopMoved', 'tradeStyle', 'stopMove', 'stopMoveReason'))
         conditional = None
     else:
         require(paper_raw is None, 'PAPER_PLAN_TRADE_ONLY')
@@ -799,6 +803,7 @@ class DailyMixin:
             'unsafeDailyTradeCount': len(unsafe),
             'weekTradeRiskSummary': week_trade_risk_summary(entries),
             'academyRules': rules_for_stage(row.get('stage')),
+            **judgement_markers(_trade_plans(entries)),
             'entries': packet_entries,
             '_countedIds': sorted(chosen_ids),
         }
@@ -994,13 +999,15 @@ def _unsafe_reasons(paper, rules=None):
             reasons.append('MENTAL_STOP')
     elif rules['stopRequirement'] in ('HARD_STRUCTURAL', 'REGISTERED_STOP'):
         reasons.append('NO_STOP')
-    if paper.get('stopMoved') == 'unplanned' and rules['unplannedStopMoveIsHardBlock']:
-        reasons.append('UNPLANNED_STOP_MOVE')
+    if stop_move_is_hard_block(paper):
+        reasons.append('STOP_MOVE_OTHER' if paper.get('stopMove') == 'OTHER' else 'INVALIDATION_REASON_REQUIRED')
     risk_pct = _parse_num(paper.get('riskPct'))
     if risk_pct is not None and risk_pct > Decimal(rules['maxRiskPctPerTrade']):
         reasons.append('RISK_OVER_1PCT')
     net_rr = _parse_num(paper.get('netRR'))
-    if net_rr is not None and net_rr < Decimal(rules['minNetRR']):
+    style = paper.get('tradeStyle') if paper.get('tradeStyle') in ('SCALP', 'SWING') else None
+    floor = rr_floor(rules, style)
+    if floor is not None and net_rr is not None and net_rr < Decimal(str(floor)):
         reasons.append('NET_RR_UNDER_2')
     return [code for code in UNSAFE_REASON_ORDER if code in reasons]
 

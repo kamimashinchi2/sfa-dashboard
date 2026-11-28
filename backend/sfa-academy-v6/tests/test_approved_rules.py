@@ -34,9 +34,15 @@ def test_approved_file_changes_the_stop_gate():
     assert rules["mentalStopIsHardBlock"] is False
     assert hard_block(evidence("MENTAL"), rules=rules) is False
     assert hard_block(evidence("NONE"), rules=rules) is True
-    assert hard_block(evidence(stopMoved="unplanned"), rules=rules) is True
-    assert hard_block(evidence(stopMoved="planned"), rules=rules) is False
-    assert hard_block(evidence(), rules=rules) is False
+    assert hard_block(evidence(tradeStyle="SCALP", netReward="150"), rules=rules) is True
+    assert hard_block(evidence(tradeStyle="SWING", netReward="150"), rules=rules) is False
+    assert hard_block(evidence(netReward="150"), rules=rules) is True
+    assert hard_block(evidence(stopMove="PLANNED"), rules=rules) is False
+    assert hard_block(evidence(stopMove="NO_MOVE"), rules=rules) is False
+    assert hard_block(evidence(stopMove="OTHER"), rules=rules) is True
+    assert hard_block(evidence(stopMove="INVALIDATION_EXIT", stopMoveReason=""), rules=rules) is True
+    assert hard_block(evidence(stopMove="INVALIDATION_EXIT", stopMoveReason="The level broke."), rules=rules) is False
+    assert hard_block(evidence(stopMoved="unplanned"), rules=rules) is False
 
 
 def test_two_percent_is_allowed_only_in_l05():
@@ -70,6 +76,30 @@ def test_reset_test_account_refuses_a_student_and_clears_a_flagged_one(svc, acco
     row = svc.db.rows("SELECT is_test_account, stage, current_week FROM students WHERE student=?", (student["student"],))[0]
     assert row["is_test_account"] and row["stage"] == 1 and row["current_week"] == 1
     assert len(svc.db.rows("SELECT week FROM weeks WHERE student=?", (student["student"],))) == 1
+
+
+def test_echo_packet_markers_and_a_level_style_override(svc, account):
+    from sfa_api.daily import _unsafe_reasons
+    from sfa_api.academy_rules import effective_rules
+    student, _session = account
+    _arm = __import__('tests.test_daily_log', fromlist=['_arm'])._arm
+    _trade = __import__('tests.test_daily_log', fromlist=['_trade'])._trade
+    at = __import__('tests.test_daily_log', fromlist=['at']).at
+    _arm(svc, student, at(2026, 11, 24, 9), stage=1)
+    svc.create_daily_entry(student, _trade(tradeStyle='SWING', netRR='1.2', stopMove='INVALIDATION_EXIT', stopMoveReason='The swing high failed.'))
+    sid = __import__('tests.test_daily_log', fromlist=['_submit_friday'])._submit_friday(svc, student)
+    packet = next(item for item in svc.queue() if item['requestId'] == 'practical:' + sid)['dailyLog']
+    assert packet['swingRRJudgement'] == 'MENTOR'
+    assert packet['invalidationExitJudgement'] == 'MENTOR'
+    assert packet['invalidationExitPolicy'] == 'HEAVY_PENALTY'
+    assert packet['academyRules']['situations']
+    view = json.dumps(svc.daily_log_view(student))
+    assert 'swingRRJudgement' not in view and 'HEAVY_PENALTY' not in view and 'invalidationExitJudgement' not in view
+    rules = effective_rules('L09', {**APPROVED, 'levels': {**APPROVED['levels'], 'L09': {'minNetRRByStyle': {'SWING': '3.00'}}}})
+    assert 'NET_RR_UNDER_2' in _unsafe_reasons({'stopType': 'hard', 'riskPct': '1', 'netRR': '2.5', 'tradeStyle': 'SWING'}, rules)
+    assert 'NET_RR_UNDER_2' not in _unsafe_reasons({'stopType': 'hard', 'riskPct': '1', 'netRR': '1.2', 'tradeStyle': 'SWING'}, effective_rules(None, APPROVED))
+    assert 'STOP_MOVE_OTHER' in _unsafe_reasons({'stopType': 'hard', 'riskPct': '1', 'netRR': '3', 'tradeStyle': 'SCALP', 'stopMove': 'OTHER'}, effective_rules(None, APPROVED))
+    assert _unsafe_reasons({'stopType': 'hard', 'riskPct': '1', 'netRR': '3', 'stopMoved': 'unplanned'}, effective_rules(None, APPROVED)) == []
 
 
 def test_old_free_text_paper_fields_parse():

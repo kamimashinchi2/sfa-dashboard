@@ -351,8 +351,8 @@ export function generate(repoRoot) {
   const riskLevels = {};
   for (const [level, row] of Object.entries(pack.rules.levels)) {
     const copy = {};
-    for (const field of ["maxRiskPctPerTrade", "minRiskPctPerTrade", "stopRequirement", "mentalStopIsHardBlock", "minNetRR", "stopBlockMode", "unplannedStopMoveIsHardBlock", "plannedStopMoveAllowed", "dailyLossCapPct"]) {
-      if (row[field] != null) copy[field] = row[field];
+    for (const field of ["maxRiskPctPerTrade", "minRiskPctPerTrade", "stopRequirement", "mentalStopIsHardBlock", "minNetRR", "minNetRRByStyle", "stopBlockMode", "unplannedStopMoveIsHardBlock", "plannedStopMoveAllowed", "stopMoveReasons", "dailyLossCapPct"]) {
+      if (row[field] !== undefined) copy[field] = row[field];
     }
     riskLevels[level] = copy;
   }

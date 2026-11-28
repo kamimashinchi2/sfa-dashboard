@@ -18,7 +18,7 @@ NOTICE='Your learning work and grades are stored on the academy server; Echo and
 PLAN_MISSING_EN='plan missing: redo and re-upload'
 PLAN_MISSING_FA='طرح نیست: دوباره انجام دهید و دوباره بارگذاری کنید'
 # Mentor-only fields. Students see feedback, not these notes or answer material.
-STUDENT_HIDDEN={'echoNotes','noPlanReason','correctAnswer','leaseToken','sessionToken','password','password_hash','passwordHash','contentDigest','academyRules','approval','situations','dailyActiveRiskCap','weeklyCompliancePause'}
+STUDENT_HIDDEN={'echoNotes','noPlanReason','correctAnswer','leaseToken','sessionToken','password','password_hash','passwordHash','contentDigest','academyRules','approval','situations','dailyActiveRiskCap','weeklyCompliancePause','swingRRJudgement','invalidationExitJudgement','invalidationExitPolicy'}
 
 def redact_student(value):
     """Drop mentor-only notes from a student payload, including JSON stored as text."""

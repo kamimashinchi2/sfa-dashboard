@@ -57,11 +57,27 @@ describe("approved risk rules", () => {
     expect(practicalHardBlock({ ...clean, stopType: "NONE" }, rules)).toBe(true);
   });
 
-  it("blocks an unplanned stop move and allows a planned break-even move", () => {
-    const rules = effectiveRiskRules("L05", approved);
-    expect(practicalHardBlock({ ...clean, stopMoved: "unplanned" }, rules)).toBe(true);
-    expect(practicalHardBlock({ ...clean, stopMoved: "planned" }, rules)).toBe(false);
-    expect(practicalHardBlock(clean, rules)).toBe(false);
+  it("enforces the scalp floor and leaves swing reward to the mentor", () => {
+    const rules = effectiveRiskRules(null, approved);
+    const low = { ...clean, riskAmount: "100", netReward: "150" };
+    expect(practicalHardBlock({ ...low, tradeStyle: "SCALP" }, rules)).toBe(true);
+    expect(practicalHardBlock({ ...low, tradeStyle: "SWING" }, rules)).toBe(false);
+    expect(practicalHardBlock(low, rules)).toBe(true);
+    const overridden = effectiveRiskRules("L09", {
+      ...approved,
+      levels: { ...approved.levels, L09: { minNetRRByStyle: { SWING: "3.00" } } },
+    });
+    expect(practicalHardBlock({ ...clean, tradeStyle: "SWING", riskAmount: "100", netReward: "250" }, overridden)).toBe(true);
+  });
+
+  it("scores the new stop-move reasons and ignores a plan that omits them", () => {
+    const rules = effectiveRiskRules(null, approved);
+    expect(practicalHardBlock({ ...clean, stopMove: "PLANNED" }, rules)).toBe(false);
+    expect(practicalHardBlock({ ...clean, stopMove: "NO_MOVE" }, rules)).toBe(false);
+    expect(practicalHardBlock({ ...clean, stopMove: "OTHER" }, rules)).toBe(true);
+    expect(practicalHardBlock({ ...clean, stopMove: "INVALIDATION_EXIT", stopMoveReason: "" }, rules)).toBe(true);
+    expect(practicalHardBlock({ ...clean, stopMove: "INVALIDATION_EXIT", stopMoveReason: "The level broke." }, rules)).toBe(false);
+    expect(practicalHardBlock({ ...clean, stopMoved: "unplanned" }, rules)).toBe(false);
   });
 
   it("puts L05 situations and pause notes in the mentor packet, not the approval block", () => {

@@ -5,9 +5,27 @@ export const V3_RISK_RULES = {
     "stopRequirement": "REGISTERED_STOP",
     "mentalStopIsHardBlock": false,
     "minNetRR": "2.00",
+    "minNetRRByStyle": {
+      "SCALP": "2.00",
+      "SWING": null
+    },
     "stopBlockMode": "NO_STOP_ONLY",
     "unplannedStopMoveIsHardBlock": true,
     "plannedStopMoveAllowed": true,
+    "stopMoveReasons": {
+      "PLANNED": {
+        "writtenReasonRequired": false,
+        "hardBlock": false
+      },
+      "INVALIDATION_EXIT": {
+        "writtenReasonRequired": true,
+        "hardBlockWhenReasonMissing": true,
+        "emotionalOrUnexplained": "HEAVY_PENALTY"
+      },
+      "OTHER": {
+        "unplannedWideningOrRemoval": "HARD_BLOCK"
+      }
+    },
     "dailyLossCapPct": null
   },
   "levels": {

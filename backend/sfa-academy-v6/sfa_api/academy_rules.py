@@ -67,6 +67,7 @@ def effective_rules(level=None, document=None):
         'stopRequirement': _pick(row, defaults, 'stopRequirement', 'REGISTERED_STOP'),
         'mentalStopIsHardBlock': bool(mental),
         'minNetRR': _pick(row, defaults, 'minNetRR', '2.00'),
+        'minNetRRByStyle': {**(defaults.get('minNetRRByStyle') or {}), **(row.get('minNetRRByStyle') or {})},
         'stopBlockMode': mode,
         'unplannedStopMoveIsHardBlock': bool(move),
         'plannedStopMoveAllowed': bool(planned) if planned is not None else True,

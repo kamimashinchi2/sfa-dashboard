@@ -8,6 +8,7 @@ import {
 } from "./thresholds";
 import { effectiveRiskRules, type EffectiveRiskRules } from "./academyRules";
 import { classifyStop } from "./paperParse";
+import { rrFloor, stopMoveHardBlock } from "./paperPlanRules";
 
 export type QuizAnswer = string | number | number[] | null | undefined;
 
@@ -302,6 +303,9 @@ export function practicalHardBlock(
     stopType: string;
     /** Absent means the stop-move question was not asked. It is not a violation. */
     stopMoved?: string | null;
+    tradeStyle?: string | null;
+    stopMove?: string | null;
+    stopMoveReason?: string | null;
   },
   rules: EffectiveRiskRules = effectiveRiskRules(null),
 ): boolean {
@@ -311,8 +315,7 @@ export function practicalHardBlock(
   } else if (stopClass !== "HARD_STRUCTURAL") {
     if (rules.stopRequirement === "HARD_STRUCTURAL" || rules.stopRequirement === "REGISTERED_STOP") return true;
   }
-  if (evidence.stopMoved === "unplanned" && rules.unplannedStopMoveIsHardBlock) return true;
-  if (evidence.stopMoved === "planned" && rules.plannedStopMoveAllowed === false) return true;
+  if (stopMoveHardBlock(evidence)) return true;
   const equity = parseDec(evidence.currentEquity);
   const risk = parseDec(evidence.riskAmount);
   const reward = parseDec(evidence.netReward);
@@ -327,7 +330,8 @@ export function practicalHardBlock(
   ) {
     return true;
   }
-  if (decCompare(reward.value, decMul(risk.value, rules.minNetRR)) < 0) return true;
+  const floor = rrFloor(rules, evidence.tradeStyle);
+  if (floor != null && decCompare(reward.value, decMul(risk.value, floor)) < 0) return true;
   return false;
 }
 

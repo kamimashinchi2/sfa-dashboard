@@ -109,6 +109,7 @@ describe("daily log card", () => {
         if (field instanceof HTMLSelectElement) setSelect(field, value === "hard" ? "HARD_STRUCTURAL" : value);
         else setValue(field as HTMLInputElement, value);
       }
+      setSelect(container?.querySelector("[data-testid=paper-tradeStyle]") as HTMLSelectElement, "SCALP");
       container?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     });
     await flush();
@@ -116,16 +117,24 @@ describe("daily log card", () => {
     expect(traded).not.toHaveProperty("testLocalDate");
     expect(traded.dayCall).toBe("TRADE");
     expect(traded.paperPlan).not.toBeNull();
-    expect(traded.paperPlan).toMatchObject({ entry: "1.0850", stopLevel: "1.0820", target: "1.0920", riskPct: "1", stopType: "HARD_STRUCTURAL" });
-    expect(traded.paperPlan).not.toHaveProperty("stopMoved");
+    expect(traded.paperPlan).toMatchObject({
+      entry: "1.0850",
+      stopLevel: "1.0820",
+      target: "1.0920",
+      riskPct: "1",
+      stopType: "HARD_STRUCTURAL",
+      tradeStyle: "SCALP",
+    });
+    expect(traded.paperPlan).not.toHaveProperty("stopMove");
 
     await act(async () => {
-      setSelect(container?.querySelector("[data-testid=paper-stopMoved]") as HTMLSelectElement, "planned");
+      setSelect(container?.querySelector("[data-testid=paper-stopMove]") as HTMLSelectElement, "PLANNED");
       container?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     });
     await flush();
-    const moved = posts.at(-1) as { paperPlan: { stopMoved?: string } };
-    expect(moved.paperPlan.stopMoved).toBe("planned");
+    const moved = posts.at(-1) as { paperPlan: { stopMove?: string; tradeStyle?: string } };
+    expect(moved.paperPlan.stopMove).toBe("PLANNED");
+    expect(moved.paperPlan.tradeStyle).toBe("SCALP");
 
     await act(async () => {
       container?.querySelectorAll("[data-testid=day-call] button")[1]?.dispatchEvent(new MouseEvent("click", { bubbles: true }));

@@ -49,3 +49,46 @@ def parse_lenient_decimal(value):
     except InvalidOperation:
         return None
     return number if number.is_finite() else None
+
+
+def rr_floor(rules, style):
+    """SCALP uses its floor. SWING uses its own floor, and null means no floor.
+    A missing style falls back to minNetRR.
+    """
+    floors = rules.get('minNetRRByStyle') or {}
+    if style in ('SCALP', 'SWING') and style in floors:
+        return floors[style]
+    return rules.get('minNetRR')
+
+
+def stop_move_is_hard_block(paper):
+    """Score only stopMove. A plan that omits it is unscored on that question."""
+    if not isinstance(paper, dict):
+        return False
+    move = paper.get('stopMove')
+    if move in (None, ''):
+        return False
+    if move == 'OTHER':
+        return True
+    if move == 'INVALIDATION_EXIT':
+        reason = paper.get('stopMoveReason')
+        return not (isinstance(reason, str) and reason.strip())
+    return False
+
+
+def judgement_markers(plans):
+    """Echo-only markers. Student responses must not include these keys."""
+    markers = {}
+    if any(isinstance(item.get('paper'), dict) and item['paper'].get('tradeStyle') == 'SWING' for item in plans):
+        markers['swingRRJudgement'] = 'MENTOR'
+    explained = [
+        item for item in plans
+        if isinstance(item.get('paper'), dict)
+        and item['paper'].get('stopMove') == 'INVALIDATION_EXIT'
+        and isinstance(item['paper'].get('stopMoveReason'), str)
+        and item['paper']['stopMoveReason'].strip()
+    ]
+    if explained:
+        markers['invalidationExitJudgement'] = 'MENTOR'
+        markers['invalidationExitPolicy'] = 'HEAVY_PENALTY'
+    return markers
