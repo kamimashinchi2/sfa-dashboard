@@ -138,6 +138,25 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
     };
   }, [locale]);
 
+  const refreshAccount = async () => {
+    const [meRes, asg] = await Promise.all([
+      fetch("/api/mentor/me", { credentials: "same-origin", cache: "no-store" }),
+      fetch("/api/mentor/assignment", { credentials: "same-origin", cache: "no-store" }),
+    ]);
+    if (meRes.ok) setMe((await meRes.json()) as Me);
+    if (asg.ok) {
+      const body = (await asg.json()) as { status?: string; assignment?: Assignment | null };
+      setWeekStatus(body.status ?? null);
+      setAssignment(body.assignment ?? null);
+    }
+  };
+
+  const notePracticalSubmitted = () => {
+    setWeekStatus("PRACTICAL_SUBMITTED");
+    setMe((cur) => (cur ? { ...cur, status: "PRACTICAL_SUBMITTED" } : cur));
+    void refreshAccount();
+  };
+
   useEffect(() => {
     if (!me) return;
     let timer = 0;
@@ -399,8 +418,11 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
       </section>
 
       {assignment?.dailyTasks ? <DailyLogCard locale={locale} tasks={assignment.dailyTasks} /> : null}
-      {me && (weekStatus === "ASSIGNMENT_ISSUED" || weekStatus === "REMEDIAL_ISSUED" || weekStatus === "PRACTICAL_OVERDUE" || me.status === "ASSIGNMENT_ISSUED" || me.status === "REMEDIAL_ISSUED" || me.status === "PRACTICAL_OVERDUE") ? (
-        <PracticalUpload locale={locale} />
+      {me &&
+      ["ASSIGNMENT_ISSUED", "REMEDIAL_ISSUED", "PRACTICAL_OVERDUE", "PRACTICAL_SUBMITTED"].some(
+        (status) => status === weekStatus || status === me.status,
+      ) ? (
+        <PracticalUpload locale={locale} onSubmitted={notePracticalSubmitted} />
       ) : me ? (
         <p className="text-sm text-fog" data-testid="practical-closed">
           {locale === "fa"
