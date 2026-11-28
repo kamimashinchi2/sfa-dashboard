@@ -1,0 +1,34 @@
+{
+  "code": "MCFX-L03-C10",
+  "level": "L03",
+  "order": 10,
+  "title": {
+    "fa": "فیلترها، زمینه بازار و محدودیت‌های یک روش",
+    "en": "Filters, Market Context, and Limitations of a Method"
+  },
+  "body": {
+    "fa": "هیچ قانون معاملاتی در تمام رژیم‌های بازار عملکرد یکسانی ندارد؛ بنابراین تعیین زمینه مجاز اجرا و فیلترهای غیرمبهم بخش جدایی‌ناپذیر طراحی استراتژی است.\n\n### ۱. طراحی فیلترهای مجاز و پرهیز از پیچیدگی بی‌رویه\n- **زمینه بازار (Market Context):** مشخص کردن اینکه قانون برای بازار روندی، دامنه‌ای یا زمان‌بندی جلسات معاملاتی خاص (مانند هم‌پوشانی لندن و نیویورک) طراحی شده است.\n- **محدودیت فیلترها:** افزودن پی‌درپی شرط‌ها و فیلترهای متعدد برای حذف تک‌تک معاملات زیان‌ده گذشته، به جای تقویت منطق استراتژی، منجر به برازش بیش‌ازحد (Overfitting) می‌شود.\n- **ثبت محدودیت‌ها:** هر سند قانون باید به‌صراحت بیان کند که در چه شرایطی (مانند زمان انتشار اخبار با نوسان شدید یا بازارهای کم‌نقدینگی) اجرا متوقف می‌شود.",
+    "en": "No trading rule performs identically across all market regimes; therefore, defining the permitted execution context and unambiguous filters is an integral part of strategy design.\n\n### 1. Designing Permitted Filters and Avoiding Excessive Complexity\n- Market Context: Specifying whether the rule is designed for a trending market, a range-bound market, or specific trading session timings (such as the London and New York overlap).\n- Limitation on Filters: Repeatedly adding numerous conditions and filters to eliminate individual past losing trades, instead of strengthening strategy logic, leads to Overfitting.\n- Recording Limitations: Every rule document must explicitly state under what conditions (such as during major news releases with high volatility or low-liquidity markets) execution stops."
+  },
+  "question": {
+    "fa": "چرا افزودن پی‌درپی شرط‌ها و فیلترهای متعدد برای حذف تک‌تک معاملات زیان‌ده گذشته به جای تقویت منطق استراتژی منجر به Overfitting می‌شود، و چرا باید شرایط توقف اجرا پیش از معامله در سند قانون ثبت شود؟",
+    "en": "Why does repeatedly adding numerous conditions and filters to eliminate individual past losing trades instead of strengthening strategy logic lead to Overfitting, and why must execution-stop conditions be recorded in the rule document beforehand?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "زمینه بازار (روندی، دامنه‌ای یا جلسات معاملاتی خاص مانند هم‌پوشانی لندن و نیویورک) و شرایط توقف اجرا (مانند انتشار اخبار با نوسان شدید یا بازارهای کم‌نقدینگی) را به‌صراحت مشخص می‌کنم.",
+      "en": "I explicitly specify Market Context (trending, range-bound, or specific sessions such as London and New York overlap) and conditions under which execution stops (such as high-volatility news releases or low-liquidity markets)."
+    },
+    {
+      "fa": "از افزودن پی‌درپی فیلترها برای حذف تک‌تک معاملات زیان‌ده گذشته خودداری می‌کنم تا دچار Overfitting نشوم.",
+      "en": "I avoid repeatedly adding filters to eliminate individual past losing trades so I do not cause Overfitting."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L03-C10.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L03-C10; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

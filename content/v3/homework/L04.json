@@ -1,0 +1,43 @@
+{
+  "level": "L04",
+  "dailyTask": {
+    "fa": "از دوشنبه تا جمعه (حداقل ۳ روز معاملاتی)، یک گزارش تحلیل کلان و سناریونویسی بنیادی بر پایه داده‌های تقویم اقتصادی، تورم (CPI، PCE و PPI)، بازار کار (NFP، نرخ بیکاری، نرخ مشارکت و دستمزدها)، رشد اقتصادی (GDP و شاخص‌های پیش‌رو/هم‌زمان/پس‌رو) و سیاست بانک مرکزی / FOMC / Forward Guidance تنظیم و ثبت کنید؛ شامل رژیم کلان، Previous/Forecast/Actual، Revisions و Pre-pricing، تفکیک واکنش لحظه‌ای (۱۰ تا ۳۰ دقیقه اول) از فاز هضم اطلاعات نهادی، سناریوی اصلی و جایگزین، و شرط ابطال بنیادی (Fundamental Invalidation) پیش از هر موضع معاملاتی.",
+    "en": "From Monday to Friday (at least 3 trading days), prepare and log a macro analysis and fundamental scenario report grounded in economic calendar data, inflation (CPI, PCE, and PPI), labor market (NFP, unemployment rate, participation rate, and wages), economic growth (GDP and leading/coincident/lagging indicators), and central bank / FOMC / Forward Guidance policy; include macro regime, Previous/Forecast/Actual, Revisions, and Pre-pricing, distinguish the initial 10- to 30-minute impulse response from institutional information digestion, and state Base Case, Alternative Scenario, and Fundamental Invalidation before any trading position."
+  },
+  "groundingChapters": [
+    "MCFX-L04-C01",
+    "MCFX-L04-C02",
+    "MCFX-L04-C03",
+    "MCFX-L04-C04",
+    "MCFX-L04-C05",
+    "MCFX-L04-C06",
+    "MCFX-L04-C07",
+    "MCFX-L04-C08"
+  ],
+  "checklist": [
+    {
+      "fa": "رژیم کلان (مانند رشد قوی/ضعیف و تورم بالا/پایین یا رکود تورمی)، داده قبلی (Previous)، پیش‌بینی اجماع (Forecast)، داده واقعی (Actual)، غافلگیری (Surprise)، بازنگری داده‌های گذشته (Revisions) و میزان قیمت‌گذاری قبلی بازار (Pre-pricing) ثبت شده باشد.",
+      "en": "Macro regime (such as strong/weak growth and high/low inflation or stagflation), Previous data, consensus Forecast, Actual release, Surprise, prior-data Revisions, and prior market pricing (Pre-pricing) are recorded."
+    },
+    {
+      "fa": "نام فصل مرجع (به‌ویژه MCFX-L04-C07 و MCFX-L04-C08 که پرهیز از معامله مستقیم در ۱۰ دقیقه اول انتشار داده‌های رتبه یک و اقدام خروج فوری در صورت تحقق شرط ابطال بنیادی را مطرح می‌کنند، در حالی که سایر فصل‌های این هفته درصد ریسک ثابت، حد ضرر نقطه‌ای/قیمتی یا نسبت R:R را مشخص نکرده‌اند) و قاعده ریسک یا خروج به‌کاررفته ذکر شده باشد (بدون اختراع عدد یا نسبت R:R که در منابع این فصل‌ها نیامده است)، همراه با توضیح اینکه چرا این انتخاب با وضعیت رژیم کلان/انتشار داده رتبه یک/تله نقدینگی و ذهنیت پرهیز از واکنش هیجانی به داده خام یا متأخر، جداسازی داده از اجماع، و توجه به بازنگری‌ها و شرط ابطال هم‌خوانی دارد.",
+      "en": "The reference chapter (especially MCFX-L04-C07 and MCFX-L04-C08, which note avoiding direct trading in the first 10 minutes after Tier-1 releases and immediate exit upon Fundamental Invalidation, whereas other chapters this week do not state a fixed risk percentage, price/point Stop Loss, or R:R ratio) and the applied risk or exit rule are named (without inventing numbers or R:R ratios not stated in these chapters), along with why that choice fits the macro regime/Tier-1 release/liquidity trap situation and a mindset of avoiding emotional reactions to headline or lagging data, not isolating data from consensus, and accounting for revisions and invalidation."
+    },
+    {
+      "fa": "تحلیل لایه‌ای شاخص‌های کلان (CPI، PCE، PPI، Core و Disinflation در برابر Deflation؛ NFP، نرخ بیکاری، نرخ مشارکت و میانگین دستمزد ساعتی؛ GDP، اجزای آن و شاخص‌های پیش‌رو/هم‌زمان/پس‌رو؛ و لحن Hawkish/Dovish و Forward Guidance/Dot Plot/FOMC همراه با اثر بر بازده اوراق، DXY و نرخ واقعی/طلا) انجام شده باشد.",
+      "en": "Layered macro analysis is completed across CPI, PCE, PPI, Core, and Disinflation versus Deflation; NFP, unemployment rate, participation rate, and average hourly earnings; GDP, its components, and leading/coincident/lagging indicators; and Hawkish/Dovish tone and Forward Guidance/Dot Plot/FOMC along with effects on bond yields, DXY, and real rates/gold."
+    },
+    {
+      "fa": "واکنش لحظه‌ای (تله نقدینگی و بازه ۱۰ تا ۳۰ دقیقه اول با گسترش اسپرد و نوسان شلاقی HFTها) از روند پایدار (فاز هضم اطلاعات نهادی از ۴ ساعت به بعد) جدا شده و سناریوی اصلی، سناریوی جایگزین و شرط ابطال بنیادی پیش از معامله نوشته شده باشد.",
+      "en": "The impulse response (liquidity trap and first 10 to 30 minutes with widened spreads and HFT whipsaws) is separated from a sustained trend (institutional information digestion phase from 4 hours onward), and Base Case, Alternative Scenario, and Fundamental Invalidation are written before trading."
+    }
+  ],
+  "fridayPlanRequired": false,
+  "riskDrill": {
+    "fa": "تمرین عددی بر پایه فصل چهارم (سناریوی ۱ و تمرین گزارش اشتغال) و فصل ششم (کشور فرضی Alpha): (۱) با NFP پیش‌بینی‌شده ۱۷۰ هزار، NFP واقعی ۱۹۵ هزار و مجموع بازنگری‌های دو ماه گذشته منفی ۴۰ هزار، تعدیل خالص NFP برابر ۱۵۵ هزار شغل است (و در سناریوی ۱ فصل چهارم، با پیش‌بینی ۱۸۰ هزار، NFP اعلامی ۲۱۰ هزار و بازنگری‌های منفی ۳۵ هزار و ۱۵ هزار، مجموع بازنگری‌ها منفی ۵۰ هزار و تعدیل واقعی ۱۶۰ هزار شغل است). (۲) در کشور Alpha با رشد GDP اسمی سالانه 7.5% و GDP Deflator برابر 5.0%، نرخ رشد واقعی GDP برابر 7.5% - 5.0% = 2.5% است که در کنار افت فروش نهایی (-0.8%)، انباشت موجودی انبار، افت ISM Manufacturing PMI به 47.3 و CPI هسته 4.8% تحلیل می‌شود.",
+    "en": "Numeric drill based on Chapter 4 (Scenario 1 and the employment report exercise) and Chapter 6 (hypothetical country Alpha): (1) with forecast NFP of 170,000, actual NFP of 195,000, and prior two months' revisions totaling negative 40,000, net NFP adjustment is 155,000 jobs (and in Chapter 4 Scenario 1, with 180,000 forecast, 210,000 released NFP, and negative revisions of 35,000 and 15,000, total revisions are negative 50,000 and true adjustment is 160,000 jobs). (2) In country Alpha with annual nominal GDP growth of 7.5% and GDP Deflator of 5.0%, real GDP growth is 7.5% - 5.0% = 2.5%, analyzed alongside falling final sales (-0.8%), inventory buildup, ISM Manufacturing PMI falling to 47.3, and Core CPI at 4.8%."
+  },
+  "gaps": [
+    "NOT IN SOURCES: None of MCFX-L04-C01 through MCFX-L04-C08 defines a chapter-specific risk-per-trade percentage cap, a price/point Stop Loss rule, or a minimum R:R ratio floor; MCFX-L04-C07 and MCFX-L04-C08 state behavioral/risk cautions (avoiding direct trading in the first 10 minutes after Tier-1 releases and immediate exit upon Fundamental Invalidation)."
+  ]
+}

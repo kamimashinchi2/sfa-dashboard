@@ -1,0 +1,42 @@
+{
+  "code": "MCFX-L02-C04",
+  "level": "L02",
+  "order": 4,
+  "title": {
+    "fa": "حد ضرر (Stop Loss) و ریسک اجرای خروج",
+    "en": "Stop Loss and Exit Execution Risk"
+  },
+  "body": {
+    "fa": "تعیین سطح حد ضرر در برنامه معاملاتی به معنای تضمین بسته شدن معامله دقیقاً در همان قیمت نیست. در بازارهای واقعی، فاصله میان قیمت فعال‌سازی دستور و **قیمت اجرای واقعی** می‌تواند در زمان نوسان شدید یا شکاف قیمتی، زیان نهایی را از برآورد اولیه فراتر ببرد.\n\n### ۱. تفاوت سطح فعال‌سازی با **قیمت اجرای واقعی**\nدر پلتفرم **MetaTrader 5**، قرار دادن **Stop Loss** روی یک سطح قیمتی، هنگام رسیدن قیمت مرجع به آن سطح یک دستور خروج به بازار ارسال می‌کند:\n\n- در موقعیت **خرید** **(Long)**، دستور خروج یک سفارش **فروش** است که معمولاً با رسیدن قیمت **Bid** به سطح حد ضرر فعال می‌شود.\n- در موقعیت **فروش** **(Short)**، دستور خروج یک سفارش **خرید** است که معمولاً با رسیدن قیمت **Ask** به سطح حد ضرر فعال می‌گردد.\n\nقیمت ثبت‌شده در گزارش معامله (Deal) همان **قیمت اجرای واقعی** است و اختلاف آن با سطح فعال‌سازی، هزینه ناشی از لغزش خروج را مشخص می‌کند.\n\n### ۲. مقایسه سه **سناریوی خروج** در عمل\nفرض کنید یک موقعیت **خرید** به حجم 0.02 لات (معادل ۲ اونس در قرارداد ۱۰۰ اونسی) در قیمت 2400.00 باز شده، سطح حد ضرر روی 2395.00 تنظیم شده و کمیسیون رفت‌وبرگشت کل 0.12 دلار است:\n\n| **سناریوی خروج** | **قیمت اجرای واقعی خروج** | **زیان قیمتی معامله** | **زیان خالص با کارمزد** | **اختلاف با زیان برنامه‌ریزی‌شده** |\n| --- | --- | --- | --- | --- |\n| **اجرا دقیقاً روی سطح** | 2395.00 | 10.00 USD | 10.12 USD | 0.00 USD |\n| **اجرا با لغزش جزئی** | 2393.50 | 13.00 USD | 13.12 USD | +3.00 USD زیان اضافه |\n| **شکاف قیمتی (Gap)** | 2391.80 | 16.40 USD | 16.52 USD | +6.40 USD زیان اضافه |\n\n\nاگر نرم‌افزار معاملاتی سود و زیان خالص را مستقیماً بر پایه **قیمت اجرای واقعی** محاسبه کرده باشد، نباید اختلاف لغزش را دوباره از نتیجه کسر کرد.\n\n### ۳. مدیریت ریسک در برابر شکاف قیمتی\nاز آنجا که حد ضرر سقف قطعی و تضمینی زیان در زمان انتشار اخبار مهم یا بازگشایی بازار نیست، معامله‌گر باید با انتخاب حجم محافظه‌کارانه، پرهیز از جابه‌جایی بی‌قاعده حد ضرر و کنترل رویدادهای پرنوسان، تاب‌آوری حساب را حفظ کند.",
+    "en": "Setting a **Stop Loss** level in a trading plan does not mean guaranteeing that the trade will close at that exact price. In real markets, the gap between the order activation price and the actual execution price can push the final loss beyond the initial estimate during high volatility or a price gap.\n\n### 1. Difference Between Activation Level and Actual Execution Price\nOn the **MetaTrader 5** platform, placing a **Stop Loss** on a price level sends an exit order to the market when the reference price reaches that level:\n\n- In a Long position, the exit order is a sell order that typically activates when the **Bid** price reaches the **Stop Loss** level.\n- In a Short position, the exit order is a buy order that typically activates when the **Ask** price reaches the **Stop Loss** level.\n\nThe price recorded in the trade report (Deal) is the actual execution price, and its difference from the activation level determines the cost resulting from exit slippage.\n\n### 2. Comparing Three Exit Scenarios in Practice\nSuppose a Long position of 0.02 lots (equivalent to 2 ounces in a 100-ounce contract) is opened at 2400.00, the **Stop Loss** is set at 2395.00, and total round-trip commission is $0.12:\n\n| **Exit Scenario** | **Actual Exit Execution Price** | **Trade Price Loss** | **Net Loss with Commission** | **Difference from Planned Loss** |\n| --- | --- | --- | --- | --- |\n| **Execution exact on level** | 2395.00 | 10.00 USD | 10.12 USD | 0.00 USD |\n| **Execution with minor slippage** | 2393.50 | 13.00 USD | 13.12 USD | +3.00 USD extra loss |\n| **Price gap (Gap)** | 2391.80 | 16.40 USD | 16.52 USD | +6.40 USD extra loss |\n\n\nIf the trading software has calculated net profit and loss directly based on the actual execution price, the slippage difference must not be deducted again from the result.\n\n### 3. Risk Management Against Price Gaps\nBecause a **Stop Loss** is not a definitive, guaranteed loss ceiling during major news releases or market openings, the trader must preserve account resilience by choosing a conservative volume, avoiding arbitrary movement of the **Stop Loss**, and controlling volatile events."
+  },
+  "workedExample": {
+    "fa": "در موقعیت **خرید** به حجم 0.02 لات (۲ اونس در قرارداد ۱۰۰ اونسی) با ورود در 2400.00، حد ضرر در 2395.00 و کمیسیون رفت‌وبرگشت کل 0.12 دلار:\n1. **اجرا دقیقاً روی سطح** (2395.00): زیان قیمتی 10.00 USD و **زیان خالص با کارمزد** 10.12 USD (اختلاف 0.00 USD).\n2. **اجرا با لغزش جزئی** (2393.50): زیان قیمتی 13.00 USD و **زیان خالص با کارمزد** 13.12 USD (+3.00 USD زیان اضافه نسبت به زیان برنامه‌ریزی‌شده).\n3. شکاف قیمتی / Gap (2391.80): زیان قیمتی 16.40 USD و **زیان خالص با کارمزد** 16.52 USD (+6.40 USD زیان اضافه نسبت به زیان برنامه‌ریزی‌شده).",
+    "en": "For a Long position of 0.02 lots (2 ounces in a 100-ounce contract) entered at 2400.00, **Stop Loss** at 2395.00, and total round-trip commission of $0.12:\n1. Execution exact on level (2395.00): Price loss is 10.00 USD and net loss with commission is 10.12 USD (0.00 USD difference).\n2. Execution with minor slippage (2393.50): Price loss is 13.00 USD and net loss with commission is 13.12 USD (+3.00 USD extra loss vs. planned loss).\n3. Price gap / Gap (2391.80): Price loss is 16.40 USD and net loss with commission is 16.52 USD (+6.40 USD extra loss vs. planned loss)."
+  },
+  "riskExample": {
+    "fa": "حد ضرر سقف قطعی و تضمینی زیان در زمان انتشار اخبار مهم یا بازگشایی بازار نیست؛ در مثال فصل (**خرید** 0.02 لات در 2400.00 با حد ضرر 2395.00 و کمیسیون 0.12 دلار)، زیان برنامه‌ریزی‌شده 10.12 USD است اما در لغزش جزئی (2393.50) به 13.12 USD و در شکاف قیمتی (2391.80) به 16.52 USD می‌رسد. معامله‌گر باید با انتخاب حجم محافظه‌کارانه، پرهیز از جابه‌جایی بی‌قاعده حد ضرر و کنترل رویدادهای پرنوسان، تاب‌آوری حساب را حفظ کند.",
+    "en": "A **Stop Loss** is not a definitive, guaranteed loss ceiling during major news releases or market openings; in the chapter's example (Long 0.02 lots at 2400.00 with **Stop Loss** at 2395.00 and $0.12 commission), planned loss is 10.12 USD but reaches 13.12 USD with minor slippage (2393.50) and 16.52 USD with a price gap (2391.80). The trader must preserve account resilience by choosing a conservative volume, avoiding arbitrary movement of the **Stop Loss**, and controlling volatile events."
+  },
+  "question": {
+    "fa": "چرا قرار دادن **Stop Loss** روی یک سطح مشخص تضمین نمی‌کند که زیان نهایی از برآورد اولیه فراتر نرود، و چرا باید از جابه‌جایی بی‌قاعده **Stop Loss** و کسر دوباره لغزش پس از محاسبه نرم‌افزار خودداری کرد؟",
+    "en": "Why does placing a **Stop Loss** at a specific level not guarantee that the final loss will not exceed the initial estimate, and why must you avoid moving the **Stop Loss** arbitrarily and double-deducting slippage after software calculation?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "تفاوت سطح فعال‌سازی **Stop Loss** (بر پایه **Bid** در **خرید** و **Ask** در **فروش**) را با **قیمت اجرای واقعی** ثبت‌شده در Deal و لغزش یا شکاف قیمتی تشخیص می‌دهم.",
+      "en": "I distinguish the **Stop Loss** activation level (based on **Bid** for Long and **Ask** for **Short**) from the actual execution price recorded in the Deal and slippage or price gaps."
+    },
+    {
+      "fa": "می‌دانم حد ضرر سقف تضمینی زیان در اخبار مهم یا بازگشایی بازار نیست و زیان را با حجم محافظه‌کارانه، پرهیز از جابه‌جایی بی‌قاعده حد ضرر و کنترل رویدادهای پرنوسان مدیریت می‌کنم.",
+      "en": "I recognize that a **Stop Loss** is not a guaranteed loss ceiling during major news or market openings, and manage risk via conservative sizing, avoiding arbitrary **Stop Loss** movement, and controlling volatile events."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L02-C04.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, numeric risk-per-trade percentage cap, R:R floor, labeled exercise, or summary section is present in MCFX-L02-C04; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

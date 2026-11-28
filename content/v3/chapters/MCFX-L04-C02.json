@@ -1,0 +1,38 @@
+{
+  "code": "MCFX-L04-C02",
+  "level": "L04",
+  "order": 2,
+  "title": {
+    "fa": "سازوکار تورم و شاخص‌های قیمت (CPI، PCE و PPI)",
+    "en": "Inflation Mechanics and Price Indices (CPI, PCE, and PPI)"
+  },
+  "body": {
+    "fa": "تورم به تغییر سطح عمومی قیمت‌ها در طول زمان اشاره دارد و نباید آن را با گران شدن مقطعی یک کالای منفرد اشتباه گرفت.\n\n### ۱. مقایسه شاخص‌های کلیدی تورم\n- **CPI (شاخص بهای مصرف‌کننده):** تغییرات هزینه سبد کالاها و خدمات مصرفی خانوارها را می‌سنجد و بازتاب فوری بر انتظارات بازار دارد.\n- **PCE (هزینه‌های مصرف شخصی):** شاخص مرجع بانک مرکزی آمریکا (فدرال رزرو) که پوشش گسترده‌تری دارد و وزن اقلام آن پویاست.\n- **PPI (شاخص بهای تولیدکننده):** تغییرات قیمت در سطح تولید و عمده‌فروشی را بررسی می‌کند و می‌تواند نشانه زودهنگام فشار هزینه باشد.\n\n### ۲. تفکیک تورم کل (Headline) از تورم هسته (Core) و کاهش شتاب تورم\n- **تورم هسته (Core):** اقلام پرنوسان مانند مواد غذایی و انرژی را کنار می‌گذارد تا روند پایدارتر قیمت‌ها دیده شود.\n- **کاهش شتاب تورم (Disinflation) در برابر کاهش سطح قیمت‌ها (Deflation):** کاهش نرخ تورم از ۴۰ درصد به ۲۰ درصد به معنای ارزان شدن کالاها نیست؛ بلکه نشان می‌دهد سرعت افزایش قیمت‌ها کندتر شده است.",
+    "en": "Inflation refers to changes in the general price level over time and must not be confused with a temporary price rise in a single isolated good.\n\n### 1. Comparing Key Inflation Indices\n- **CPI (**Consumer Price Index): Measures changes in the cost of a basket of consumer goods and services and has an immediate reflection on market expectations.\n- **PCE (**Personal Consumption Expenditures): The reference index of the US central bank (the Federal Reserve), which has broader coverage and dynamically updated item weights.\n- **PPI (**Producer Price Index): Examines price changes at the production and wholesale level and can be an early signal of cost pressure.\n\n### 2. Separating Headline Inflation from Core Inflation and Disinflation\n- Core Inflation: Sets aside volatile items such as food and energy so a more persistent price trend is observed.\n- Disinflation Versus Deflation: A drop in the inflation rate from 40 percent to 20 percent does not mean goods are becoming cheaper; rather, it shows that the pace of price increases has slowed."
+  },
+  "workedExample": {
+    "fa": "کاهش نرخ تورم از ۴۰ درصد به ۲۰ درصد به معنای ارزان شدن کالاها نیست؛ بلکه نشان می‌دهد سرعت افزایش قیمت‌ها کندتر شده است (Disinflation در برابر Deflation).",
+    "en": "A decrease in the inflation rate from 40 percent to 20 percent does not mean goods become cheaper; rather, it shows that the rate at which prices are rising has slowed (Disinflation versus **Deflation**)."
+  },
+  "question": {
+    "fa": "چرا کاهش نرخ تورم از ۴۰ درصد به ۲۰ درصد به معنای ارزان شدن کالاها نیست، و کنار گذاشتن اقلام پرنوسان مانند مواد غذایی و انرژی در Core چه کمکی به تشخیص روند پایدارتر قیمت‌ها می‌کند؟",
+    "en": "Why does a drop in the inflation rate from 40 percent to 20 percent not mean goods are getting cheaper, and how does setting aside volatile items such as food and energy in Core help identify a more persistent price trend?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "تفاوت کارکرد و ویژگی‌های CPI، PCE (شاخص مرجع فدرال رزرو با پوشش گسترده‌تر و وزن پویا) و PPI (سطح تولید و عمده‌فروشی) را توضیح می‌دهم.",
+      "en": "I explain the differences in function and features among CPI, **PCE (**the Federal Reserve's reference index with broader coverage and dynamic weights), and **PPI (**production and wholesale level)."
+    },
+    {
+      "fa": "تورم کل را از Core (بدون مواد غذایی و انرژی) و کاهش شتاب تورم (Disinflation) را از کاهش سطح قیمت‌ها (Deflation) تفکیک می‌کنم.",
+      "en": "I distinguish headline inflation from Core (excluding food and energy) and separate disinflation from deflation."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L04-C02.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L04-C02; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

@@ -1,0 +1,34 @@
+{
+  "code": "MCFX-L06-C02",
+  "level": "L06",
+  "order": 2,
+  "title": {
+    "fa": "آمار توصیفی، توزیع نتایج و طراحی بک‌تست",
+    "en": "Descriptive Statistics, Return Distribution, and Backtest Design"
+  },
+  "body": {
+    "fa": "تکیه بر یک عدد واحد مانند نرخ برد یا سود نهایی تصویر ناقصی از عملکرد یک روش ارائه می‌دهد؛ توزیع نتایج و مسیر تجمعی سرمایه باید هم‌زمان تحلیل شوند.\n\n### ۱. واحد مشترک R و شاخص‌های پراکندگی\n- ثبت نتیجه هر معامله بر حسب **ضریب ریسک (R)** امکان مقایسه عادلانه معاملات با حجم‌های متفاوت را فراهم می‌کند.\n- **میانه (Median)** در کنار **میانگین (Mean)** نشان می‌دهد که آیا سود کل حاصل عملکرد پایدار است یا صرفاً نتیجه چند معامله استثنایی بوده است.\n- **صدک دهم و صدک نودم** به همراه **انحراف معیار** دامنه زیان‌های شدید و نوسان مسیر سرمایه را روشن می‌سازند.\n\n### ۲. اصول بک‌تست قابل بازسازی\n- در طراحی بک‌تست دستی یا خودکار، مدل واقعی هزینه‌ها (اسپرد، کمیسیون و لغزش) باید وارد محاسبات شود و تمامی سیگنال‌های فعال‌شده (حتی مواردی که به دلیل محدودیت سرمایه اجرا نشده‌اند) ثبت گردند.",
+    "en": "Relying on a single figure such as win rate or final profit provides an incomplete picture of a method's performance; return distribution and the cumulative capital path must be analyzed together.\n\n### 1. Common Unit R and Dispersion Metrics\n- Recording each trade's result in terms of the risk multiple **(R)** enables a fair comparison of trades with different position sizes.\n- **Median** alongside **Mean** shows whether total profit stems from consistent performance or merely from a few exceptional trades.\n- Tenth and ninetieth percentiles together with standard deviation clarify the range of severe losses and fluctuation along the capital path.\n\n### 2. Principles of a Reproducible Backtest\n- In designing a manual or automated backtest, a realistic cost model (spread, commission, and slippage) must be included in calculations, and all triggered signals (even cases not executed due to capital constraints) must be recorded."
+  },
+  "question": {
+    "fa": "چرا بررسی **میانه (Median)** در کنار **میانگین (Mean)** و همچنین **صدک دهم و صدک نودم** به همراه **انحراف معیار** و ثبت سیگنال‌های اجرا‌نشده به دلیل محدودیت سرمایه تصویر واقعی‌تری از بک‌تست ارائه می‌دهد؟",
+    "en": "Why do examining **Median** alongside **Mean** as well as the tenth and ninetieth percentiles together with standard deviation and logging signals not executed due to capital constraints provide a more realistic picture of a backtest?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "نتایج معاملات را بر حسب **ضریب ریسک (R)** ثبت کرده و **میانه (Median)**، **میانگین (Mean)**، **صدک دهم و صدک نودم** و **انحراف معیار** را برای تحلیل توزیع نتایج و نوسان مسیر سرمایه بررسی می‌کنم.",
+      "en": "I record trade results in R multiples and examine **Median**, **Mean**, tenth and ninetieth percentiles, and standard deviation to analyze return distribution and capital-path fluctuation."
+    },
+    {
+      "fa": "در بک‌تست قابل بازسازی، اسپرد، کمیسیون و لغزش را در محاسبات لحاظ کرده و تمام سیگنال‌های فعال‌شده—از جمله مواردی که به دلیل محدودیت سرمایه اجرا نشده‌اند—را ثبت می‌کنم.",
+      "en": "In a reproducible backtest, I include spread, commission, and slippage in calculations and record all triggered signals—including those not executed due to capital constraints."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L06-C02.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L06-C02; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

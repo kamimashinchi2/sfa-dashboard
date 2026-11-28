@@ -1,0 +1,47 @@
+{
+  "code": "MCFX-L08-C04",
+  "level": "L08",
+  "order": 4,
+  "title": {
+    "fa": "مبانی یادگیری ماشین برای معامله‌گر",
+    "en": "Machine Learning Fundamentals for the Trader"
+  },
+  "body": {
+    "fa": "یادگیری ماشین رابطه‌ای را از نمونه‌های تاریخی تخمین می‌زند، اما تخمین آماری یک الگو با اجرای یک تصمیم معاملاتی منضبط دو مرحله کاملاً جدا از هم هستند.\n\n### ۱. رگرسیون در برابر طبقه‌بندی و تقسیم زمانی سری زمانی\n- **رگرسیون (Regression):** پیش‌بینی یک مقدار پیوسته و عددی، مانند برآورد بازده آینده در یک افق مشخص.\n- **طبقه‌بندی (Classification):** پیش‌بینی یک برچسب یا کلاس مشخص، مانند جهت حرکت یا وضعیت رژیم بازار.\n\nدر داده‌های سری زمانی، تقسیم تصادفی (Random Split) می‌تواند اطلاعات آینده را به آموزش وارد کند؛ بنابراین تقسیم داده آموزش و آزمون باید بر پایه **ترتیب زمانی** انجام شود.\n\n### ۲. ارزیابی آماری در برابر نتیجه اقتصادی\nیک مدل پیچیده می‌تواند نویزهای داده گذشته را به خاطر بسپارد؛ بنابراین معیارهایی مانند دقت (Accuracy)، Precision، Recall و خطای میانگین باید همراه با نتیجه اقتصادی بررسی شوند.\n\nدقت آماری بالا به تنهایی سودآوری ایجاد نمی‌کند؛ هزینه‌های اجرا، اندازه موقعیت، آستانه تصمیم و افت سرمایه پس از پیش‌بینی تعیین‌کننده نتیجه واقعی هستند.",
+    "en": "Machine learning estimates a relationship from historical samples, yet statistical estimation of a pattern and executing a disciplined trading decision are two completely separate stages.\n\n### 1. Regression Versus Classification and Temporal Splitting of Time Series\n- **Regression**: Predicting a continuous, numerical value, such as estimating future return over a defined horizon.\n- **Classification**: Predicting a discrete label or class, such as direction of movement or market regime state.\n\nIn time-series data, a Random Split can leak future information into training; therefore, splitting training and test data must be performed based on chronological order.\n\n### 2. Statistical Evaluation Versus Economic Outcome\nA complex model can memorize past data noise; therefore, metrics such as Accuracy, Precision, Recall, and mean error must be examined alongside the economic outcome.\n\nHigh statistical accuracy alone does not generate profitability; execution costs, position size, decision threshold, and post-prediction drawdown determine the real outcome."
+  },
+  "exercises": [
+    {
+      "prompt": {
+        "fa": "تفاوت رگرسیون و طبقه‌بندی را با دو مثال روی XAUUSD توضیح دهید و برای هرکدام یک معیار ارزیابی مناسب بنویسید.",
+        "en": "Explain the difference between regression and classification with two examples on XAUUSD and write a suitable evaluation metric for each."
+      },
+      "selfCheck": null
+    }
+  ],
+  "summary": {
+    "fa": "مدل آماری و تصمیم معاملاتی دو مرحله جدا هستند و هر پیش‌بینی پیش از اجرا باید از فیلتر هزینه، ریسک و محدودیت‌های بازار عبور کند.",
+    "en": "The statistical model and the trading decision are two separate stages, and every prediction before execution must pass through the filter of cost, risk, and market constraints."
+  },
+  "question": {
+    "fa": "چرا تخمین آماری یک الگو با اجرای یک تصمیم معاملاتی منضبط دو مرحله جداست و چرا دقت آماری بالا به تنهایی سودآوری ایجاد نمی‌کند؟",
+    "en": "Why are statistical estimation of a pattern and executing a disciplined trading decision two separate stages, and why does high statistical accuracy alone not create profitability?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "تفاوت رگرسیون (Regression) و طبقه‌بندی (Classification) را تشخیص داده و تقسیم داده آموزش و آزمون را منحصراً بر پایه **ترتیب زمانی** (نه Random Split) انجام می‌دهم.",
+      "en": "I distinguish **Regression** and **Classification** and split training and test data exclusively by chronological order (not Random Split)."
+    },
+    {
+      "fa": "معیارهای آماری (Accuracy، Precision، Recall و خطای میانگین) را همراه با هزینه‌های اجرا، اندازه موقعیت، آستانه تصمیم و افت سرمایه ارزیابی می‌کنم.",
+      "en": "I evaluate statistical metrics (Accuracy, Precision, Recall, and mean error) alongside execution costs, position size, decision threshold, and drawdown."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L08-C04.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, fixed risk-per-trade percentage cap, Stop Loss rule, or R:R floor is stated in MCFX-L08-C04."
+  ],
+  "enReviewed": true
+}

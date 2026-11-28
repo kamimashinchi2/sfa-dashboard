@@ -1,0 +1,285 @@
+{
+  "level": "L05",
+  "items": [
+    {
+      "id": "L05-Q01",
+      "kind": "mc",
+      "prompt": {
+        "fa": "بازده واقعی (Real Yield) در تحلیل روابط بین‌بازاری چگونه تعریف می‌شود و چرا افزایش آن معمولاً بر طلا فشار نزولی ایجاد می‌کند؟",
+        "en": "How is Real Yield defined in intermarket analysis, and why does a rise in it typically put downward pressure on gold?"
+      },
+      "options": [
+        {
+          "fa": "بازده اسمی منهای انتظارات تورمی؛ و چون طلا سود دوره‌ای پرداخت نمی‌کند، افزایش بازده واقعی هزینه فرصت نگهداری آن را بالا می‌برد.",
+          "en": "Nominal yield minus inflation expectations; and because gold pays no periodic yield, a higher real yield raises the opportunity cost of holding it."
+        },
+        {
+          "fa": "بازده اسمی به علاوه انتظارات تورمی؛ و چون طلا سود دوره‌ای ثابت پرداخت می‌کند، هزینه فرصت آن صفر می‌شود.",
+          "en": "Nominal yield plus inflation expectations; and because gold pays a fixed periodic yield, its opportunity cost becomes zero."
+        },
+        {
+          "fa": "اختلاف قیمت اجرا شده با قیمت درخواستی در سفارش‌های Limit.",
+          "en": "The difference between executed price and requested price in Limit orders."
+        },
+        {
+          "fa": "نسبت معاملات مطابق طرح به کل معاملات انجام‌شده در ماه.",
+          "en": "The ratio of on-plan trades to total trades executed in the month."
+        }
+      ],
+      "rationale": {
+        "fa": "در بررسی انتقال بازده، تفکیک بازده اسمی از بازده واقعی به درک هزینه فرصت نگهداری دارایی‌های بدون بازده نقد مانند طلا کمک می‌کند، در حالی که باید توجه داشت این همبستگی در بحران‌های نقدینگی می‌تواند تغییر کند.",
+        "en": "When examining yield transmission, distinguishing nominal yield from real yield helps clarify the opportunity cost of holding zero-yield assets such as gold, while keeping in mind that this correlation can shift during liquidity crises."
+      },
+      "remediationTopic": "real-yield-and-intermarket-transmission",
+      "chapterRef": "MCFX-L05-C01"
+    },
+    {
+      "id": "L05-Q02",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در تفکیک خطای فرایندی از عدم قطعیت بازار (فصل دوم)، کدام وضعیت «خطرناک‌ترین وضعیت» توصیف شده است و به چه دلیل؟",
+        "en": "In separating process error from market uncertainty (Chapter 2), which state is described as the \"most dangerous state,\" and why?"
+      },
+      "options": [
+        {
+          "fa": "مطابق قانون + سودده؛ زیرا باعث تغییر عجولانه روش پس از یک معامله می‌شود.",
+          "en": "On-rule + profitable; because it causes hasty method changes after one trade."
+        },
+        {
+          "fa": "خارج از قانون + سودده؛ زیرا پاداش تصادفی می‌تواند یک عادت غلط را تقویت کند.",
+          "en": "Off-rule + profitable; because a random reward can reinforce a bad habit."
+        },
+        {
+          "fa": "مطابق قانون + زیان‌ده؛ زیرا همیشه نشان‌دهنده نقص فنی در استراتژی است.",
+          "en": "On-rule + losing; because it always indicates a technical flaw in the strategy."
+        },
+        {
+          "fa": "خارج از قانون + زیان‌ده؛ زیرا نتیجه طبیعی عدم قطعیت بازار است.",
+          "en": "Off-rule + losing; because it is the natural outcome of market uncertainty."
+        }
+      ],
+      "rationale": {
+        "fa": "ارزیابی کیفیت تصمیم‌گیری مستلزم جدا کردن انطباق با قانون از نتیجه مالی است؛ یک معامله مطابق قانون و زیان‌ده به بررسی آماری در نمونه بزرگ نیاز دارد، اما سود تصادفی در معامله خارج از قانون می‌تواند رفتار نادرست را تثبیت کند.",
+        "en": "Evaluating decision quality requires separating rule compliance from financial outcome; an on-rule losing trade calls for statistical review over a large sample, whereas random profit on an off-rule trade can entrench improper behavior."
+      },
+      "remediationTopic": "process-error-vs-market-uncertainty",
+      "chapterRef": "MCFX-L05-C02"
+    },
+    {
+      "id": "L05-Q03",
+      "kind": "mc",
+      "prompt": {
+        "fa": "طبق اصل تغییر یک متغیر در بازبینی دوره‌ای (فصل سوم)، هنگام اصلاح عملکرد چرا نباید چند متغیر (مانند ساعت معامله، حد خروج، فیلتر ورود و حجم) را هم‌زمان تغییر داد؟",
+        "en": "According to the single-variable change rule in periodic review (Chapter 3), when adjusting performance why must you not change multiple variables (such as trading hours, exit limit, entry filter, and volume) simultaneously?"
+      },
+      "options": [
+        {
+          "fa": "زیرا پروژه جامع پایانی نیازمند ثبت حداقل ۲۰ نمونه معاملاتی نیست.",
+          "en": "Because the final comprehensive project does not require logging at least 20 trade samples."
+        },
+        {
+          "fa": "زیرا اقدام اصلاحی نباید مشخص، قابل اندازه‌گیری و زمان‌دار باشد.",
+          "en": "Because a corrective action should not be specific, measurable, and time-bound."
+        },
+        {
+          "fa": "زیرا در صورت تغییر عملکرد، اثر هر متغیر به‌تنهایی قابل اندازه‌گیری نخواهد بود.",
+          "en": "Because if performance changes, the effect of each variable individually will not be measurable."
+        },
+        {
+          "fa": "زیرا گزارش شواهد مخالف فقط در معاملات سودده تهیه می‌شود.",
+          "en": "Because the contradicting evidence report is prepared only for profitable trades."
+        }
+      ],
+      "rationale": {
+        "fa": "بازبینی هفتگی و ماهانه برای کشف الگوهای کلان رفتار و اصلاح هدفمند طراحی شده است؛ تغییر هم‌زمان چند متغیر ارزیابی اثر هر اصلاح را مبهم می‌کند و اقدام اصلاحی باید مشخص، قابل اندازه‌گیری و زمان‌دار باشد.",
+        "en": "Weekly and monthly reviews are designed to uncover macro behavioral patterns and make targeted adjustments; changing multiple variables at once blurs the impact of each change, and corrective actions should be specific, measurable, and time-bound."
+      },
+      "remediationTopic": "single-variable-periodic-review",
+      "chapterRef": "MCFX-L05-C03"
+    },
+    {
+      "id": "L05-Q04",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در چک‌لیست ده‌موردی پیش از معامله (فصل چهارم)، استاندارد مربوط به «نسبت ریسک به ریوارد» (آیتم ۶) چیست؟",
+        "en": "In the ten-item pre-trade checklist (Chapter 4), what is the standard for \"Risk-to-reward ratio\" (Item 6)?"
+      },
+      "options": [
+        {
+          "fa": "نسبت سود به زیان پتانسیل معامله حداکثر ۱ به ۰.۵ باشد.",
+          "en": "The potential profit-to-loss ratio of the trade is at most 1 to 0.5."
+        },
+        {
+          "fa": "حد زیان در میانه دامنه بدون اتکا به سطح ساختاری قرار گیرد.",
+          "en": "The Stop Loss is placed mid-range without relying on a structural level."
+        },
+        {
+          "fa": "اخبار رویدادهای مهم (High Impact) در ۳۰ دقیقه آینده نادیده گرفته شود.",
+          "en": "High-Impact news events in the next 30 minutes are ignored."
+        },
+        {
+          "fa": "نسبت سود به زیان پتانسیل معامله حداقل ۱ به ۲ باشد.",
+          "en": "The potential profit-to-loss ratio of the trade is at least 1 to 2."
+        }
+      ],
+      "rationale": {
+        "fa": "در چک‌لیست ده‌موردی پیش از معامله، هر آیتم یک معیار عینی برای کنترل کیفیت پیش از ورود تعیین می‌کند و عدم احراز حتی یک مورد به منزله لغو کامل معامله است.",
+        "en": "In the ten-item pre-trade checklist, each item establishes an objective criterion for pre-entry quality control, and failing to meet even a single item means canceling the trade entirely."
+      },
+      "remediationTopic": "pre-trade-checklist-and-rr",
+      "chapterRef": "MCFX-L05-C04"
+    },
+    {
+      "id": "L05-Q05",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در تمرین عملی فصل چهارم، موجودی حساب $5,000، حداکثر ریسک مجاز در هر معامله ۱.۵٪، ورود درخواستی EURUSD برابر 1.0800، حد زیان 1.0770 (۳۰ پیپ) و ارزش هر پیپ برای ۱ لات استاندارد $10 است. اگر پس از حرکت ۲۰ پیپی قیمت به سمت حد زیان، حد زیان به صورت هیجانی به 1.0760 (۴۰ پیپ) منتقل شود و معامله در همان سطح بسته شود، زیان مالی واقعی این معامله چند دلار می‌شود؟",
+        "en": "In the Chapter 4 practical exercise, account balance is $5,000, maximum permitted risk per trade is 1.5%, requested EURUSD entry is 1.0800, Stop Loss is 1.0770 (30 pips), and each pip for 1 standard lot is worth $10. If after price moves 20 pips toward the Stop Loss you emotionally move the Stop Loss to 1.0760 (40 pips) and the trade closes there, what is the actual financial loss of this trade in dollars?"
+      },
+      "rationale": {
+        "fa": "حجم اولیه بر اساس بودجه ریسک و فاصله حد زیان برنامه‌ریزی‌شده تعیین می‌شود؛ دور کردن هیجانی حد زیان به فاصله بزرگ‌تر، ریسک واقعی و Drawdown معامله را نسبت به طرح اولیه افزایش می‌دهد.",
+        "en": "Initial volume is set from the Risk Budget and planned Stop Loss distance; emotionally moving the Stop Loss farther away increases actual risk and Drawdown on the trade compared with the initial plan."
+      },
+      "remediationTopic": "emotional-stop-widening-and-position-sizing",
+      "chapterRef": "MCFX-L05-C04"
+    },
+    {
+      "id": "L05-Q06",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در مثال عددی ریسک فصل چهارم با سرمایه اولیه $10,000 و ریسک مجاز استاندارد ۲٪، پیامد ۳ معامله زیان‌ده متوالی در سناریوی «رفتار هیجانی (دو برابر کردن حجم / مارتینگل)» در مقایسه با سناریوی «انضباط فردی (ریسک ثابت ۲٪)» چیست؟",
+        "en": "In the Chapter 4 numerical risk example with $10,000 initial capital and 2% standard permitted risk, what is the outcome of 3 consecutive losing trades under \"Emotional Behavior (Doubling Size / Martingale)\" compared with \"Individual Discipline (Fixed 2% Risk)\"?"
+      },
+      "options": [
+        {
+          "fa": "افت حساب در رفتار هیجانی کمتر از سناریوی ریسک ثابت ۲٪ می‌شود و نیازی به جبران سود ندارد.",
+          "en": "Drawdown in emotional behavior becomes smaller than in the fixed 2% risk scenario and requires no profit recovery."
+        },
+        {
+          "fa": "افت حساب در رفتار هیجانی ($1,344.64 یا ۱۳.۴۵٪) بیش از ۲.۳ برابر معامله‌گر منضبط ($588 یا ۵.۸۸٪) می‌شود و جبران آن به سود خالص بیشتری نیاز دارد.",
+          "en": "Drawdown in emotional behavior ($1,344.64 or 13.45%) becomes more than 2.3 times that of the disciplined trader ($588 or 5.88%) and requires a higher net gain to recover."
+        },
+        {
+          "fa": "در هر دو سناریو موجودی پایان دوره دقیقاً برابر $9,412 باقی می‌ماند.",
+          "en": "In both scenarios the ending balance remains exactly $9,412."
+        },
+        {
+          "fa": "مارتینگل نرخ پایبندی هفتگی (Compliance Rate) را به ۱۰۰٪ می‌رساند.",
+          "en": "Martingale raises the weekly Compliance Rate to 100%."
+        }
+      ],
+      "rationale": {
+        "fa": "افزایش حجم پس از زیان برای جبران سریع، اندازه زیان‌های متوالی را بزرگ‌تر کرده و درصد Drawdown و درصد سود لازم برای بازگشت به نقطه سربه‌سر را به شکل چشمگیری بالا می‌برد.",
+        "en": "Increasing trade size after a loss to recover quickly magnifies consecutive losses and sharply raises both Drawdown percentage and the net gain percentage needed to return to break-even."
+      },
+      "remediationTopic": "martingale-drawdown-and-compliance-rate",
+      "chapterRef": "MCFX-L05-C04"
+    },
+    {
+      "id": "L05-Q07",
+      "kind": "order",
+      "prompt": {
+        "fa": "مراحل زیر از فرایند سه‌مرحله‌ای معامله‌گری در فصل چهارم را به ترتیب وقوع مرتب کنید.",
+        "en": "Arrange the following stages from the three-stage trading process in Chapter 4 in chronological order."
+      },
+      "options": [
+        {
+          "fa": "مرحله هنگام اجرا (اقدام طبق برنامه و پایش ساختاری بدون دخالت هیجانی)",
+          "en": "At-Execution stage (acting per plan and structural monitoring without emotional interference)"
+        },
+        {
+          "fa": "مرحله پیش از معامله (تحلیل و آماده‌سازی در نقش تحلیل‌گر بی‌طرف)",
+          "en": "Pre-Trade stage (analysis and preparation in the role of objective analyst)"
+        },
+        {
+          "fa": "مرحله پس از معامله (ثبت داده‌های اجرا، بررسی پایبندی و ارزیابی کیفیت)",
+          "en": "Post-Trade stage (logging execution data, checking adherence, and evaluating quality)"
+        }
+      ],
+      "rationale": {
+        "fa": "خلط وظایف ذهنی میان تحلیل پیش از ورود، اقدام دقیق هنگام اجرا و ثبت و ارزیابی پس از بسته شدن موقعیت باعث تصمیم‌های تکانه‌ای می‌شود؛ تفکیک این سه مرحله انضباط عملیاتی را حفظ می‌کند.",
+        "en": "Mixing mental tasks across pre-entry analysis, precise execution, and post-closure logging and evaluation leads to impulsive decisions; separating these three stages preserves operational discipline."
+      },
+      "remediationTopic": "three-stage-trading-process",
+      "chapterRef": "MCFX-L05-C04"
+    },
+    {
+      "id": "L05-Q08",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در تمرین عددی ماهانه فصل پنجم با ۴۰ معامله (۳۰ معامله طبق طرح: ۲۰ برنده با میانگین +2R و ۱۰ بازنده با میانگین -1R؛ ۱۰ معامله خارج از استراتژی: ۳ برنده با میانگین +1.5R و ۷ بازنده با میانگین -1.2R)، امید ریاضی (Expected Value / EV) سیستم اصیل (معاملات طبق طرح) بر حسب R به صورت اعشاری با سه رقم اعشار (با استفاده از نرخ برد 0.667 و نرخ باخت 0.333 مطابق پاسخ تشریحی فصل) چقدر است؟",
+        "en": "In the Chapter 5 monthly numeric exercise with 40 trades (30 on-plan trades: 20 wins averaging +2R and 10 losses averaging -1R; 10 off-strategy trades: 3 wins averaging +1.5R and 7 losses averaging -1.2R), what is the Expected Value (EV) of the core system (on-plan trades) in R as a decimal with three decimal places (using win rate 0.667 and loss rate 0.333 per the chapter's worked answer)?"
+      },
+      "rationale": {
+        "fa": "امید ریاضی سیستم اصیل از تفکیک معاملات مطابق طرح از معاملات خارج از طرح و ترکیب نرخ برد، نرخ باخت و میانگین سود و زیان همان معاملات استاندارد به دست می‌آید.",
+        "en": "The core system's Expected Value is obtained by separating on-plan trades from off-strategy trades and combining the win rate, loss rate, and average win and loss of those standard trades."
+      },
+      "remediationTopic": "expected-value-and-sample-size",
+      "chapterRef": "MCFX-L05-C05"
+    },
+    {
+      "id": "L05-Q09",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در دسته‌بندی پنج‌گانه هفتگی فصل پنجم، «دسته پنجم» به چه وضعیتی اشاره دارد و چرا درج آن در بازبینی هفتگی اهمیت دارد؟",
+        "en": "In the Chapter 5 weekly five-category classification, what does \"Category Five\" refer to, and why is including it in the weekly review important?"
+      },
+      "options": [
+        {
+          "fa": "ورود خارج از طرح با سود تصادفی؛ زیرا سود حاصل از بی‌نظمی همیشه برتری آماری ایجاد می‌کند.",
+          "en": "Off-plan entry with random profit; because profit from indiscipline always creates statistical edge."
+        },
+        {
+          "fa": "تغییر هم‌زمان چهار متغیر پس از دو معامله؛ زیرا نیاز به حجم نمونه ۳۰ تا ۵۰ معامله وجود ندارد.",
+          "en": "Changing four variables simultaneously after two trades; because a sample size of 30 to 50 trades is unnecessary."
+        },
+        {
+          "fa": "عدم معامله به دلیل نبود شرط؛ زیرا انضباط در معامله‌نکردن زمانی که بازار موقعیت مطابق پلن نمی‌دهد یک تصمیم فعال و ارزشمند است.",
+          "en": "No trade due to lack of setup; because discipline in not trading when the market offers no setup matching the plan is an active, valuable decision."
+        },
+        {
+          "fa": "حذف معاملات زیان‌ده مطابق طرح از کارنامه هفتگی برای بالا بردن نرخ برد.",
+          "en": "Deleting on-plan losing trades from the weekly record to inflate the win rate."
+        }
+      ],
+      "rationale": {
+        "fa": "بازبینی دوره‌ای تنها معاملات انجام‌شده را نمی‌سنجد؛ ثبت تصمیم به معامله‌نکردن در نبود شرط، صبر و انضباط در برابر نوسان‌های نامرتبط با پلن را قابل مشاهده می‌کند.",
+        "en": "Periodic review does not evaluate only executed trades; recording a decision not to trade when conditions are absent makes patience and discipline against non-plan fluctuations visible."
+      },
+      "remediationTopic": "five-category-weekly-review",
+      "chapterRef": "MCFX-L05-C05"
+    },
+    {
+      "id": "L05-Q10",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در پروژه جمع‌بندی فرایند معامله‌گری (فصل ششم)، یکی از ارکان اصلی ارزیابی و کنترل کیفیت پروژه چیست؟",
+        "en": "In the trading process capstone project (Chapter 6), what is one of the core pillars of project evaluation and quality control?"
+      },
+      "options": [
+        {
+          "fa": "جداسازی نتیجه تصادفی از انضباط فرایندی و ثبت شفاف نمونه‌ها (حداقل ۲۰ نمونه) همراه با گزارش شواهد مخالف بدون سانسور یا بازنویسی پسینی.",
+          "en": "Separating random outcomes from process discipline and transparently logging samples (at least 20 samples) along with a contradicting evidence report without censorship or retroactive rewriting."
+        },
+        {
+          "fa": "حذف تمام نمونه‌های زیان‌ده و ابطال‌شده پیش از تحویل سند پروژه.",
+          "en": "Deleting all losing and invalidated samples before submitting the project document."
+        },
+        {
+          "fa": "بازنویسی سناریو و شرط ابطال پس از حرکت قیمت تا همه نمونه‌ها مطابق نظر تحلیل‌گر شوند.",
+          "en": "Rewriting the scenario and invalidation condition after price moves so all samples match the analyst's view."
+        },
+        {
+          "fa": "نادیده گرفتن زمینه کلان، بین‌بازاری و بودجه ریسک در ثبت نمونه‌ها.",
+          "en": "Ignoring macro context, intermarket context, and Risk Budget when logging samples."
+        }
+      ],
+      "rationale": {
+        "fa": "پروژه جمع‌بندی فرایند تمام بخش‌های مرحله پنجم را در یک سند قابل بازبینی کنار هم می‌گذارد تا عملکرد بر اساس انضباط فرایندی، مستندسازی کامل و شواهد مخالف سنجیده شود، نه بر اساس پاداش یا زیان تصادفی.",
+        "en": "The process capstone project brings all Module 5 elements together in a reviewable document so performance is judged by process discipline, complete documentation, and contradicting evidence rather than random wins or losses."
+      },
+      "remediationTopic": "process-capstone-and-contradicting-evidence",
+      "chapterRef": "MCFX-L05-C06"
+    }
+  ]
+}

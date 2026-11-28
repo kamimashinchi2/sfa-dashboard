@@ -1,0 +1,44 @@
+{
+  "code": "MCFX-L00-C05",
+  "level": "L00",
+  "order": 5,
+  "title": {
+    "fa": "سود، بازده، زیان و زمان",
+    "en": "Profit, Return, Loss, and Time"
+  },
+  "body": {
+    "fa": "گزارش «۵۰۰ دلار سود» بدون دانستن سرمایه اولیه، مدت زمان، هزینه‌ها، معاملات باز و واریز و برداشت‌های حساب برای ارزیابی عملکرد کافی نیست.\n\n### ۱. تفاوت سود پولی با بازده درصدی و ارزش لحظه‌ای (Equity)\n- **بازده درصدی:** تقسیم تغییر ارزش حساب در یک دوره (بدون واریز و برداشت) بر ارزش آغاز دوره. سود ۱۰۰ دلاری روی حساب ۱٬۰۰۰ دلاری (۱۰ درصد بازده) عملکرد نسبی بالاتری نسبت به سود ۵۰۰ دلاری روی حساب ۱۰٬۰۰۰ دلاری (۵ درصد بازده) دارد.\n- **موجودی (Balance) در برابر ارزش لحظه‌ای (Equity):** حذف زیان معاملات باز تصویر غیرواقعی از حساب می‌سازد. اگر موجودی ۱٬۱۰۰ دلار باشد اما یک معامله باز ۱۵۰ دلار زیان شناور داشته باشد، ارزش واقعی حساب ۹۵۰ دلار است.\n\n### ۲. رشد ساده در برابر رشد مرکب و افت سرمایه (Drawdown)\n- **رشد مرکب:** در دوره چندمرحله‌ای، ضرایب رشد در هم ضرب می‌شوند نه اینکه درصدها جمع شوند. رشد ۲۰ درصدی (1.20) و افت ۱۰ درصدی (0.90) بازده کل ۸ درصد می‌سازد (1.20 × 0.90 - 1 = 0.08).\n- **افت سرمایه (Drawdown):** بیشترین کاهش ارزش حساب از یک قله تاریخی تا کف بعدی پیش از ثبت قله جدید. حسابی که از ۱٬۰۰۰ به ۱٬۵۰۰ برسد، سپس تا ۹۰۰ افت کند و در پایان به ۱٬۱۰۰ برگردد، ۱۰ درصد بازده پایانی دارد اما **۴۰ درصد افت سرمایه** را تجربه کرده است ((1500 - 900) ÷ 1500).\n\n### ۳. تفکیک جریان نقدی (واریز و برداشت)\nبرای محاسبه سود و زیان خالص دوره، اثر واریز و برداشت باید جدا شود:\n\nسود/زیان خالص = ارزش پایان دوره - ارزش آغاز دوره - واریزها + برداشت‌ها\n\nواریز پول جدید سود معامله‌گری نیست و برداشت وجه از حساب نیز به معنای زیان معاملاتی نخواهد بود.",
+    "en": "Reporting \"$500 profit\" without knowing the initial capital, time period, costs, open trades, and account deposits and withdrawals is insufficient for evaluating performance.\n\n### 1. Difference Between Monetary Profit, Percentage Return, and Real-Time Value (**Equity**)\n- Percentage Return: Dividing the change in account value over a period (excluding deposits and withdrawals) by the starting value of the period. A $100 profit on a $1,000 account (10 percent return) has higher relative performance than a $500 profit on a $10,000 account (5 percent return).\n- Balance vs. Equity: Excluding the loss of open trades creates an unrealistic picture of the account. If Balance is $1,100 but an open trade has $150 in floating loss, the true value of the account (**Equity**) is $950.\n\n### 2. Simple Growth vs. Compound Growth and Drawdown\n- Compound Growth: In a multi-stage period, growth factors are multiplied together rather than adding percentages. A 20 percent gain (1.20) and a 10 percent drop (0.90) produce a total return of 8 percent (1.20 × 0.90 - 1 = 0.08).\n- Drawdown: The largest drop in account value from a historical peak to a subsequent trough before a new peak is recorded. An account that rises from $1,000 to $1,500, then drops to $900, and finally returns to $1,100 has a 10 percent ending return, yet experienced a 40 percent Drawdown ((1500 - 900) ÷ 1500).\n\n### 3. Separating Cash Flow (Deposits and Withdrawals)\nTo calculate the net profit and loss of a period, the effect of deposits and withdrawals must be separated:\n\nNet Profit/Loss = Ending Value - Starting Value - Deposits + Withdrawals\n\nDepositing new money is not trading profit, and withdrawing funds from the account is not a trading loss."
+  },
+  "workedExample": {
+    "fa": "1. مقایسه سود پولی و **بازده درصدی:** سود ۱۰۰ دلاری روی حساب ۱٬۰۰۰ دلاری برابر ۱۰ درصد بازده است (100 ÷ 1000) که عملکرد نسبی بالاتری نسبت به سود ۵۰۰ دلاری روی حساب ۱۰٬۰۰۰ دلاری (۵ درصد بازده؛ 500 ÷ 10000) دارد.\n2. محاسبه ارزش لحظه‌ای (Equity): اگر موجودی (Balance) ۱٬۱۰۰ دلار باشد و یک معامله باز ۱۵۰ دلار زیان شناور داشته باشد، ارزش واقعی حساب (Equity) برابر 1100 - 150 = 950 دلار است.\n3. رشد مرکب چندمرحله‌ای: رشد ۲۰ درصدی (1.20) و افت ۱۰ درصدی (0.90) برابر بازده کل ۸ درصد است (1.20 × 0.90 - 1 = 0.08)، نه ۱۰ درصد.\n4. محاسبه **افت سرمایه (Drawdown):** حسابی که از ۱٬۰۰۰ دلار به ۱٬۵۰۰ دلار صعود کند، سپس تا ۹۰۰ دلار افت کند و در پایان به ۱٬۱۰۰ دلار برگردد، ۱۰ درصد بازده پایانی دارد اما بیشترین افت از قله ۱٬۵۰۰ دلار تا کف ۹۰۰ دلار برابر ۴۰ درصد Drawdown است ((1500 - 900) ÷ 1500 = 0.40).",
+    "en": "1. Comparing monetary profit and percentage return: A $100 profit on a $1,000 account equals a 10 percent return (100 ÷ 1000), which is higher relative performance than a $500 profit on a $10,000 account (5 percent return; 500 ÷ 10000).\n2. Calculating Equity: If Balance is $1,100 and an open trade has $150 in floating loss, the true account value (**Equity**) is 1100 - 150 = $950.\n3. Multi-stage compound growth: A 20 percent gain (1.20) followed by a 10 percent drop (0.90) equals an 8 percent total return (1.20 × 0.90 - 1 = 0.08), not 10 percent.\n4. Calculating Drawdown: An account that climbs from $1,000 to $1,500, drops to $900, and ends at $1,100 has a 10 percent ending return, but its peak-to-trough decline from $1,500 to $900 is a 40 percent Drawdown ((1500 - 900) ÷ 1500 = 0.40)."
+  },
+  "question": {
+    "fa": "چگونه ممکن است یک حساب در پایان دوره ۱۰ درصد بازده مثبت نشان دهد اما در میانه مسیر **۴۰ درصد افت سرمایه** (Drawdown) را تجربه کرده باشد، و چرا نادیده گرفتن معاملات باز یا واریز و برداشت‌ها تصویر واقعی عملکرد را مخدوش می‌کند؟",
+    "en": "How can an account show a positive 10 percent return at the end of a period while having experienced a 40 percent Drawdown along the way, and why does ignoring open trades or deposits and withdrawals distort the true picture of performance?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "بازده درصدی را با تقسیم تغییر خالص ارزش حساب (بدون واریز و برداشت) بر سرمایه آغاز دوره محاسبه می‌کنم.",
+      "en": "I calculate percentage return by dividing the net change in account value (excluding deposits and withdrawals) by the starting capital of the period."
+    },
+    {
+      "fa": "تفاوت Balance و Equity (در نظر گرفتن سود و زیان شناور معاملات باز) را در ارزیابی ارزش واقعی حساب اعمال می‌کنم.",
+      "en": "I apply the difference between Balance and Equity (accounting for floating profit and loss of open trades) when evaluating true account value."
+    },
+    {
+      "fa": "رشد مرکب (ضرب ضرایب رشد) و افت سرمایه (Drawdown از قله تاریخی تا کف بعدی) را بدون خطای جمع کردن درصدها محاسبه می‌کنم.",
+      "en": "I calculate compound growth (multiplying growth factors) and Drawdown (from historical peak to subsequent trough) without mistakenly adding percentages."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L00-C05.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block in MCFX-L00-C05; objectives omitted.",
+    "NOT IN SOURCES: No labeled exercise or summary section in MCFX-L00-C05; exercises and summary omitted.",
+    "NOT IN SOURCES: No chapter-specific risk-per-trade percentage cap, Stop Loss rule, or R:R ratio rule is stated in MCFX-L00-C05; riskExample omitted."
+  ],
+  "enReviewed": true
+}

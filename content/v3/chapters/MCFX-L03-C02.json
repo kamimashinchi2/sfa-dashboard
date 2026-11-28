@@ -1,0 +1,34 @@
+{
+  "code": "MCFX-L03-C02",
+  "level": "L03",
+  "order": 2,
+  "title": {
+    "fa": "ساختار بازار، سقف‌ها و کف‌های چرخشی و سطوح کلیدی",
+    "en": "Market Structure, Swing Highs and Swing Lows, and Key Levels"
+  },
+  "body": {
+    "fa": "برای جلوگیری از خط‌کشی‌های سلیقه‌ای روی نمودار، باید نقاط چرخش قیمت و مرزهای عرضه و تقاضا را با قواعد شفاف و قابل بازبینی تعریف کنیم.\n\n### ۱. تشخیص سقف و کف چرخشی (Swing High / Swing Low)\n- **سقف چرخشی:** کندلی که بالاترین قیمت آن از چند کندل مشخص در سمت چپ و سمت راست خود بالاتر باشد.\n- **کف چرخشی:** کندلی که پایین‌ترین قیمت آن از چند کندل مشخص در دو طرف خود پایین‌تر باشد.\n\nساختار صعودی با ثبت سقف‌ها و کف‌های بالاتر متوالی و ساختار نزولی با سقف‌ها و کف‌های پایین‌تر متوالی تعریف می‌شود.\n\n### ۲. ناحیه قیمتی در برابر خط باریک\nسطوح حمایت و مقاومت در بازارهای واقعی بیشتر به شکل یک **محدوده یا ناحیه** **(Zone)** عمل می‌کنند تا یک خط تک‌قیمتی. برای تشخیص شکست معتبر از نفوذ موقت، باید بسته شدن کندل (**Close**) در تایم‌فریم مرجع و شرایط بازگشت قیمت را ثبت کرد.",
+    "en": "To prevent arbitrary line-drawing on a chart, we must define price turning points and supply and demand boundaries using clear, reviewable rules.\n\n### 1. Identifying Swing Highs and Swing Lows\n- Swing High: A candle whose highest price is higher than a specified number of candles to its left and to its right.\n- Swing Low: A candle whose lowest price is lower than a specified number of candles on both sides.\n\nAn uptrend structure is defined by recording consecutive higher highs and higher lows, and a downtrend structure by consecutive lower highs and lower lows.\n\n### 2. Price Zone Versus Thin Line\nIn real markets, support and resistance levels function more like a range or Zone than a single-price line. To distinguish a valid breakout from a temporary penetration, candle closing (**Close**) in the reference timeframe and price return conditions must be recorded."
+  },
+  "question": {
+    "fa": "چرا در بازارهای واقعی، حمایت و مقاومت بیشتر به شکل یک ناحیه **(Zone)** عمل می‌کنند تا یک خط تک‌قیمتی، و برای تفکیک شکست معتبر از نفوذ موقت باید چه معیارهایی را ثبت کرد؟",
+    "en": "Why do support and resistance in real markets function more like a Zone than a single-price line, and what criteria must be recorded to distinguish a valid breakout from a temporary penetration?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "سقف چرخشی و کف چرخشی را بر اساس مقایسه با کندل‌های چپ و راست تعریف کرده و ساختار صعودی و نزولی را از توالی آن‌ها تشخیص می‌دهم.",
+      "en": "I define Swing High and Swing Low by comparison with surrounding left and right candles and identify uptrend and downtrend structures from their sequence."
+    },
+    {
+      "fa": "تفاوت ناحیه قیمتی **(Zone)** با خط باریک را توضیح داده و نقش **Close** کندل در تایم‌فریم مرجع و شرایط بازگشت قیمت را برای تفکیک شکست معتبر از نفوذ موقت رعایت می‌کنم.",
+      "en": "I explain the difference between a price Zone and a thin line and account for candle **Close** in the reference timeframe and price return conditions to distinguish a valid breakout from a temporary penetration."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L03-C02.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L03-C02; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

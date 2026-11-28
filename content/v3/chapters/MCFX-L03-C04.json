@@ -1,0 +1,50 @@
+{
+  "code": "MCFX-L03-C04",
+  "level": "L03",
+  "order": 4,
+  "title": {
+    "fa": "سطوح کلیدی، نواحی عرضه و تقاضا و مرزهای ساختار",
+    "en": "Key Levels, Supply and Demand Zones, and Structural Boundaries"
+  },
+  "body": {
+    "fa": "پس از شناخت کندل‌ها و نقاط چرخش، گام بعدی ترسیم سطوح و نواحی قیمتی است؛ به‌گونه‌ای که این خطوط و محدوده‌ها نه بر پایه حدس، بلکه بر اساس داده‌های قابل بازبینی نمودار تعریف شوند.\n\n### ۱. چرا ناحیه (Zone) از خط باریک دقیق‌تر است؟\nدر بازارهای واقعی، سفارش‌های خرید و فروش در یک قیمت تک‌رقمی متمرکز نمی‌شوند، بلکه در یک محدوده قیمتی پخش هستند. در نظر گرفتن سطح حمایت یا مقاومت به‌صورت یک **ناحیه با مرز بالا و پایین مشخص**، از خطاهای ناشی از نوسان‌های جزئی و اسپرد جلوگیری می‌کند.\n\n- برای هر ناحیه باید نقاط سازنده آن (مانند سقف‌ها یا کف‌های چرخشی تأییدشده)، تایم‌فریم مرجع و منبع قیمت (Bid یا Last) ثبت شود.\n- برخورد قیمت به یک ناحیه تنها یک **مشاهده** است و به‌تنهایی مجوز ورود محسوب نمی‌شود، مگر آنکه شرط فعال‌سازی و ابطال از پیش تعریف شده باشد.\n\n### ۲. تفکیک نفوذ موقت از شکست معتبر\nعبور لحظه‌ای سایه کندل از مرز یک ناحیه با بسته شدن بدنه کندل (Close) در خارج از آن تفاوت دارد. در طراحی قاعده معاملاتی باید پیش از **مشاهده** حرکت بازار مشخص کنید که معیار شکست چیست (مثلاً بسته شدن کندل H1 بالای مرز بالایی ناحیه) و بازگشت قیمت به داخل ناحیه در چند کندل بعدی چه تأثیری بر اعتبار سناریو دارد.",
+    "en": "After understanding candles and turning points, the next step is drawing price levels and zones so that these lines and ranges are defined not by guesswork, but by reviewable chart data.\n\n### 1. Why a Zone Is More Accurate Than a Thin Line\nIn real markets, buy and sell orders do not concentrate at a single-digit price, but are distributed across a price range. Treating a support or resistance level as a Zone with defined upper and lower boundaries prevents errors caused by minor fluctuations and spread.\n\n- For each zone, its constituent points (such as confirmed swing highs or swing lows), reference timeframe, and price source (Bid or Last) must be recorded.\n- Price touching a zone is only an observation and does not by itself constitute permission to enter unless the activation and invalidation conditions have been defined in advance.\n\n### 2. Distinguishing Temporary Penetration from a Valid Breakout\nA candle shadow momentarily crossing a zone boundary differs from the candle body (Close) closing outside it. When designing a trading rule, you must specify before observing price movement what the breakout criterion is (for example, an H1 candle closing above the upper boundary of the zone) and what effect price returning inside the zone over the next few candles has on the scenario's validity."
+  },
+  "exercises": [
+    {
+      "prompt": {
+        "fa": "چرا جابه‌جا کردن مرزهای یک ناحیه پس از **مشاهده** حرکت قیمت، ارزیابی عملکرد روش را بی‌اعتبار می‌کند؟",
+        "en": "Why does shifting the boundaries of a zone after observing price movement invalidate the performance evaluation of a method?"
+      },
+      "selfCheck": {
+        "fa": "زیرا با تغییر پسینی مرزها، نمونه‌های ناموفق از گزارش حذف می‌شوند و خطای نگاه به آینده (Look-Ahead Bias) شکل می‌گیرد.",
+        "en": "Because by retroactively changing the boundaries, unsuccessful examples are removed from the report and look-ahead bias is formed."
+      }
+    }
+  ],
+  "summary": {
+    "fa": "ترسیم نواحی حمایت و مقاومت با مرزهای بالا و پایین مشخص بر پایه نقاط چرخش تأییدشده، تایم‌فریم مرجع و منبع قیمت (Bid یا Last)، و تفکیک نفوذ سایه کندل از بسته شدن Close خارج از مرز—بدون جابه‌جایی پسینی مرزها—ارزیابی روش را از خطای نگاه به آینده (Look-Ahead Bias) حفظ می‌کند.",
+    "en": "Drawing support and resistance zones with clear upper and lower boundaries based on confirmed turning points, reference timeframe, and price source (Bid or Last), and distinguishing candle wick penetration from a Close outside the boundary—without retroactively shifting boundaries—protects method evaluation from look-ahead bias."
+  },
+  "question": {
+    "fa": "چرا برخورد قیمت به یک ناحیه تنها یک **مشاهده** محسوب می‌شود و به تنهایی مجوز ورود نیست، و جابه‌جا کردن مرزهای ناحیه پس از دیدن حرکت قیمت چه خطایی در ارزیابی روش ایجاد می‌کند؟",
+    "en": "Why is price touching a zone only an observation and not by itself permission to enter, and what evaluation error is created by shifting zone boundaries after seeing price movement?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "ناحیه قیمتی را با مرز بالا و پایین مشخص، نقاط سازنده، تایم‌فریم مرجع و منبع قیمت (Bid یا Last) ثبت می‌کنم و برخورد قیمت را صرفاً یک **مشاهده** می‌دانم.",
+      "en": "I record a price zone with clear upper and lower boundaries, constituent points, reference timeframe, and price source (Bid or Last), treating price touching the zone merely as an observation."
+    },
+    {
+      "fa": "نفوذ لحظه‌ای سایه کندل را از بسته شدن Close خارج از مرز تفکیک کرده و از جابه‌جایی پسینی مرزها برای جلوگیری از خطای نگاه به آینده (Look-Ahead Bias) خودداری می‌کنم.",
+      "en": "I distinguish momentary candle shadow penetration from a Close outside the boundary and avoid retroactively shifting boundaries to prevent look-ahead bias."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L03-C04.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, numeric worked example, risk-per-trade percentage cap, Stop Loss rule, or R:R floor is stated in MCFX-L03-C04; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

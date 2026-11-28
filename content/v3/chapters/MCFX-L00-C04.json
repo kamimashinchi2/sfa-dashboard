@@ -1,0 +1,48 @@
+{
+  "code": "MCFX-L00-C04",
+  "level": "L00",
+  "order": 4,
+  "title": {
+    "fa": "حساب ضروری برای معامله‌گر",
+    "en": "Essential Arithmetic for the Trader"
+  },
+  "body": {
+    "fa": "هدف ریاضیات در معامله‌گری حفظ فرمول‌های پیچیده نیست، بلکه درک دقیق معنا، مبنا و واحد هر عدد پیش از ثبت سفارش است.\n\n### ۱. ترتیب عملیات و اعداد علامت‌دار\nدر محاسبات مالی، ابتدا پرانتز، سپس ضرب و تقسیم و در پایان جمع و تفریق انجام می‌شود.\n\n**مثال:** خرید ۲ واحد به قیمت ۱۰۰ و فروش به قیمت ۱۰۴ با کارمزد کل ۳ واحد پول:\n((104 - 100) × 2) - 3 = 8 - 3 = +5\n\nاگر ۳ واحد کارمزد اشتباهاً داخل پرانتز قرار گیرد، به ازای هر واحد تکرار شده و نتیجه اشتباه به دست می‌آید.\n\n### ۲. چرا ۲۰ درصد سود، ۲۰ درصد زیان را جبران نمی‌کند؟\nدرصد بدون مشخص کردن **مبنای محاسبه** بی‌معناست. پس از هر زیان، سرمایه مبنا کوچک‌تر می‌شود و برای بازگشت به نقطه اول به درصد رشد بزرگ‌تری نیاز است.\n\n- اگر سرمایه ۱٬۰۰۰ دلار ابتدا ۲۰ درصد زیان ببیند، به ۸۰۰ دلار می‌رسد (1000 × 0.80 = 800).\n- اگر همین ۸۰۰ دلار در مرحله بعد ۲۰ درصد سود کند، تنها ۱۶۰ دلار افزایش می‌یابد و به ۹۶۰ دلار می‌رسد (800 × 1.20 = 960)؛ یعنی حساب همچنان ۴ درصد در زیان است.\n- برای جبران ۲۰ درصد زیان و بازگشت از ۸۰۰ به ۱٬۰۰۰ دلار، به **۲۵ درصد رشد** نیاز است (200 ÷ 800 = 0.25).\n\n### ۳. نسبت، تناسب و گرد کردن آگاهانه\nدر محاسبه حجم معامله، گرد کردن رو به بالا می‌تواند ریسک را از بودجه مجاز عبور دهد؛ بنابراین در مدیریت ریسک همیشه حجم محاسبه‌شده را مطابق گام مجاز نماد به سمت پایین گرد می‌کنیم.",
+    "en": "The goal of mathematics in trading is not memorizing complex formulas, but accurately understanding the meaning, base, and unit of every number before placing an order.\n\n### 1. Order of Operations and Signed Numbers\nIn financial calculations, parentheses are evaluated first, followed by multiplication and division, and finally addition and subtraction.\n\nExample: Buying 2 units at a price of 100 and selling at 104 with a total commission of 3 currency units:\n((104 - 100) × 2) - 3 = 8 - 3 = +5\n\nIf the 3 units of commission are mistakenly placed inside the parentheses, the fee is repeated per unit and an incorrect result is obtained.\n\n### 2. Why a 20 Percent Gain Does Not Recover a 20 Percent Loss\nA percentage without specifying the calculation base is meaningless. After every loss, the base capital shrinks, and a larger percentage growth is required to return to the starting point.\n\n- If a capital of $1,000 first suffers a 20 percent loss, it drops to $800 (1000 × 0.80 = 800).\n- If that same $800 then makes a 20 percent profit, it increases by only $160 and reaches $960 (800 × 1.20 = 960); meaning the account is still at a 4 percent loss.\n- To recover from a 20 percent loss and return from $800 to $1,000, 25 percent growth is required (200 ÷ 800 = 0.25).\n\n### 3. Ratio, Proportion, and Conscious Rounding\nIn calculating trade volume, rounding up can push risk beyond the permitted budget; therefore, in risk management we always round the calculated volume down in accordance with the symbol's allowed volume step."
+  },
+  "workedExample": {
+    "fa": "1. ترتیب عملیات در محاسبه سود و کارمزد: در خرید ۲ واحد به قیمت ۱۰۰ و فروش به قیمت ۱۰۴ با کارمزد کل ۳ واحد پول، محاسبه صحیح ((104 - 100) × 2) - 3 = 8 - 3 = +5 است. قرار دادن کارمزد داخل پرانتز باعث تکرار آن به ازای هر واحد و ایجاد خطا می‌شود.\n2. عدم تقارن درصد زیان و جبران: اگر سرمایه ۱٬۰۰۰ دلار ابتدا ۲۰ درصد زیان ببیند، به ۸۰۰ دلار می‌رسد (1000 × 0.80 = 800). رشد ۲۰ درصدی روی مبنای جدید ۸۰۰ دلار تنها ۱۶۰ دلار سود می‌سازد و سرمایه را به ۹۶۰ دلار می‌رساند (800 × 1.20 = 960؛ ۴ درصد زیان باقی‌مانده). بازگشت از ۸۰۰ دلار به ۱٬۰۰۰ دلار نیازمند **۲۵ درصد رشد** است (200 ÷ 800 = 0.25).",
+    "en": "1. Order of operations in profit and commission calculation: When buying 2 units at 100 and selling at 104 with a total commission of 3 currency units, the correct calculation is ((104 - 100) × 2) - 3 = 8 - 3 = +5. Placing commission inside the parentheses repeats it per unit and produces an error.\n2. Asymmetry of percentage loss and recovery: If $1,000 capital first takes a 20 percent loss, it becomes $800 (1000 × 0.80 = 800). A 20 percent gain on the new $800 base produces only $160 profit, bringing capital to $960 (800 × 1.20 = 960; a remaining 4 percent loss). Returning from $800 to $1,000 requires 25 percent growth (200 ÷ 800 = 0.25)."
+  },
+  "riskExample": {
+    "fa": "در محاسبه حجم معامله، گرد کردن رو به بالا می‌تواند ریسک را از بودجه مجاز عبور دهد؛ بنابراین در مدیریت ریسک همیشه حجم محاسبه‌شده را مطابق گام مجاز نماد به سمت پایین گرد می‌کنیم.",
+    "en": "In calculating trade volume, rounding up can push risk beyond the permitted budget; therefore, in risk management we always round the calculated volume down in accordance with the symbol's allowed volume step."
+  },
+  "question": {
+    "fa": "چرا پس از یک زیان درصدی، کسب همان درصد سود روی سرمایه باقی‌مانده حساب را به نقطه آغاز بازنمی‌گرداند، و چگونه تغییر «**مبنای محاسبه**» این تفاوت را توضیح می‌دهد؟",
+    "en": "Why does earning the same percentage gain on remaining capital after a percentage loss fail to return the account to its starting point, and how does the change in the \"calculation base\" explain this difference?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "ترتیب عملیات مالی (پرانتز، ضرب و تقسیم، جمع و تفریق) را به درستی اجرا می‌کنم تا کارمزد کل در تعداد واحدها تکرار نشود.",
+      "en": "I execute financial order of operations (parentheses, multiplication and division, addition and subtraction) properly so total commission is not repeated across units."
+    },
+    {
+      "fa": "تفاوت **مبنای محاسبه** در درصد زیان و درصد بازگشت (مانند نیاز به **۲۵ درصد رشد** برای جبران ۲۰ درصد زیان) را توضیح می‌دهم.",
+      "en": "I can explain the difference in calculation base between percentage loss and recovery percentage (such as needing 25 percent growth to recover a 20 percent loss)."
+    },
+    {
+      "fa": "می‌دانم در محاسبه حجم معامله باید حجم محاسبه‌شده را مطابق گام مجاز نماد به سمت پایین گرد کنم تا ریسک از بودجه مجاز عبور نکند.",
+      "en": "I know that when calculating trade volume, I must round the calculated volume down according to the symbol's permitted step so risk does not exceed the allowed budget."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L00-C04.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block in MCFX-L00-C04; objectives omitted.",
+    "NOT IN SOURCES: No labeled exercise or summary section in MCFX-L00-C04; exercises and summary omitted.",
+    "NOT IN SOURCES: No specific risk-per-trade percentage cap, Stop Loss rule, or R:R ratio floor is stated in MCFX-L00-C04 beyond the volume round-down rule."
+  ],
+  "enReviewed": true
+}

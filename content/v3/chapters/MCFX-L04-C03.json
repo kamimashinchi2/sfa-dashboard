@@ -1,0 +1,34 @@
+{
+  "code": "MCFX-L04-C03",
+  "level": "L04",
+  "order": 3,
+  "title": {
+    "fa": "بازار کار، دستمزدها و سیاست بانک مرکزی",
+    "en": "Labor Market, Wages, and Central Bank Policy"
+  },
+  "body": {
+    "fa": "بانک مرکزی برای تصمیم‌گیری درباره نرخ بهره، وضعیت بازار کار را در کنار تورم می‌سنجد؛ زیرا اشتغال و دستمزد مستقیماً بر تقاضای کل و هزینه بنگاه‌ها اثر می‌گذارند.\n\n### ۱. اجزای کلیدی گزارش بازار کار آمریکا\n- **NFP (اشتغال بخش غیرکشاورزی):** تعداد مشاغل ایجادشده در بخش‌های غیرکشاورزی (حاصل پیمایش کارفرمایان).\n- **نرخ بیکاری (Unemployment Rate):** نسبت بیکاران فعال به کل نیروی کار (حاصل پیمایش خانوارها).\n- **میانگین دستمزد ساعتی (Average Hourly Earnings):** شاخص کلیدی برای سنجش فشار تورمی ناشی از دستمزد.\n- **نرخ مشارکت (Participation Rate):** سهم جمعیت در سن کار که در بازار کار حضور دارند.\n\n### ۲. بیانیه بانک مرکزی و راهنمایی آینده‌نگر (Forward Guidance)\nدر روز نشست سیاست پولی، تغییر نرخ بهره فعلی تنها بخشی از داستان است. بازار بیش از هر چیز به متن بیانیه و لحن نشست خبری درباره مسیر آینده نرخ‌ها و تغییر لحن از انقباضی (**Hawkish**) به انبساطی (**Dovish**) واکنش نشان می‌دهد.",
+    "en": "To make decisions on interest rates, a central bank evaluates labor market conditions alongside inflation because employment and wages directly affect aggregate demand and business costs.\n\n### 1. Key Components of the US Labor Market Report\n- **NFP (Non-Farm Payrolls):** The number of jobs added in non-agricultural sectors (derived from the employer survey).\n- Unemployment Rate: The ratio of actively unemployed individuals to the total labor force (derived from the household survey).\n- Average Hourly Earnings: A key indicator for gauging wage-driven inflationary pressure.\n- Participation Rate: The share of the working-age population participating in the labor force.\n\n### 2. Central Bank Statement and Forward Guidance\nOn a monetary policy meeting day, changing the current interest rate is only part of the story. The market reacts above all to the statement text and press conference tone regarding the future path of rates and a shift in tone from restrictive (**Hawkish**) to accommodative (Dovish)**."
+  },
+  "question": {
+    "fa": "چرا بانک مرکزی وضعیت بازار کار—از جمله NFP، نرخ بیکاری، میانگین دستمزد ساعتی و نرخ مشارکت—را در کنار تورم بررسی می‌کند، و در روز نشست سیاست پولی، بازار چه پیام‌هایی را فراتر از تغییر نرخ بهره فعلی دنبال می‌کند؟",
+    "en": "Why does a central bank examine labor market conditions—including NFP, Unemployment Rate, Average Hourly Earnings, and Participation Rate—alongside inflation, and on a policy meeting day what signals does the market look for beyond the change in the current interest rate?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "اجزای کلیدی گزارش بازار کار آمریکا (NFP از پیمایش کارفرمایان، نرخ بیکاری از پیمایش خانوارها، میانگین دستمزد ساعتی و نرخ مشارکت) و اثر اشتغال و دستمزد بر تقاضای کل و هزینه بنگاه‌ها را توضیح می‌دهم.",
+      "en": "I explain the key components of the US labor market report (NFP from the employer survey, Unemployment Rate from the household survey, Average Hourly Earnings, and **Participation Rate)** and how employment and wages affect aggregate demand and business costs."
+    },
+    {
+      "fa": "در روز نشست سیاست پولی، توجه به مسیر آینده نرخ‌ها در متن بیانیه و لحن نشست خبری (تغییر از **Hawkish** به **Dovish**) را فراتر از تغییر نرخ بهره فعلی در نظر می‌گیرم.",
+      "en": "On a monetary policy meeting day, I attend to the future path of rates in the statement text and press conference tone (shifts from **Hawkish** to **Dovish**) beyond the change in the current interest rate."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L04-C03.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L04-C03; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

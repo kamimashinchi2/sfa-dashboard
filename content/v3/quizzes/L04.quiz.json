@@ -1,0 +1,285 @@
+{
+  "level": "L04",
+  "items": [
+    {
+      "id": "L04-Q01",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در خواندن تقویم اقتصادی، فرمول غافلگیری (Surprise) چگونه تعریف می‌شود؟",
+        "en": "In reading the economic calendar, how is Surprise defined?"
+      },
+      "options": [
+        {
+          "fa": "Forecast - Actual",
+          "en": "Forecast - Actual"
+        },
+        {
+          "fa": "Actual - Forecast",
+          "en": "Actual - Forecast"
+        },
+        {
+          "fa": "Nominal GDP - GDP Deflator",
+          "en": "Nominal GDP - GDP Deflator"
+        },
+        {
+          "fa": "PCE - CPI",
+          "en": "PCE - CPI"
+        }
+      ],
+      "rationale": {
+        "fa": "واکنش بازار به انتشار یک داده تقویم اقتصادی بیش از آنکه به خودِ عدد منتشرشده وابسته باشد، به میزان انحراف آن از پیش‌بینی اجماع بازار در کنار بازنگری داده‌های قبلی و میزان قیمت‌گذاری قبلی (Pre-pricing) بستگی دارد.",
+        "en": "Market reaction to an economic calendar release depends less on the released figure itself than on its deviation from market consensus expectations alongside prior data revisions and prior market pricing (Pre-pricing)."
+      },
+      "remediationTopic": "macro-regimes-and-surprise",
+      "chapterRef": "MCFX-L04-C01"
+    },
+    {
+      "id": "L04-Q02",
+      "kind": "mc",
+      "prompt": {
+        "fa": "کاهش نرخ تورم از ۴۰ درصد به ۲۰ درصد در اقتصاد به چه معناست؟",
+        "en": "What does a drop in the inflation rate from 40 percent to 20 percent in an economy mean?"
+      },
+      "options": [
+        {
+          "fa": "سرعت افزایش سطح عمومی قیمت‌ها کندتر شده است (کاهش شتاب تورم / Disinflation)، نه اینکه کالاها ارزان‌تر شده باشند.",
+          "en": "The pace of increase in the general price level has slowed (Disinflation), rather than goods having become cheaper."
+        },
+        {
+          "fa": "سطح عمومی قیمت‌ها به نصف کاهش یافته و Deflation کامل رخ داده است.",
+          "en": "The general price level has fallen by half and complete Deflation has occurred."
+        },
+        {
+          "fa": "تورم هسته (Core) به صفر رسیده و اقلام پرنوسان حذف شده‌اند.",
+          "en": "Core inflation has reached zero and volatile items have been removed."
+        },
+        {
+          "fa": "شاخص PCE به عنوان معیار تورم در اقتصاد منسوخ شده است.",
+          "en": "The PCE index has been abolished as a measure of inflation in the economy."
+        }
+      ],
+      "rationale": {
+        "fa": "تورم به تغییر سطح عمومی قیمت‌ها در طول زمان اشاره دارد و تورم هسته (Core) با کنار گذاشتن اقلام پرنوسانی مانند مواد غذایی و انرژی روند پایدارتر قیمت‌ها را نشان می‌دهد؛ کاهش درصد نرخ تورم با کاهش سطح قیمت‌ها (Deflation) یکسان نیست.",
+        "en": "Inflation refers to changes in the general price level over time, and Core inflation sets aside volatile items such as food and energy to reveal a more persistent price trend; a lower inflation percentage is not the same as falling price levels (Deflation)."
+      },
+      "remediationTopic": "inflation-indices-core-and-disinflation",
+      "chapterRef": "MCFX-L04-C02"
+    },
+    {
+      "id": "L04-Q03",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در گزارش بازار کار آمریکا، داده‌های NFP و میانگین دستمزد ساعتی از کدام پیمایش استخراج می‌شوند؟",
+        "en": "In the US labor market report, from which survey are NFP and average hourly earnings data derived?"
+      },
+      "options": [
+        {
+          "fa": "پیمایش خانوارها (Household Survey)",
+          "en": "Household Survey"
+        },
+        {
+          "fa": "تسهیلات ریپوی معکوس (RRP)",
+          "en": "Reverse Repurchase Facility (RRP)"
+        },
+        {
+          "fa": "پیمایش مؤسسات و کارفرمایان (Establishment Survey)",
+          "en": "Establishment Survey"
+        },
+        {
+          "fa": "گزارش تعدیل‌کننده GDP (GDP Deflator)",
+          "en": "GDP Deflator report"
+        }
+      ],
+      "rationale": {
+        "fa": "گزارش بازار کار از دو پیمایش مکمل استفاده می‌کند: یکی بر اساس مصاحبه با خانوارها نرخ بیکاری و نرخ مشارکت را می‌سنجد و دیگری بر اساس داده‌های کارفرمایان و مؤسسات آمار اشتغال غیرکشاورزی (NFP)، دستمزدها و ساعات کار را گردآوری می‌کند.",
+        "en": "The labor market report relies on two complementary surveys: one measures unemployment and participation rates via household interviews, while the other compiles Non-Farm Payrolls (NFP), wages, and working hours from employers and establishments."
+      },
+      "remediationTopic": "labor-market-surveys-and-fomc-tone",
+      "chapterRef": "MCFX-L04-C03"
+    },
+    {
+      "id": "L04-Q04",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در سناریوی تمرین فصل چهارم، NFP پیش‌بینی‌شده ۱۷۰ هزار، NFP واقعی ۱۹۵ هزار و مجموع بازنگری‌های دو ماه گذشته منفی ۴۰ هزار است. تعدیل خالص NFP با احتساب بازنگری‌ها چند هزار شغل است؟",
+        "en": "In the Chapter 4 exercise scenario, forecast NFP is 170,000, actual NFP is 195,000, and the prior two months' revisions total negative 40,000. What is the net NFP adjustment accounting for revisions, in thousands of jobs?"
+      },
+      "rationale": {
+        "fa": "برای ارزیابی پیام واقعی گزارش NFP نباید فقط به عدد اولیه ماه جاری اکتفا کرد؛ بازنگری‌های دو ماه قبل نیز هم‌زمان منتشر می‌شوند و باید در محاسبه تغییر خالص اعمال گردند.",
+        "en": "Evaluating the true message of an NFP release should not rely solely on the initial current-month figure; prior two-month revisions are published concurrently and must be incorporated into the net change calculation."
+      },
+      "remediationTopic": "nfp-revisions-and-participation",
+      "chapterRef": "MCFX-L04-C04"
+    },
+    {
+      "id": "L04-Q05",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در تمرین فصل پنجم، فدرال رزرو نرخ بهره را بدون تغییر در سطح ۵.۵۰٪ حفظ می‌کند، اما Dot Plot اکثریت اعضا را منتظر یک افزایش دیگر تا پایان سال نشان می‌دهد و رئیس فدرال رزرو بر تداوم تورم بالاتر از حد مطلوب و نبود کاهش نرخ در دستور کار قریب‌الوقوع تأکید می‌کند. لحن کل نشست چگونه ارزیابی می‌شود؟",
+        "en": "In the Chapter 5 exercise, the Federal Reserve keeps the interest rate unchanged at 5.50%, yet the Dot Plot shows a majority of members expecting one more hike by year-end and the Chair emphasizes inflation remaining above desired levels with rate cuts not on the near-term agenda. How is the overall meeting tone evaluated?"
+      },
+      "options": [
+        {
+          "fa": "انبساطی کامل (Dovish Pivot) با کاهش فوری نرخ بهره واقعی",
+          "en": "Full accommodative pivot (Dovish Pivot) with an immediate drop in the real interest rate"
+        },
+        {
+          "fa": "توقف انقباضی (Hawkish Pause)؛ زیرا با وجود ثبات نرخ آنی، Forward Guidance (Dot Plot و کنفرانس خبری) به شدت Hawkish است",
+          "en": "Hawkish Pause, because despite the unchanged immediate rate, Forward Guidance (Dot Plot and press conference) is strongly Hawkish"
+        },
+        {
+          "fa": "خنثی مطلق بدون هیچ‌گونه اثر بر نرخ بهره آتی یا بازده اوراق کوتاه‌مدت",
+          "en": "Strictly neutral with no effect on future interest rates or short-term bond yields"
+        },
+        {
+          "fa": "کاهش هزینه فرصت نگهداری طلا (XAUUSD) به دلیل افزایش نرخ بهره واقعی",
+          "en": "Lower opportunity cost of holding gold (XAUUSD) due to a higher real interest rate"
+        }
+      ],
+      "rationale": {
+        "fa": "در تصمیمات بانک مرکزی، پیام آینده‌نگر (Forward Guidance) از طریق بیانیه، Dot Plot و کنفرانس خبری مسیر نرخ‌های تنزیل آتی را نشان می‌دهد و می‌تواند حتی زمانی که نرخ بهره آنی ثابت می‌ماند، لحن نشست را انقباضی (Hawkish) یا انبساطی (Dovish) سازد.",
+        "en": "In central bank decisions, Forward Guidance via the statement, Dot Plot, and press conference signals the path of future discount rates and can make the meeting tone Hawkish or Dovish even when the immediate rate is held steady."
+      },
+      "remediationTopic": "forward-guidance-and-rate-transmission",
+      "chapterRef": "MCFX-L04-C05"
+    },
+    {
+      "id": "L04-Q06",
+      "kind": "mc",
+      "prompt": {
+        "fa": "هزینه فرصت نگهداری طلا (XAUUSD) با کدام متغیر کلان برابر است؟",
+        "en": "With which macroeconomic variable is the opportunity cost of holding gold (XAUUSD) equal?"
+      },
+      "options": [
+        {
+          "fa": "تغییر در موجودی انبار شرکت‌ها (Change in Private Inventories)",
+          "en": "Change in Private Inventories"
+        },
+        {
+          "fa": "نرخ بهره واقعی (Real Interest Rate = نرخ بهره اسمی − انتظارات تورمی)",
+          "en": "Real Interest Rate (Nominal Interest Rate − Inflation Expectations)"
+        },
+        {
+          "fa": "تعداد مشاغل بخش کشاورزی",
+          "en": "Number of agricultural sector jobs"
+        },
+        {
+          "fa": "نسبت اعتبار مصرف‌کننده به درآمد",
+          "en": "Consumer credit-to-income ratio"
+        }
+      ],
+      "rationale": {
+        "fa": "طلا دارایی بدون بازده نقد است و تغییرات سیاست پولی و Forward Guidance از مسیر بازده اوراق و انتظارات تورمی بر نرخ بهره واقعی اثر می‌گذارند و هزینه فرصت نگهداری طلا را تغییر می‌دهند.",
+        "en": "Gold is a zero-yield asset, and shifts in monetary policy and Forward Guidance affect the Real Interest Rate through bond yields and inflation expectations, altering the opportunity cost of holding gold."
+      },
+      "remediationTopic": "real-yields-dxy-and-gold",
+      "chapterRef": "MCFX-L04-C05"
+    },
+    {
+      "id": "L04-Q07",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در تمرین کشور فرضی Alpha (فصل ششم)، نرخ رشد GDP اسمی سالانه 7.5% و تعدیل‌کننده GDP (GDP Deflator) برابر 5.0% است. نرخ رشد واقعی GDP (بر حسب درصد، بدون علامت درصد) چقدر است؟",
+        "en": "In the hypothetical country Alpha exercise (Chapter 6), annual nominal GDP growth is 7.5% and the GDP Deflator is 5.0%. What is the real GDP growth rate (in percent, without the % sign)?"
+      },
+      "rationale": {
+        "fa": "برای تفکیک رشد واقعی تولید از اثر تغییر سطح قیمت‌ها در کل سبد تولیدی اقتصاد، رشد واقعی GDP با تعدیل رشد اسمی نسبت به GDP Deflator سنجیده می‌شود و سپس کیفیت آن با بررسی اجزایی مانند موجودی انبار و فروش نهایی ارزیابی می‌گردد.",
+        "en": "To separate real output growth from general price level changes across the economy's output basket, real GDP growth is measured by adjusting nominal growth for the GDP Deflator, and its quality is then evaluated by examining components such as inventories and final sales."
+      },
+      "remediationTopic": "gdp-components-and-macro-regimes",
+      "chapterRef": "MCFX-L04-C06"
+    },
+    {
+      "id": "L04-Q08",
+      "kind": "order",
+      "prompt": {
+        "fa": "شاخص‌های زیر را بر اساس دسته‌بندی زمانی آن‌ها در فصل ششم، از پیش‌رو (Leading) به هم‌زمان (Coincident) و پس‌رو (Lagging) مرتب کنید.",
+        "en": "Arrange the following indicators according to their timing classification in Chapter 6, from Leading to Coincident to Lagging."
+      },
+      "options": [
+        {
+          "fa": "تولید صنعتی (Industrial Production)",
+          "en": "Industrial Production"
+        },
+        {
+          "fa": "شاخص مدیران خرید (PMI) پیش‌بینی",
+          "en": "Forward-looking Purchasing Managers' Index (PMI)"
+        },
+        {
+          "fa": "گزارش رسمی GDP",
+          "en": "Official GDP report"
+        }
+      ],
+      "rationale": {
+        "fa": "شاخص‌ها بر اساس زمان تغییر مسیر نسبت به چرخه کل اقتصاد به سه گروه تقسیم می‌شوند: برخی پیش از تغییر مسیر اقتصاد حرکت می‌کنند، برخی هم‌زمان با وضعیت کلی اقتصاد تغییر می‌دهند و برخی پس از چرخش اقتصاد برای تأیید تحلیل ظاهر می‌شوند.",
+        "en": "Indicators are grouped into three categories based on when they shift relative to the overall economy: some move ahead of economic turns, some move alongside current economic conditions, and others shift after the economy turns to confirm analysis."
+      },
+      "remediationTopic": "leading-coincident-lagging-indicators",
+      "chapterRef": "MCFX-L04-C06"
+    },
+    {
+      "id": "L04-Q09",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در چارچوب کارگاه فصل هفتم، چرا بازه ۱۰ تا ۳۰ دقیقه اول پس از انتشار داده تقویم اقتصادی «تله نقدینگی» نامیده می‌شود و چه توصیه‌ای برای دقایق نخست انتشار داده‌های رتبه یک مطرح شده است؟",
+        "en": "In the Chapter 7 workshop framework, why is the first 10 to 30 minutes after an economic calendar release called a \"liquidity trap,\" and what guidance is given for the initial minutes of Tier-1 releases?"
+      },
+      "options": [
+        {
+          "fa": "زیرا در دقایق نخست الگوریتم‌های HFT بر اساس کلمات کلیدی و اعداد وارد می‌شوند، اسپردها به شدت گسترش می‌یابند و نوسانات شلاقی (Whipsaw) رخ می‌دهد؛ بنابراین باید از معامله مستقیم در ۱۰ دقیقه اول خودداری کرد.",
+          "en": "Because in the first minutes HFT algorithms enter based on keywords and numbers, spreads widen sharply, and whipsaw moves occur; therefore, direct trading in the first 10 minutes should be avoided."
+        },
+        {
+          "fa": "زیرا در ۱۰ دقیقه نخست نرخ بهره واقعی (Real Interest Rate) ثابت می‌ماند و هیچ تغییری در منحنی بازدهی ایجاد نمی‌شود.",
+          "en": "Because in the first 10 minutes the Real Interest Rate remains fixed and no change occurs on the yield curve."
+        },
+        {
+          "fa": "زیرا بازنگری داده‌های گذشته فقط یک هفته پس از انتشار داده اصلی منتشر می‌شود.",
+          "en": "Because revisions to past data are published only one week after the main release."
+        },
+        {
+          "fa": "زیرا پس از ۳۰ دقیقه اول، شرط ابطال بنیادی دیگر هیچ کاربردی نخواهد داشت.",
+          "en": "Because after the first 30 minutes, the Fundamental Invalidation condition has no further use."
+        }
+      ],
+      "rationale": {
+        "fa": "واکنش لحظه‌ای دقایق نخست پس از انتشار داده با جابه‌جایی نقدینگی و فعالیت HFTها همراه است و با فاز هضم اطلاعات نهادی (از ۴ ساعت به بعد) که ارزش‌گذاری مجدد نرخ بهره و روند پایدار را شکل می‌دهد تفاوت دارد؛ شرط ابطال بنیادی نیز پیش از معامله تعریف می‌شود.",
+        "en": "The initial impulse reaction in the first minutes after a release reflects liquidity shifts and HFT activity and differs from the institutional information digestion phase (from 4 hours onward) that shapes rate re-pricing and sustained trends; Fundamental Invalidation is defined before trading."
+      },
+      "remediationTopic": "impulse-vs-sustained-trend-and-invalidation",
+      "chapterRef": "MCFX-L04-C07"
+    },
+    {
+      "id": "L04-Q10",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در تمرین جامع فصل هشتم، NFP اولیه ۲۴۰ هزار (انتظار ۱۷۰ هزار) است اما تجدیدنظر دو ماه گذشته منفی ۷۰ هزار، نرخ بیکاری ۴.۱٪ (انتظار ۳.۹٪)، رشد دستمزد ۰.۲٪ (انتظار ۰.۴٪)، ISM خدمات ۴۹.۲ (انتظار ۵۲.۰) و قیمت‌های پرداختی ۵۸.۵ اعلام شده است. با تعدیل بازنگری منفی ۷۰ هزار، رقم واقعی NFP چند هزار شغل است؟",
+        "en": "In the Chapter 8 comprehensive exercise, initial NFP is 240,000 (forecast 170,000), while the prior two months' revision is negative 70,000, unemployment is 4.1% (forecast 3.9%), wage growth is 0.2% (forecast 0.4%), ISM Services is 49.2 (forecast 52.0), and Prices Paid is 58.5. After deducting the -70,000 revision, what is the adjusted NFP figure in thousands of jobs?"
+      },
+      "options": [
+        {
+          "fa": "۲۴۰",
+          "en": "240"
+        },
+        {
+          "fa": "۳۱۰",
+          "en": "310"
+        },
+        {
+          "fa": "۱۷۰",
+          "en": "170"
+        },
+        {
+          "fa": "۷۰",
+          "en": "70"
+        }
+      ],
+      "rationale": {
+        "fa": "اتکا به عدد خام اولیه بدون بررسی تجدیدنظرهای ماه‌های قبل و بدون تحلیل اجزای گزارش اشتغال و شاخص‌های پیشتاز مانند ISM و قیمت‌های پرداختی می‌تواند تصویر گمراه‌کننده‌ای از قدرت واقعی بازار کار ایجاد کند.",
+        "en": "Relying on the raw initial headline figure without checking prior-month revisions and without analyzing labor report details alongside leading indicators such as ISM and Prices Paid can create a misleading picture of true labor market strength."
+      },
+      "remediationTopic": "macro-synthesis-and-common-errors",
+      "chapterRef": "MCFX-L04-C08"
+    }
+  ]
+}

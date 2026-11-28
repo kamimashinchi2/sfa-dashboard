@@ -1,0 +1,34 @@
+{
+  "code": "MCFX-L02-C03",
+  "level": "L02",
+  "order": 3,
+  "title": {
+    "fa": "پیگیری، اصلاح و لغو سفارش‌های فعال",
+    "en": "Tracking, Modifying, and Canceling Active Orders"
+  },
+  "body": {
+    "fa": "ثبت یک سفارش معلق پایان کار نیست؛ باید چرخه تبدیل درخواست به معامله و وضعیت نهایی آن را در گزارش‌های حساب ردیابی کرد.\n\n### ۱. تفکیک سه مفهوم: سفارش (Order)، معامله اجراشده (Deal) و موقعیت (Position)\n- **Order (سفارش):** درخواست ثبت‌شده برای خرید یا فروش که ممکن است فعال، لغوشده یا به چند اجرای جزئی تقسیم شود.\n- **Deal (معامله اجراشده):** هر بخش از سفارش که واقعاً با قیمت و حجم مشخص در بازار اجرا شده است.\n- **Position (موقعیت باز):** برآیند خالص تعهدات باز حساب روی یک نماد.\n\n### ۲. سیاست پر شدن حجم (Filling Policy) و اعتبار زمانی\n- **FOK (Fill or Kill):** سفارش یا باید به‌طور کامل در همان لحظه پر شود یا اصلاً اجرا نمی‌شود.\n- **IOC (Immediate or Cancel):** بخش قابل اجرا در همان لحظه پر می‌شود و باقیمانده لغو می‌گردد.\n- **Return:** بخش قابل اجرا پر می‌شود و باقیمانده برای پردازش بعدی فعال می‌ماند.\n- **اعتبار زمانی:** گزینه‌های **GTC** (معتبر تا لغو دستی)، **Day** (معتبر تا پایان روز معاملاتی سرور) و **Specified** (دارای تاریخ انقضای مشخص).",
+    "en": "Placing a pending order is not the end of the process; you must track the lifecycle of turning a request into a trade and its final status in account reports.\n\n### 1. Distinguishing Three Concepts: Order, Deal, and Position\n- Order: A submitted request to buy or sell that may be active, canceled, or split into multiple partial executions.\n- Deal: Each portion of an order that has actually been executed in the market at a specific price and volume.\n- Position: The net sum of the account's open obligations on a symbol.\n\n### 2. Volume Filling Policy and Time-in-Force Validity\n- **FOK (Fill or Kill)**: The order must either be filled completely at that exact moment or not executed at all.\n- **IOC (Immediate or Cancel)**: The fillable portion is executed immediately and the remainder is canceled.\n- **Return**: The fillable portion is executed and the remainder stays active for subsequent processing.\n- Time-in-Force Validity: Options include **GTC** (Good 'Til Canceled manually), **Day** (valid until the end of the server's trading day), and **Specified** (having a specific expiration date)."
+  },
+  "question": {
+    "fa": "اگر یک سفارش به چند اجرای جزئی تقسیم شود، تفاوت ثبت هر بخش در قالب Deal با برآیند خالص تعهدات باز در Position چیست، و انتخاب میان FOK، IOC و Return چگونه سرنوشت حجم باقیمانده سفارش را تعیین می‌کند؟",
+    "en": "If an order is split into multiple partial executions, what is the difference between logging each part as a Deal versus the net open obligation in Position, and how does choosing among FOK, IOC, and **Return** determine the fate of the remaining order volume?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "سه مفهوم سفارش (Order)، معامله اجراشده (Deal) و موقعیت باز (Position) را در گزارش‌های حساب از یکدیگر تفکیک می‌کنم.",
+      "en": "I distinguish the three concepts of Order, Deal, and Position in account reports."
+    },
+    {
+      "fa": "تفاوت سیاست‌های پر شدن حجم (FOK، IOC و Return) و گزینه‌های اعتبار زمانی (**GTC**، **Day** و **Specified**) را توضیح می‌دهم.",
+      "en": "I can explain the differences among volume filling policies (FOK, IOC, and **Return**) and time-in-force validity options (**GTC**, **Day**, and **Specified**)."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L02-C03.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, risk-per-trade percentage cap, Stop Loss rule, R:R floor, worked example, labeled exercise, or summary section is present in MCFX-L02-C03; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

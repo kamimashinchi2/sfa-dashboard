@@ -1,0 +1,38 @@
+{
+  "code": "MCFX-L03-C11",
+  "level": "L03",
+  "order": 11,
+  "title": {
+    "fa": "مدیریت ریسک، بودجه مجاز و مواجهه مشترک در طراحی روش",
+    "en": "Risk Management, Permitted Budget, and Shared Exposure in Method Design"
+  },
+  "body": {
+    "fa": "یک قانون ورود هرچقدر هم شفاف باشد، بدون تعریف دقیق بودجه ریسک، قواعد خروج و کنترل هم‌زمانی موقعیت‌ها، آماده آزمون یا اجرا نیست.\n\n### ۱. پیوند قانون ورود با بودجه ریسک و خروج\n- **بودجه ریسک ثابت:** تعیین سقف زیان مجاز به ازای هر معامله (بر حسب درصد سرمایه یا مقدار ثابت 1R) پیش از مشاهده نتیجه.\n- **قواعد خروج دوگانه:** تعریف هم‌زمان سطح خروج حفاظتی (ابطال سناریو) و قاعده خروج در سود یا پایان افق زمانی.\n- **کنترل مواجهه مشترک (Shared Exposure):** محدود کردن تعداد موقعیت‌های باز هم‌زمان روی یک نماد یا نمادهای هم‌بسته تا ریسک کل حساب در یک حرکت واحد چند برابر نشود.",
+    "en": "No matter how clear an entry rule is, without a precise definition of the Risk Budget, exit rules, and control of simultaneous positions, it is not ready for testing or execution.\n\n### 1. Linking the Entry Rule with Risk Budget and Exit\n- Fixed Risk Budget: Setting the maximum permitted loss per trade (as a percentage of capital or a fixed 1R amount) before observing the outcome.\n- Dual Exit Rules: Simultaneously defining a protective exit level (scenario invalidation) and a rule for exiting in profit or at the end of the time horizon.\n- Shared Exposure Control: Limiting the number of simultaneous open positions on a single symbol or correlated symbols so total account risk is not multiplied in a single move."
+  },
+  "riskExample": {
+    "fa": "مفاهیم ریسک در طراحی روش طبق این فصل: بودجه ریسک ثابت (تعیین سقف زیان مجاز به ازای هر معامله بر حسب درصد سرمایه یا مقدار ثابت 1R پیش از مشاهده نتیجه)، قواعد خروج دوگانه (تعریف هم‌زمان سطح خروج حفاظتی/ابطال سناریو و قاعده خروج در سود یا پایان افق زمانی)، و کنترل مواجهه مشترک (Shared Exposure) (محدود کردن تعداد موقعیت‌های باز هم‌زمان روی یک نماد یا نمادهای هم‌بسته تا ریسک کل حساب در یک حرکت واحد چند برابر نشود).",
+    "en": "Risk concepts in method design according to this chapter: Fixed Risk Budget (setting the maximum permitted loss per trade as a percentage of capital or a fixed 1R amount before observing the outcome), Dual Exit Rules (simultaneously defining a protective exit/scenario invalidation level and a rule for exiting in profit or at the end of the time horizon), and Shared Exposure Control (limiting the number of simultaneous open positions on a single symbol or correlated symbols so total account risk is not multiplied in a single move)."
+  },
+  "question": {
+    "fa": "چرا بدون کنترل مواجهه مشترک (Shared Exposure) روی یک نماد یا نمادهای هم‌بسته و بدون تعریف هم‌زمان قواعد خروج دوگانه، یک قانون ورود شفاف هنوز آماده آزمون یا اجرا نیست؟",
+    "en": "Why is a clear entry rule still not ready for testing or execution without Shared Exposure control across a single symbol or correlated symbols and without simultaneously defining dual exit rules?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "بودجه ریسک ثابت (درصد سرمایه یا مقدار ثابت 1R) را پیش از مشاهده نتیجه تعیین کرده و قواعد خروج دوگانه (خروج حفاظتی/ابطال و خروج در سود یا پایان افق زمانی) را هم‌زمان تعریف می‌کنم.",
+      "en": "I set a Fixed Risk Budget (percentage of capital or fixed 1R amount) before observing the outcome and simultaneously define dual exit rules (protective/invalidation exit and profit or time-horizon exit)."
+    },
+    {
+      "fa": "با کنترل مواجهه مشترک (Shared Exposure)، تعداد موقعیت‌های باز هم‌زمان روی یک نماد یا نمادهای هم‌بسته را محدود می‌کنم تا ریسک کل حساب در یک حرکت واحد چند برابر نشود.",
+      "en": "Through Shared Exposure control, I limit simultaneous open positions on one symbol or correlated symbols so total account risk is not multiplied in a single move."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L03-C11.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, numeric worked example, specific risk percentage number, Stop Loss distance rule, R:R floor, labeled exercise, or summary section is stated in MCFX-L03-C11; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

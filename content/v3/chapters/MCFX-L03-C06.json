@@ -1,0 +1,50 @@
+{
+  "code": "MCFX-L03-C06",
+  "level": "L03",
+  "order": 6,
+  "title": {
+    "fa": "تبدیل نمودار به سناریوی شرطی",
+    "en": "Turning a Chart into a Conditional Scenario"
+  },
+  "body": {
+    "fa": "تا اینجا با کندل، تایم‌فریم، ساختار روند، ناحیه و خط روند آشنا شدیم. در این فصل یاد می‌گیریم چگونه مشاهدات نمودار را بدون پیش‌گویی قطعی، به یک **سناریوی شرطی و قابل ارزیابی** تبدیل کنیم. تحلیل حرفه‌ای به جای ادعای «قیمت حتماً بالا می‌رود»، مسیرهای محتمل و شرایط نقض هر دیدگاه را پیش از حرکت قیمت مشخص می‌کند.\n\n### ۱. تفکیک مشاهده از سناریو\n- **مشاهده پایه:** واقعیتی که هم‌اکنون روی نمودار ثبت شده است (مثلاً: در تایم‌فریم H1 دو کف چرخشی تأییدشده بالاتر در 98 و 99 ثبت شده و آخرین Close برابر 101 است).\n- **سناریوی اصلی (تقویت فرضیه):** بیان شرطی ادامه مسیر در صورت تحقق یک رویداد مشخص (مثلاً: اگر کندل H1 بالای 102 بسته شود و کف بعدی بالای 99 بماند، فرضیه ادامه ساختار صعودی تقویت می‌شود).\n- **سناریوی جایگزین / **شرط تغییر فرض**یه:** رخدادی که دیدگاه اولیه را تضعیف یا باطل می‌کند (مثلاً: اگر کندل H1 زیر 98 بسته شود، سناریوی صعودی فعلی کنار گذاشته شده و ساختار بازبینی می‌شود).\n\nاگر سناریویی به گونه‌ای نوشته شود که هیچ داده‌ای نتواند آن را باطل کند، آن سناریو برای آزمون علمی و معامله‌گری بی‌ارزش است.\n\n### ۲. چهار جزء یک سناریوی استاندارد و بررسی دوطرفه\n\n| **جزء سناریو** | **پرسش راهنما** | **نمونه دقیق** |\n| --- | --- | --- |\n| **مشاهده پایه** | اکنون چه داده‌ای داریم؟ | دو کف چرخشی تأییدشده صعودی در H1 |\n| **شرط تأیید** | چه رخدادی فرضیه را تقویت می‌کند؟ | بسته شدن کندل H1 بالای مرز انتخابی |\n| **شرط تغییر فرض** | چه رخدادی دیدگاه را نقض می‌کند؟ | بسته شدن کندل H1 زیر کف کلیدی تعریف‌شده |\n| **داده‌های نامعلوم** | چه اطلاعاتی هنوز در دسترس نیست؟ | هم‌زمانی داده با اخبار یا تایم‌فریم بالاتر |\n\n\n**مثال دو مسیر رقیب در برخورد با ناحیه مقاومت (104 تا 105 در H1):**\n- **مسیر الف (عبور):** شرط تقویت آن بسته شدن کندل H1 بالای 105 است؛ شرط تضعیف آن بازگشت مجدد Close به زیر 104 است.\n- **مسیر ب (رد شدن):** شرط تقویت آن بسته شدن کندل H1 زیر 104 پس از ورود به ناحیه است؛ شرط تضعیف آن بسته شدن کندل H1 بالای 105 است.\n- **حالت بی‌طرفی (انتظار):** تا زمانی که قیمت درون ناحیه نوسان می‌کند و هیچ‌یک از دو شرط رخ نداده، وضعیت «انتظار / نامشخص» معتبر است.\n\n### ۳. رفع ابهام از عبارت‌های شرطی\nعبارت کلی «وقتی شکست خورد» قابل آزمون نیست. برای رفع ابهام باید پنج مورد را روشن کرد:\n1. **کدام قیمت؟** (Close یا High/Low)\n2. **کدام بازه؟** (نماد و تایم‌فریم مشخص)\n3. **چه زمانی؟** (پس از بسته شدن کامل کندل یا در میانه آن)\n4. **کدام مرز؟** (عدد، واحد و منبع انتخاب سطح)\n5. **چه نتیجه‌ای؟** (صرفاً تقویت فرضیه، تغییر سناریو یا ورود به مرحله طراحی سفارش)",
+    "en": "Up to this point we have become familiar with candles, timeframes, trend structure, zones, and trendlines. In this chapter we learn how to turn chart observations into a conditional, evaluable scenario without definitive prophecy. Instead of claiming \"price will definitely go up,\" professional analysis specifies probable paths and the invalidation conditions of each view before price moves.\n\n### 1. Separating Observation from Scenario\n- Base Observation: A fact currently recorded on the chart (for example: in the H1 timeframe, two confirmed higher swing lows are recorded at 98 and 99 and the latest Close is 101).\n- Primary Scenario (Strengthening Hypothesis): A conditional statement of continuation if a specific event occurs (for example: if an H1 candle closes above 102 and the next low stays above 99, the hypothesis of continuing bullish structure is strengthened).\n- Alternative Scenario / Hypothesis-Changing Condition: An event that weakens or invalidates the initial view (for example: if an H1 candle closes below 98, the current bullish scenario is set aside and the structure is reviewed).\n\nIf a scenario is written in a way that no data can invalidate it, that scenario is worthless for scientific testing and trading.\n\n### 2. Four Components of a Standard Scenario and Two-Sided Review\n\n| **Scenario Component** | **Guiding Question** | **Precise Example** |\n| --- | --- | --- |\n| **Base Observation** | What data do we have now? | Two confirmed bullish swing lows in H1 |\n| **Confirmation Condition** | What event strengthens the hypothesis? | H1 candle closing above the chosen boundary |\n| **Hypothesis-Changing Condition** | What event refutes the view? | H1 candle closing below the defined key low |\n| **Unknown Data** | What information is still unavailable? | Coincidence of data with news or a higher timeframe |\n\n\nExample of Two Competing Paths at a Resistance Zone (104 to 105 in **H1**):\n- Path A (Breakthrough): Its strengthening condition is an H1 candle closing above 105; its weakening condition is Close returning back below 104.\n- Path B (Rejection): Its strengthening condition is an H1 candle closing below 104 after entering the zone; its weakening condition is an H1 candle closing above 105.\n- Neutral State (Wait): As long as price fluctuates inside the zone and neither condition has occurred, the status \"Wait / Unclear\" is valid.\n\n### 3. Removing Ambiguity from Conditional Statements\nA vague phrase like \"when it breaks\" is not testable. To remove ambiguity, five items must be clarified:\n1. Which price? (Close or High/Low)\n2. Which timeframe/scope? (Specific symbol and timeframe)\n3. When? (After full candle close or intra-candle)\n4. Which boundary? (Number, unit, and source of level selection)\n5. What outcome? (Merely strengthening a hypothesis, changing scenario, or moving to the order-design stage)"
+  },
+  "workedExample": {
+    "fa": "در برخورد با ناحیه مقاومت 104 تا 105 در تایم‌فریم H1، دو مسیر رقیب به‌صورت متقارن تعریف می‌شوند: در مسیر الف (عبور)، بسته شدن کندل H1 بالای 105 فرضیه را تقویت می‌کند و بازگشت Close به زیر 104 آن را تضعیف می‌نماید؛ در مسیر ب (رد شدن)، بسته شدن کندل H1 زیر 104 پس از ورود به ناحیه آن را تقویت می‌کند و بسته شدن کندل H1 بالای 105 آن را تضعیف می‌سازد. تا پیش از رخ دادن هر یک از این شرط‌ها، وضعیت «انتظار / نامشخص» معتبر است.",
+    "en": "At a resistance zone of 104 to 105 in the H1 timeframe, two competing paths are defined symmetrically: in Path A (Breakthrough), an H1 candle closing above 105 strengthens the hypothesis and Close returning below 104 weakens it; in Path B (Rejection), an H1 candle closing below 104 after entering the zone strengthens it and an H1 candle closing above 105 weakens it. Until either condition occurs, the status \"Wait / Unclear\" remains valid."
+  },
+  "exercises": [
+    {
+      "prompt": {
+        "fa": "در تایم‌فریم H1 سه سقف چرخشی صعودی (50, 52, 54) و سه کف چرخشی صعودی (46, 48, 49) ثبت شده و ناحیه مقاومت 54 تا 55 قرار دارد. یک شرط دقیق برای مسیر عبور و یک شرط برای تضعیف آن بنویسید.",
+        "en": "In the H1 timeframe, three bullish swing highs (50, 52, 54) and three bullish swing lows (46, 48, 49) are recorded, and a resistance zone lies at 54 to 55. Write a precise condition for the breakthrough path and a condition for weakening it."
+      },
+      "selfCheck": {
+        "fa": "**مشاهده پایه** نشان‌دهنده ساختار صعودی است. شرط تقویت مسیر عبور: بسته شدن کامل کندل H1 با Close > 55. شرط تضعیف آن: بازگشت قیمت به داخل ناحیه و بسته شدن کندل H1 با Close < 54. تحقق این شرایط تنها فرضیه تحلیلی را تقویت می‌کند و جایگزین محاسبه حجم، حد خروج و مدیریت ریسک نیست.",
+        "en": "The base observation indicates a bullish structure. Strengthening condition for the breakthrough path: a full H1 candle closing with Close > 55. Weakening condition for it: price returning inside the zone and an H1 candle closing with Close < 54. Fulfilling these conditions only strengthens the analytical hypothesis and does not replace volume calculation, exit limits, and risk management."
+      }
+    }
+  ],
+  "question": {
+    "fa": "چرا سناریویی که هیچ داده‌ای نتواند آن را باطل کند برای آزمون علمی و معامله‌گری بی‌ارزش است، و تحقق شرط تقویت یک مسیر تحلیلی چه تفاوتی با ورود به مرحله محاسبه حجم، حد خروج و مدیریت ریسک دارد؟",
+    "en": "Why is a scenario that no data can invalidate worthless for scientific testing and trading, and how does fulfilling a condition that strengthens an analytical path differ from moving to volume calculation, exit limits, and risk management?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "**مشاهده پایه**، **شرط تأیید**، **شرط تغییر فرض** و **داده‌های نامعلوم** را تفکیک کرده و مسیرهای رقیب و حالت «انتظار / نامشخص» را هم‌زمان در نظر می‌گیرم.",
+      "en": "I separate base observation, confirmation condition, hypothesis-changing condition, and unknown data, accounting for competing paths and the \"Wait / Unclear\" state simultaneously."
+    },
+    {
+      "fa": "در هر عبارت شرطی پنج مورد (کدام قیمت، کدام بازه، چه زمانی، کدام مرز و چه نتیجه‌ای) را شفاف می‌کنم و تقویت فرضیه را جایگزین مدیریت ریسک نمی‌دانم.",
+      "en": "In every conditional statement I clarify the five items (which price, which timeframe/scope, when, which boundary, and what outcome) and do not treat hypothesis strengthening as a substitute for risk management."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L03-C06.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, numeric risk-per-trade percentage cap, Stop Loss rule, R:R floor, or standalone summary section is present in MCFX-L03-C06; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

@@ -1,0 +1,34 @@
+{
+  "code": "MCFX-L06-C03",
+  "level": "L06",
+  "order": 3,
+  "title": {
+    "fa": "خطاهای آماری، بیش‌برازش (Overfitting) و معیارهای ارزیابی",
+    "en": "Statistical Errors, Overfitting, and Evaluation Metrics"
+  },
+  "body": {
+    "fa": "بیش‌برازش (Overfitting) زمانی رخ می‌دهد که یک قانون بیش از حد با نویزها و ویژگی‌های تصادفی داده گذشته هماهنگ شود و در داده‌های آینده عملکرد ضعیفی نشان دهد.\n\n### ۱. سوگیری‌های آماری و تحلیل حساسیت\n- **سوگیری بقا (Survivorship Bias):** حذف نمادها یا دوره‌های ناموفق از نمونه آزمون که باعث نمایش غیرواقعی عملکرد می‌شود.\n- **سوگیری انتخاب (Selection Bias):** گزینش سلیقه‌ای روزهای واضح و حذف معاملات نامناسب.\n- **تحلیل حساسیت پارامترها:** اگر یک قانون فقط با میانگین متحرک ۲۰ سودده باشد و با ۱۹ یا ۲۱ زیان‌ده شود، آن قانون شکننده است و پایداری ندارد.\n\n### ۲. نسبت بازده به افت سرمایه و کیفیت نمونه\nارزیابی استراتژی باید هم‌زمان معیارهای زیر را پوشش دهد:\n- بازده خالص\n- بیشترین افت سرمایه (**Max Drawdown**)\n- طولانی‌ترین توالی زیان\n- زمان بازیابی\n- مستقل بودن نمونه‌ها",
+    "en": "Overfitting occurs when a rule is tuned excessively to the noise and random features of past data and performs poorly on future data.\n\n### 1. Statistical Biases and Sensitivity Analysis\n- **Survivorship Bias**: Removing unsuccessful symbols or periods from the test sample, causing an unrealistically favorable display of performance.\n- **Selection Bias**: Cherry-picking clear days and removing unsuitable trades.\n- Parameter Sensitivity Analysis: If a rule is profitable only with a moving average of 20 and becomes unprofitable with 19 or 21, that rule is fragile and lacks stability.\n\n### 2. Return-to-Drawdown Ratio and Sample Quality\nStrategy evaluation must simultaneously cover the following metrics:\n- Net return\n- Maximum drawdown (**Max Drawdown**)\n- Longest losing streak\n- Recovery time\n- Independence of samples"
+  },
+  "question": {
+    "fa": "چرا حساسیت شدید عملکرد یک قانون به تغییر کوچک پارامتر (مانند سودده بودن فقط با میانگین متحرک ۲۰ و زیان‌ده شدن با ۱۹ یا ۲۱) نشانه شکنندگی و Overfitting است، و چرا باید **Max Drawdown**، طولانی‌ترین توالی زیان، زمان بازیابی و مستقل بودن نمونه‌ها را در کنار بازده خالص بررسی کرد؟",
+    "en": "Why is strong sensitivity of a rule's performance to a small parameter change (such as being profitable only with a moving average of 20 and unprofitable with 19 or 21) a sign of fragility and Overfitting, and why must **Max Drawdown**, longest losing streak, recovery time, and sample independence be examined alongside net return?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "از سوگیری بقا (Survivorship Bias) و سوگیری انتخاب (Selection Bias) پرهیز کرده و پایداری قانون را با تحلیل حساسیت پارامترها می‌سنجم.",
+      "en": "I avoid **Survivorship Bias** and **Selection Bias** and assess rule stability through parameter sensitivity analysis."
+    },
+    {
+      "fa": "ارزیابی استراتژی را با بررسی هم‌زمان بازده خالص، **Max Drawdown**، طولانی‌ترین توالی زیان، زمان بازیابی و مستقل بودن نمونه‌ها انجام می‌دهم.",
+      "en": "I conduct strategy evaluation by jointly examining net return, **Max Drawdown**, longest losing streak, recovery time, and sample independence."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L06-C03.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L06-C03; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

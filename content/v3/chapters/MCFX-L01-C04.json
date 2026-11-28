@@ -1,0 +1,44 @@
+{
+  "code": "MCFX-L01-C04",
+  "level": "L01",
+  "order": 4,
+  "title": {
+    "fa": "اجرای نخستین معامله آزمایشی، حد ضرر و ثبت گزارش",
+    "en": "Executing the First Demo **Trade**, **Stop Loss**, and Reporting"
+  },
+  "objectives": [
+    {
+      "fa": "اجرای بی‌نقص یک معامله کنترل‌شده از مرحله پیش‌نویس تا بستن کامل و ثبت در ژورنال",
+      "en": "Execute a controlled trade flawlessly from the pre-trade draft through full closure and journal recording"
+    }
+  ],
+  "body": {
+    "fa": "هدف این کارگاه عملی کسب سود رکوردشکن در یک روز نیست؛ بلکه اجرای بی‌نقص یک معامله کنترل‌شده از مرحله پیش‌نویس تا بستن کامل و ثبت در ژورنال است.\n\n### ۱. چک‌لیست فرم سفارش پیش از ارسال\n- **Symbol:** تطابق دقیق نام نماد با برگه محاسبه.\n- **Volume:** بررسی دقیق اعشار (مثلاً 0.03 نه 0.30).\n- **Stop Loss و Take Profit:** کنترل اینکه مقدار واردشده بر حسب قیمت است یا فاصله پوینتی، و ثبت قطعی Stop Loss پیش از رها کردن موقعیت.\n\n### ۲. ثبت و بازبینی پس از اجرا\nپس از اجرای سفارش، باید گزارش معامله را از سربرگ **History** بررسی و موارد زیر را ثبت کنید:\n- قیمت ورود برنامه‌ریزی‌شده در برابر قیمت اجرای واقعی (بررسی لغزش احتمالی).\n- میزان کارمزد و Spread واقعی کسرشده.\n- بسته شدن کامل موقعیت (صفر شدن حجم باز در سربرگ **Trade**).",
+    "en": "The objective of this practical workshop is not to make record-breaking profits in a single day, but to execute a controlled trade flawlessly from the pre-trade draft through full closure and journal logging.\n\n### 1. Pre-Submission Order Form Checklist\n- **Symbol**: Exact match of the symbol name with the calculation sheet.\n- **Volume**: Careful verification of decimal places (for example, 0.03 rather than 0.30).\n- **Stop Loss** and **Take Profit**: Verifying whether the entered value is expressed as a price or as a point distance, and firmly setting the **Stop Loss** before leaving the position unattended.\n\n### 2. Post-Execution Logging and Review\nAfter order execution, you must inspect the trade report from the **History** tab and record the following items:\n- Planned entry price versus actual execution price (checking for possible slippage).\n- Actual commission and Spread deducted.\n- Complete closure of the position (zero open volume in the **Trade** tab)."
+  },
+  "riskExample": {
+    "fa": "کنترل‌های ریسک در فرم سفارش و اجرا: بررسی دقیق اعشار حجم (مثلاً 0.03 نه 0.30)، اطمینان از اینکه مقادیر Stop Loss و Take Profit بر حسب قیمت یا فاصله پوینتی درست وارد شده‌اند، و ثبت قطعی Stop Loss پیش از رها کردن موقعیت.",
+    "en": "Risk controls in the order form and execution: carefully verifying volume decimals (for example, 0.03 rather than 0.30), confirming whether **Stop Loss** and **Take Profit** values are entered as price or point distance, and firmly setting the **Stop Loss** before leaving the position unattended."
+  },
+  "question": {
+    "fa": "چرا بررسی اینکه مقادیر Stop Loss و Take Profit بر حسب قیمت یا فاصله پوینتی وارد شده‌اند، و مقایسه قیمت ورود برنامه‌ریزی‌شده با قیمت اجرای واقعی در سربرگ **History**، بخشی جدایی‌ناپذیر از اجرای یک معامله کنترل‌شده است؟",
+    "en": "Why are verifying whether **Stop Loss** and **Take Profit** values are entered as price or point distance, and comparing the planned entry price with the actual execution price in the **History** tab, an integral part of executing a controlled trade?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "پیش از ارسال سفارش، نام نماد (Symbol)، رقم اعشار حجم (Volume) و واحد ورود Stop Loss و Take Profit (قیمت یا فاصله پوینتی) را کنترل می‌کنم و Stop Loss را پیش از رها کردن موقعیت ثبت می‌کنم.",
+      "en": "Before submitting an order, I verify **Symbol**, **Volume** decimals, and the entry unit of **Stop Loss** and **Take Profit** (price or point distance), and set **Stop Loss** before leaving the position."
+    },
+    {
+      "fa": "پس از اجرا، قیمت ورود برنامه‌ریزی‌شده را با قیمت اجرای واقعی، کارمزد و Spread واقعی در سربرگ **History** مقایسه می‌کنم و صفر شدن حجم باز را در سربرگ **Trade** تأیید می‌کنم.",
+      "en": "After execution, I compare planned vs. actual entry price, actual commission, and Spread in the **History** tab, and confirm zero open volume in the **Trade** tab."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L01-C04.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No numeric risk-per-trade cap, R:R floor, labeled exercise, or summary section is stated in MCFX-L01-C04; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

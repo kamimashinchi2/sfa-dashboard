@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { classifyStop, parseLenientDecimal } from "../../lib/academy/paperParse";
 
 type Text = { fa: string; en: string };
 type Task = { taskId: string; kind: string; task: Text };
@@ -68,6 +69,28 @@ const CONDITIONAL_FIELDS = [
 
 type PaperKey = (typeof PAPER_FIELDS)[number][0];
 type ConditionalKey = (typeof CONDITIONAL_FIELDS)[number][0];
+type TradeStyle = "" | "SCALP" | "SWING";
+type StopMove = "" | "NO_MOVE" | "PLANNED" | "INVALIDATION_EXIT" | "OTHER";
+
+const STOP_CHOICES = [
+  ["HARD_STRUCTURAL", "Hard structural", "استاپ ساختاری سخت"],
+  ["MENTAL", "Mental", "ذهنی"],
+  ["NONE", "None", "بدون استاپ"],
+] as const;
+
+const STYLE_CHOICES = [
+  ["SCALP", "Scalp", "اسکالپ"],
+  ["SWING", "Swing", "سوئینگ"],
+] as const;
+
+const MOVE_CHOICES = [
+  ["NO_MOVE", "No move", "بدون جابه‌جایی"],
+  ["PLANNED", "Planned move", "جابه‌جایی برنامه‌ریزی‌شده"],
+  ["INVALIDATION_EXIT", "Invalidation exit", "خروج به‌خاطر ابطال"],
+  ["OTHER", "Other (widened or removed)", "دیگر (گشاد یا حذف شده)"],
+] as const;
+
+const NUMERIC_PAPER = new Set<PaperKey>(["equity", "riskPct", "netRR"]);
 
 function blank<K extends string>(fields: readonly (readonly [K, string, string])[]): Record<K, string> {
   return Object.fromEntries(fields.map(([key]) => [key, ""])) as Record<K, string>;
@@ -153,6 +176,9 @@ export default function DailyLogCard({
   const [dayCall, setDayCall] = useState<"TRADE" | "NO_TRADE">("NO_TRADE");
   const [grounding, setGrounding] = useState("");
   const [paper, setPaper] = useState<Record<PaperKey, string>>(() => blank(PAPER_FIELDS));
+  const [tradeStyle, setTradeStyle] = useState<TradeStyle>("");
+  const [stopMove, setStopMove] = useState<StopMove>("");
+  const [stopMoveReason, setStopMoveReason] = useState("");
   const [conditional, setConditional] = useState<Record<ConditionalKey, string>>(() => blank(CONDITIONAL_FIELDS));
   const [testDate, setTestDate] = useState("");
 
@@ -183,6 +209,9 @@ export default function DailyLogCard({
     setDayCall("NO_TRADE");
     setGrounding("");
     setPaper(blank(PAPER_FIELDS));
+    setTradeStyle("");
+    setStopMove("");
+    setStopMoveReason("");
     setConditional(blank(CONDITIONAL_FIELDS));
   };
 
@@ -199,7 +228,26 @@ export default function DailyLogCard({
     setFreshness((FRESH as readonly string[]).includes(fresh) ? (fresh as (typeof FRESH)[number]) : "UNKNOWN");
     setDayCall(entry.dayCall === "TRADE" ? "TRADE" : "NO_TRADE");
     setGrounding((fields?.groundingRefs ?? []).join("\n"));
-    setPaper(fields?.paperPlan ? { ...blank(PAPER_FIELDS), ...fields.paperPlan } : blank(PAPER_FIELDS));
+    if (fields?.paperPlan) {
+      const saved = { ...blank(PAPER_FIELDS), ...fields.paperPlan };
+      saved.stopType = classifyStop(saved.stopType);
+      for (const key of ["equity", "riskPct", "netRR"] as const) {
+        saved[key] = parseLenientDecimal(saved[key]) ?? saved[key];
+      }
+      setPaper(saved);
+      const style = fields.paperPlan.tradeStyle;
+      setTradeStyle(style === "SCALP" || style === "SWING" ? style : "");
+      const moved = fields.paperPlan.stopMove;
+      setStopMove(
+        moved === "NO_MOVE" || moved === "PLANNED" || moved === "INVALIDATION_EXIT" || moved === "OTHER" ? moved : "",
+      );
+      setStopMoveReason(fields.paperPlan.stopMoveReason ?? "");
+    } else {
+      setPaper(blank(PAPER_FIELDS));
+      setTradeStyle("");
+      setStopMove("");
+      setStopMoveReason("");
+    }
     setConditional(
       fields?.conditionalPlan ? { ...blank(CONDITIONAL_FIELDS), ...fields.conditionalPlan } : blank(CONDITIONAL_FIELDS),
     );
@@ -207,6 +255,10 @@ export default function DailyLogCard({
 
   const save = async () => {
     setMessage(null);
+    if (dayCall === "TRADE" && !tradeStyle) {
+      setMessage(locale === "fa" ? "سبک معامله را انتخاب کنید: اسکالپ یا سوئینگ." : "Choose a trade style: Scalp or Swing.");
+      return;
+    }
     const existing = view.testMode && testDate ? latestForDate(view.entries, testDate) : null;
     const res = await fetch(existing ? `/api/mentor/daily-log/${encodeURIComponent(existing.entryId)}` : "/api/mentor/daily-log", {
       method: existing ? "PUT" : "POST",
@@ -222,7 +274,15 @@ export default function DailyLogCard({
         dayCall,
         dayCallReason: "",
         groundingRefs: dayCall === "NO_TRADE" ? linesOf(grounding) : [],
-        paperPlan: dayCall === "TRADE" ? paper : null,
+        paperPlan:
+          dayCall === "TRADE"
+            ? {
+                ...paper,
+                tradeStyle,
+                ...(stopMove ? { stopMove } : {}),
+                ...(stopMove === "INVALIDATION_EXIT" ? { stopMoveReason } : {}),
+              }
+            : null,
         conditionalPlan:
           dayCall === "NO_TRADE" && Object.values(conditional).some((value) => value.trim())
             ? conditional
@@ -325,17 +385,80 @@ export default function DailyLogCard({
             <fieldset className="space-y-2 border border-line p-3" data-testid="paper-plan">
               <legend className="px-1 text-paper">{locale === "fa" ? "پلن کاغذی" : "Paper plan"}</legend>
               <p className="text-xs text-fog">{locale === "fa" ? "شبیه‌سازی است، سفارش نیست." : "Simulated, not an order."}</p>
-              {PAPER_FIELDS.map(([key, en, fa]) => (
-                <label key={key} className="block">
-                  {locale === "fa" ? fa : en}
-                  <input
+              <label className="block">
+                {locale === "fa" ? "سبک معامله" : "Trade style"}
+                <select
+                  className="mt-1 w-full border border-line bg-ink px-2 py-2"
+                  data-testid="paper-tradeStyle"
+                  required
+                  value={tradeStyle}
+                  onChange={(event) => setTradeStyle(event.target.value as TradeStyle)}
+                >
+                  <option value="">{locale === "fa" ? "انتخاب کنید" : "Choose"}</option>
+                  {STYLE_CHOICES.map(([value, en, fa]) => (
+                    <option key={value} value={value}>
+                      {locale === "fa" ? fa : en}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {PAPER_FIELDS.map(([key, en, fa]) =>
+                key === "stopType" ? (
+                  <label key={key} className="block">
+                    {locale === "fa" ? fa : en}
+                    <select
+                      className="mt-1 w-full border border-line bg-ink px-2 py-2"
+                      data-testid="paper-stopType"
+                      value={classifyStop(paper.stopType)}
+                      onChange={(event) => setPaper((cur) => ({ ...cur, stopType: event.target.value }))}
+                    >
+                      {STOP_CHOICES.map(([value, labelEn, labelFa]) => (
+                        <option key={value} value={value}>
+                          {locale === "fa" ? labelFa : labelEn}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : (
+                  <label key={key} className="block">
+                    {locale === "fa" ? fa : en}
+                    <input
+                      className="mt-1 w-full border border-line bg-ink px-2 py-2"
+                      data-testid={`paper-${key}`}
+                      inputMode={NUMERIC_PAPER.has(key) ? "decimal" : undefined}
+                      value={paper[key]}
+                      onChange={(event) => setPaper((cur) => ({ ...cur, [key]: event.target.value }))}
+                    />
+                  </label>
+                ),
+              )}
+              <label className="block">
+                {locale === "fa" ? "جابه‌جایی استاپ" : "Stop move"}
+                <select
+                  className="mt-1 w-full border border-line bg-ink px-2 py-2"
+                  data-testid="paper-stopMove"
+                  value={stopMove}
+                  onChange={(event) => setStopMove(event.target.value as StopMove)}
+                >
+                  <option value="">{locale === "fa" ? "انتخاب کنید" : "Choose"}</option>
+                  {MOVE_CHOICES.map(([value, labelEn, labelFa]) => (
+                    <option key={value} value={value}>
+                      {locale === "fa" ? labelFa : labelEn}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {stopMove === "INVALIDATION_EXIT" ? (
+                <label className="block">
+                  {locale === "fa" ? "دلیل نوشته‌شده برای خروج ابطال" : "Written reason for the invalidation exit"}
+                  <textarea
                     className="mt-1 w-full border border-line bg-ink px-2 py-2"
-                    data-testid={`paper-${key}`}
-                    value={paper[key]}
-                    onChange={(event) => setPaper((cur) => ({ ...cur, [key]: event.target.value }))}
+                    data-testid="paper-stopMoveReason"
+                    value={stopMoveReason}
+                    onChange={(event) => setStopMoveReason(event.target.value)}
                   />
                 </label>
-              ))}
+              ) : null}
             </fieldset>
           ) : (
             <div className="space-y-2">

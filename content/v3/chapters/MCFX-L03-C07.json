@@ -1,0 +1,50 @@
+{
+  "code": "MCFX-L03-C07",
+  "level": "L03",
+  "order": 7,
+  "title": {
+    "fa": "تمرین جامع خواندن ساختار و نگارش سناریو",
+    "en": "Comprehensive Practice in Reading Structure and Writing Scenarios"
+  },
+  "body": {
+    "fa": "این فصل پل ارتباطی میان مفاهیم دیداری چارت و نگارش گزارش‌های تحلیلی قابل بازبینی است. هدف آن است که دانشجو بتواند مشاهدات نمودار را بدون پیش‌گویی و سوگیری پسینی، در قالب یک دفتر سناریو ثبت کند.\n\n### ۱. گام‌های استاندارد بازخوانی ساختار\nبرای آنکه نتیجه دلخواه را به نمودار تحمیل نکنیم، مراحل زیر به ترتیب اجرا می‌شوند:\n1. ثبت نماد، منبع قیمت، تایم‌فریم و بازه زمانی بررسی.\n2. علامت‌گذاری نقاط چرخش تأییدشده بر اساس قاعده ثابت (بدون اشتباه گرفتن زمان خودِ نقطه با زمان کندل تأییدکننده آن در بررسی گذشته).\n3. مقایسه جداگانه توالی سقف‌ها با یکدیگر و کف‌ها با یکدیگر.\n4. دسته‌بندی بی‌طرفانه ساختار در یکی از چهار وضعیت: **صعودی**، **نزولی**، **مختلط (رنج)** یا **نامشخص**.\n\n**نمونه بیان دقیق:** به جای جمله «بازار حتماً بالا می‌رود»، می‌نویسیم: «در بازه بررسی‌شده در تایم‌فریم H1، سه سقف چرخشی افزایشی (105 < 110 < 114) و سه کف چرخشی افزایشی (98 < 102 < 107) ثبت شده است؛ بنابراین ساختار فعلی **صعودی** توصیف می‌شود».\n\n### ۲. ترکیب ابزارها و پرهیز از خواندن پسینی نمودار\n- هنگام استفاده هم‌زمان از **ناحیه قیمتی** و **خط روند**، هم‌پوشانی آن‌ها تنها یک مشاهده تکمیلی روی نمودار است و به تنهایی احتمال واکنش یا برتری آماری را ثابت نمی‌کند.\n- **خطای خواندن پسینی نمودار (Hindsight Bias):** انتخاب خطوط و نقاط چرخش پس از آنکه حرکت بزرگ قیمت مشخص شده است، نوعی نگاه به آینده است و الگوهای مصنوعی می‌سازد. برای مهار این خطا، تصویر نمودار و زمان ثبت سناریو باید پیش از حرکت قیمت ذخیره شوند و موارد ناموفق نیز در دفتر باقی بمانند.",
+    "en": "This chapter is the bridge between visual chart concepts and writing reviewable analytical reports. Its objective is for the student to record chart observations in a scenario log without prophecy or hindsight bias.\n\n### 1. Standard Steps for Re-Reading Structure\nSo that we do not impose a desired outcome onto the chart, the following steps are executed in order:\n1. Record the symbol, price source, timeframe, and review time window.\n2. Mark confirmed turning points according to a fixed rule (without confusing the timestamp of the turning point itself with the timestamp of its confirming candle in historical review).\n3. Compare the sequence of highs with one another and the sequence of lows with one another separately.\n4. Neutrally classify the structure into one of four states: Bullish, Bearish, Mixed (Range), or Unclear.\n\nExample of Precise Phrasing: Instead of saying \"the market will definitely go up,\" we write: \"In the reviewed window in the H1 timeframe, three increasing swing highs (105 < 110 < 114) and three increasing swing lows (98 < 102 < 107) are recorded; therefore, the current structure is described as bullish.\"\n\n### 2. Combining Tools and Avoiding Hindsight Reading of Charts\n- When simultaneously using a price zone and a trendline, their overlap is only a supplementary observation on the chart and does not by itself prove reaction probability or statistical edge.\n- Hindsight Bias: Selecting lines and turning points after a large price move has already become evident is a form of look-ahead and creates artificial patterns. To contain this error, the chart image and scenario timestamp must be saved before price moves, and unsuccessful cases must also remain in the log."
+  },
+  "workedExample": {
+    "fa": "در بازه بررسی‌شده در تایم‌فریم H1، اگر سه سقف چرخشی افزایشی (105 < 110 < 114) و سه کف چرخشی افزایشی (98 < 102 < 107) ثبت شده باشد، مقایسه جداگانه سقف‌ها و کف‌ها نشان‌دهنده توالی افزایشی هر دو است و ساختار به‌صورت بی‌طرفانه «**صعودی**» توصیف می‌شود؛ بدون آنکه ادعای قطعی درباره حرکت آینده مطرح گردد.",
+    "en": "In the reviewed window in the H1 timeframe, if three increasing swing highs (105 < 110 < 114) and three increasing swing lows (98 < 102 < 107) are recorded, separate comparison of highs and lows shows an increasing sequence in both, so the structure is neutrally described as \"bullish\" without making a definitive claim about future movement."
+  },
+  "exercises": [
+    {
+      "prompt": {
+        "fa": "در یک نمودار فرضی، سقف‌ها به ترتیب 200, 204, 202 و کف‌ها به ترتیب 190, 193, 191 ثبت شده‌اند. ساختار این بازه را طبقه‌بندی کنید.",
+        "en": "On a hypothetical chart, highs are recorded in order as 200, 204, 202 and lows in order as 190, 193, 191. Classify the structure of this interval."
+      },
+      "selfCheck": {
+        "fa": "از آنجا که توالی سقف‌ها (204 به 202) و توالی کف‌ها (193 به 191) یکدست افزایشی یا کاهشی نیست، این بازه به عنوان **ساختار مختلط یا نامشخص** طبقه‌بندی می‌شود. انتخاب گزینشی نقاط برای **صعودی** جلوه دادن نمودار مجاز نیست و برای خروج از وضعیت مختلط به داده‌های جدید و عبور تأییدشده از مرزهای 204 یا 190 نیاز است.",
+        "en": "Because the sequence of highs (204 to 202) and the sequence of lows (193 to 191) are neither uniformly increasing nor decreasing, this interval is classified as a mixed or unclear structure. Cherry-picking points to make the chart look bullish is not permitted, and exiting the mixed state requires new data and a confirmed crossing of the 204 or 190 boundaries."
+      }
+    }
+  ],
+  "question": {
+    "fa": "چرا در بررسی گذشته نباید زمان خودِ نقطه چرخش را با زمان کندل تأییدکننده آن اشتباه گرفت، و چگونه ذخیره تصویر نمودار و زمان ثبت سناریو پیش از حرکت قیمت به مهار Hindsight Bias کمک می‌کند؟",
+    "en": "Why in historical review must you not confuse the timestamp of the turning point itself with the timestamp of its confirming candle, and how does saving the chart image and scenario timestamp before price moves help contain hindsight bias?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "نماد، منبع قیمت، تایم‌فریم و بازه زمانی را ثبت کرده، نقاط چرخش تأییدشده را با قاعده ثابت علامت‌گذاری می‌کنم و توالی سقف‌ها و کف‌ها را جداگانه مقایسه می‌کنم.",
+      "en": "I record symbol, price source, timeframe, and time window, mark confirmed turning points with a fixed rule, and compare the sequence of highs and lows separately."
+    },
+    {
+      "fa": "ساختار را در یکی از چهار وضعیت **صعودی**، **نزولی**، **مختلط (رنج)** یا **نامشخص** طبقه‌بندی کرده و برای جلوگیری از Hindsight Bias، تصویر و زمان ثبت سناریو را پیش از حرکت قیمت ذخیره می‌کنم و موارد ناموفق را نگه می‌دارم.",
+      "en": "I classify structure into Bullish, Bearish, Mixed (Range), or Unclear, and to prevent hindsight bias I save the chart image and scenario timestamp before price moves and keep unsuccessful cases."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L03-C07.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, risk-per-trade percentage cap, Stop Loss rule, R:R floor, or standalone summary section is present in MCFX-L03-C07; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

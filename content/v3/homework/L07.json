@@ -1,0 +1,41 @@
+{
+  "level": "L07",
+  "dailyTask": {
+    "fa": "از دوشنبه تا جمعه (حداقل ۳ روز معاملاتی)، مفاهیم مدل‌سازی احتمال و امید ریاضی، همبستگی پرتفوی و قاعده ریسک ثابت، شبیه‌سازی مسیر سرمایه و توزیع افت‌ها، تحلیل حساسیت پارامترها و فلات پایداری، و اجزای مدل کمی هشت‌بخشی را در یادداشت‌های روزانه و سند پروژه خود پیاده‌سازی و مستند کنید.",
+    "en": "From Monday to Friday (at least 3 trading days), implement and document in your daily logs and project document probability modeling and expectancy, portfolio correlation and fixed-risk rules, equity-path simulation and drawdown distributions, parameter sensitivity and stability plateaus, and components of the eight-part quantitative model."
+  },
+  "groundingChapters": [
+    "MCFX-L07-C01",
+    "MCFX-L07-C02",
+    "MCFX-L07-C03",
+    "MCFX-L07-C04",
+    "MCFX-L07-C05",
+    "MCFX-L07-C06"
+  ],
+  "checklist": [
+    {
+      "fa": "امید ریاضی (Expectancy = (Win Rate × Average Win) - (Loss Rate × Average Loss) یا $E = (P_w \\times W) - (P_l \\times L)$)، غیرنرمال بودن بازده، دنباله‌های سنگین (Fat Tails)، چولگی و صدک دهم در کنار میانگین ثبت شده باشد.",
+      "en": "Expectancy (Expectancy = (Win Rate × Average Win) - (Loss Rate × Average Loss) or $E = (P_w \\times W) - (P_l \\times L)$), non-normality of returns, Fat Tails, skewness, and the tenth percentile alongside the mean are recorded."
+    },
+    {
+      "fa": "نام فصل مرجع و قاعده ریسک، حد خروج/حد زیان یا نسبت R:R به‌کاررفته ذکر شده باشد—به‌تفکیک هر فصل همان‌طور که در منابع آمده است: در MCFX-L07-C02 پایبندی به قاعده ریسک ثابت، پرهیز از افزایش حجم پس از زیان‌های پیاپی (مارتینگل) بدون پشتوانه آماری و آزمون خارج از نمونه، و بررسی همبستگی پویا و عامل کلان مشترک در پرتفوی؛ در MCFX-L07-C04 گزارش سود نهایی، Max Drawdown، طولانی‌ترین توالی زیان و احتمال رسیدن به آستانه زیان یا توقف و بازچینش ۲۰ نتیجه بر حسب R؛ در MCFX-L07-C05 مقادیر 1.0%، 2.0% و 3.0% به‌عنوان آستانه خروج (Exit Threshold) در ماتریس حساسیت (نه درصد ریسک ثابت حساب) و ثبت Rule Versioning و Total Run Count؛ و در MCFX-L07-C06 بخش چهارم (Position Sizing با Fixed Risk % یا Fractional Kelly Criterion بر اساس فاصله حد زیان و انحراف معیار دارایی)، بخش پنجم (ماتریس‌های همبستگی $R$ و کوواریانس $\\Sigma$ و افت سرمایه همزمان)، بخش ششم (Monte Carlo برای Maximum Drawdown و Ruin Probability)، بخش هفتم (حساسیت روی $P_w$، R/R و اسپرد/کارمزد) و کنترل دستی فرمول‌ها؛ در حالی که MCFX-L07-C01 درصد ریسک ثابت، حد زیان یا حداقل R:R عددی ندارد—همراه با توضیح اینکه چرا این انتخاب با وضعیت بازار (مانند وابستگی به عامل کلان مشترک یا افت بازده اوراق خزانه، توالی زیان‌ها، تغییر رژیم یا نقدشوندگی پایین/بحران سیستماتیک) و ذهنیت پرهیز از اتکا به معامله بعدی، مارتینگل، سوگیری انتخاب، Random Best-Point Trap و Confirmation Bias هم‌خوانی دارد.",
+      "en": "The reference chapter and applied risk, exit/stop-loss, or R:R rule are named—per chapter as stated in the sources: in MCFX-L07-C02 adhering to the fixed risk rule, avoiding increasing size after consecutive losses (martingale) without statistical backing and out-of-sample testing, and checking dynamic correlation and common macro factors in a portfolio; in MCFX-L07-C04 reporting final profit, Max Drawdown, longest losing streak, and probability of reaching a loss or stop threshold and reshuffling 20 results in R; in MCFX-L07-C05 the 1.0%, 2.0%, and 3.0% figures as Exit Threshold parameters in the sensitivity matrix (not account-risk percentages) and recording Rule Versioning and Total Run Count; and in MCFX-L07-C06 Part Four (Position Sizing via Fixed Risk % or Fractional Kelly Criterion based on stop-loss distance and asset standard deviation), Part Five (correlation matrix $R$, covariance matrix $\\Sigma$, and simultaneous drawdown), Part Six (Monte Carlo for Maximum Drawdown and Ruin Probability), Part Seven (sensitivity on $P_w$, R/R, and spread/commission), and manual formula verification; whereas MCFX-L07-C01 states no fixed risk percentage, stop-loss rule, or numeric R:R floor—along with why that choice fits the market situation (such as dependence on a common macro factor or falling Treasury yields, loss sequences, regime shifts, or very low liquidity/systemic crises) and a mindset of avoiding reliance on the next trade, martingale, selection bias, Random Best-Point Trap, and Confirmation Bias."
+    },
+    {
+      "fa": "شبیه‌سازی مسیر سرمایه (Monte Carlo / Bootstrap یا بازچینش ترتیبی)، تحلیل حساسیت و فلات پایداری (Plateau of Stability) در برابر قله تیز / Random Best-Point Trap، و مرزهای اعتبار شبیه‌سازی (وابستگی به کیفیت داده خام در نمونه‌های کوچک، هم‌بسته یا گزینش‌شده به‌صورت سلیقه‌ای) ثبت شده باشد.",
+      "en": "Equity-path simulation (Monte Carlo / Bootstrap or sequential reshuffling), sensitivity analysis and stability plateau (Plateau of Stability) versus sharp peak / Random Best-Point Trap, and simulation validity boundaries (dependence on raw data quality when samples are small, correlated, or arbitrarily selected) are recorded."
+    },
+    {
+      "fa": "معماری مدل کمی هشت‌بخشی (تعریف داده و واحد، پراکندگی و مرکزیت، امید ریاضی، تعیین ریسک، ریسک پرتفوی و همبستگی، شبیه‌سازی مسیر سرمایه، تحلیل حساسیت، و گزارش شواهد مخالف) همراه با کنترل دستی داده آزمایشی کوچک، بازتولیدپذیری کامل و گزارش عدم‌قطعیت (بازه اطمینان) مستند شده باشد.",
+      "en": "The eight-part quantitative model architecture (input data and unit, dispersion and centrality, expectancy, per-trade risk, portfolio risk and correlation, equity-path simulation, sensitivity analysis, and disconfirming evidence report) is documented along with manual checking on a small test sample, full reproducibility, and uncertainty reporting (confidence interval)."
+    }
+  ],
+  "fridayPlanRequired": false,
+  "riskDrill": {
+    "fa": "تمرین عددی بر پایه فصل‌های اول، پنجم و ششم: (۱) در مثال فصل اول با نرخ برد 40% (0.40) و میانگین سود 2R در برابر نرخ باخت 60% (0.60) و میانگین زیان 1R، امید ریاضی برابر +0.2R است. (۲) در ماتریس حساسیت فصل پنجم برای حد خروج (1.0%، 2.0%، 3.0%) و فیلتر زمانی (2، 5، 10 کندل)، بهترین بازده کل در ترکیب حد خروج 2.0% و فیلتر 5 کندل برابر 28.4% است که در همسایگی آن، تغییر حد خروج به 1.0% یا 3.0% بازده را به 14.2% و 15.6% و تغییر فیلتر زمانی به 2 یا 10 کندل بازده را به 12.1% و 16.5% می‌رساند (در حالی که میانه نتایج 12.1% است)؛ این الگو یک قله تیز و ایزوله است و باید همسایگی استوار را بر خود قله ترجیح داد. (۳) در کنترل دستی ۵ معامله نمونه فصل ششم (+\\$250، -\\$100، +\\$150، -\\$100، +\\$200 با حجم 1.0 لات)، $P_w = 0.60$ (60%)، $P_l = 0.40$ (40%)، میانگین سود $W = \\$200$، میانگین زیان $L = \\$100$ و امید ریاضی $E = +\\$80$ به ازای هر معامله است.",
+    "en": "Numeric drill based on Chapters 1, 5, and 6: (1) in the Chapter 1 example with a 40% (0.40) win rate and 2R average win versus a 60% (0.60) loss rate and 1R average loss, expectancy is +0.2R. (2) In the Chapter 5 sensitivity matrix for Exit Threshold (1.0%, 2.0%, 3.0%) and Time Filter (2, 5, 10 candles), the best total return at the 2.0% exit threshold and 5-candle filter is 28.4%, around which changing exit threshold to 1.0% or 3.0% yields 14.2% and 15.6% and changing time filter to 2 or 10 candles yields 12.1% and 16.5% (while the median of results is 12.1%); this pattern is a sharp, isolated peak, so a robust neighborhood should be preferred over the peak itself. (3) In the Chapter 6 manual check of 5 sample trades (+\\$250, -\\$100, +\\$150, -\\$100, +\\$200 at 1.0 lot), $P_w = 0.60$ (60%), $P_l = 0.40$ (40%), average win $W = \\$200$, average loss $L = \\$100$, and expectancy $E = +\\$80$ per trade."
+  },
+  "gaps": [
+    "NOT IN SOURCES: None of MCFX-L07-C01 through MCFX-L07-C06 states a fixed account-wide risk percentage cap or a numeric Stop Loss distance / R:R floor; MCFX-L07-C05 uses 1.0%, 2.0%, and 3.0% as Exit Threshold parameters in a sensitivity grid, and MCFX-L07-C06 references Fixed Risk % and Fractional Kelly Criterion conceptually within its eight-part model."
+  ]
+}

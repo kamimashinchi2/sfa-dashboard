@@ -1,0 +1,34 @@
+{
+  "code": "MCFX-L05-C01",
+  "level": "L05",
+  "order": 1,
+  "title": {
+    "fa": "روابط بین‌بازاری، بازده اوراق خزانه، دلار و طلا",
+    "en": "Intermarket Relationships, Treasury Bond Yields, Dollar, and Gold"
+  },
+  "body": {
+    "fa": "هیچ دارایی در خلأ حرکت نمی‌کند. تغییرات بازده اوراق خزانه آمریکا، شاخص دلار (DXY) و انتظارات تورمی از طریق سازوکارهای مشخص به قیمت طلا و جفت‌ارزها منتقل می‌شوند.\n\n### ۱. بازده اسمی در برابر بازده واقعی (Real Yield)\n- بازده اسمی (Nominal Yield): نرخ بازده اعلام‌شده اوراق بدهی بدون کسر اثر تورم.\n- بازده واقعی (Real Yield): بازده اسمی منهای انتظارات تورمی. از آنجا که طلا سود دوره‌ای پرداخت نمی‌کند، افزایش بازده واقعی هزینه فرصت نگهداری طلا را بالا می‌برد و معمولاً فشار نزولی بر آن ایجاد می‌کند؛ اما این همبستگی دائمی نیست و در بحران‌های نقدینگی می‌تواند تغییر کند.\n\n### ۲. ژورنال معاملاتی و ثبت فرایند تصمیم‌گیری\nژورنال معاملاتی ابزاری برای تبدیل تجربه پراکنده به داده قابل بازبینی است و باید سه بخش مجزا داشته باشد:\n- ثبت پیش از معامله: سناریوی اصلی، شرط فعال‌سازی، شرط ابطال و بودجه ریسک.\n- ثبت هنگام اجرا: قیمت برنامه‌ریزی‌شده در برابر قیمت اجرای واقعی، حجم و کارمزد.\n- بازبینی پس از خروج: تفکیک نتیجه مالی (سود یا زیان) از کیفیت اجرای فرایند.",
+    "en": "No asset moves in a vacuum. Changes in US Treasury bond yields, the Dollar Index (DXY), and inflation expectations transmit through defined mechanisms to gold prices and currency pairs.\n\n### 1. Nominal Yield Versus Real Yield\n- Nominal Yield: The stated yield rate of debt securities without deducting the effect of inflation.\n- Real Yield: Nominal yield minus inflation expectations. Because gold pays no periodic yield, a rise in real yield increases the opportunity cost of holding gold and typically creates downward pressure on it; however, this correlation is not permanent and can shift during liquidity crises.\n\n### 2. Trading Journal and Recording the Decision-Making Process\nA trading journal is a tool for turning scattered experience into reviewable data and must have three separate sections:\n- Pre-Trade Log: Base scenario, activation condition, invalidation condition, and Risk Budget.\n- At-Execution Log: Planned entry price versus actual execution price, volume, and commission.\n- Post-Exit Review: Separating financial outcome (profit or loss) from process execution quality."
+  },
+  "question": {
+    "fa": "چرا افزایش بازده واقعی (Real Yield) معمولاً بر طلا فشار نزولی وارد می‌کند، و چرا در بحران‌های نقدینگی نباید این همبستگی را دائمی و بدون تغییر فرض کرد؟",
+    "en": "Why does a rise in Real Yield typically put downward pressure on gold, and why during liquidity crises must this correlation not be assumed permanent and unchanging?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "بازده اسمی (Nominal Yield) و بازده واقعی (Real Yield = بازده اسمی − انتظارات تورمی) را از هم تفکیک کرده و اثر آن بر هزینه فرصت نگهداری طلا و تغییر همبستگی در بحران‌های نقدینگی را در نظر می‌گیرم.",
+      "en": "I distinguish Nominal Yield from Real Yield (Nominal Yield − inflation expectations) and account for its effect on the opportunity cost of holding gold as well as shifts in correlation during liquidity crises."
+    },
+    {
+      "fa": "ژورنال معاملاتی را در سه بخش مجزا (ثبت پیش از معامله، ثبت هنگام اجرا و بازبینی پس از خروج با تفکیک نتیجه مالی از کیفیت اجرا) تکمیل می‌کنم.",
+      "en": "I complete the trading journal across three distinct sections (pre-trade log, at-execution log, and post-exit review separating financial outcome from process execution quality)."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L05-C01.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, labeled exercise, or summary section is present in MCFX-L05-C01; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

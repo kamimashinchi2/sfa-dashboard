@@ -1,0 +1,267 @@
+{
+  "level": "L06",
+  "items": [
+    {
+      "id": "L06-Q01",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در کنترل کیفیت داده خام پیش از اجرای بک‌تست (فصل اول)، کدام مورد از الزامات استاندارد داده و پاک‌سازی محسوب می‌شود؟",
+        "en": "In raw data quality control before running a backtest (Chapter 1), which item is part of standard data and cleaning requirements?"
+      },
+      "options": [
+        {
+          "fa": "حذف منطقه زمانی UTC و جایگزینی آن با قیمت‌های فرضی بدون نسخه اصلی داده خام",
+          "en": "Removing the UTC time zone and replacing it with hypothetical prices without keeping the original raw data version"
+        },
+        {
+          "fa": "نگهداری نسخه اصلی داده خام (Open, High, Low, Close, Volume) همراه با نماد، منبع قیمت و UTC، و پاک‌سازی ردیف‌های تکراری، کندل‌های ناقص، High < Low و شکاف‌های زمانی غیرعادی",
+          "en": "Keeping the original raw data version (Open, High, Low, Close, Volume) with symbol, price source, and UTC, and cleaning duplicate rows, incomplete candles, High < Low, and abnormal time gaps"
+        },
+        {
+          "fa": "استفاده از سقف و کف یک کندل هنوز بسته‌نشده به عنوان رویداد قطعی گذشته",
+          "en": "Using the high and low of an unclosed candle as a settled past event"
+        },
+        {
+          "fa": "ادغام دوره Out-of-Sample با دوره آموزش پس از هر بار بهینه‌سازی",
+          "en": "Merging the Out-of-Sample period with the training period after each optimization"
+        }
+      ],
+      "rationale": {
+        "fa": "اعتبار هر آزمون آماری وابسته به حفظ داده خام اولیه همراه با مشخصات زمانی و مکانی آن، پاک‌سازی ناهنجاری‌های ساختاری سری زمانی و پرهیز از نشت اطلاعات آینده است.",
+        "en": "The validity of any statistical test depends on preserving original raw data along with its temporal and source metadata, cleaning structural time-series anomalies, and avoiding future information leakage."
+      },
+      "remediationTopic": "raw-data-quality-and-look-ahead-bias",
+      "chapterRef": "MCFX-L06-C01"
+    },
+    {
+      "id": "L06-Q02",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در آمار توصیفی و طراحی بک‌تست (فصل دوم)، بررسی «میانه (Median)» در کنار «میانگین (Mean)» چه اطلاعاتی را روشن می‌کند؟",
+        "en": "In descriptive statistics and backtest design (Chapter 2), what does examining \"Median\" alongside \"Mean\" clarify?"
+      },
+      "options": [
+        {
+          "fa": "نشان می‌دهد که آیا سود کل حاصل عملکرد پایدار است یا صرفاً نتیجه چند معامله استثنایی بوده است.",
+          "en": "It shows whether total profit stems from consistent performance or merely from a few exceptional trades."
+        },
+        {
+          "fa": "نیاز به درج اسپرد، کمیسیون و لغزش قیمت در محاسبات بک‌تست را از بین می‌برد.",
+          "en": "It eliminates the need to include spread, commission, and slippage in backtest calculations."
+        },
+        {
+          "fa": "به معنای حذف ثبت سیگنال‌های فعال‌شده‌ای است که به دلیل محدودیت سرمایه اجرا نشده‌اند.",
+          "en": "It means omitting logging triggered signals that were not executed due to capital constraints."
+        },
+        {
+          "fa": "ثابت می‌کند که میانگین سود هر معامله مستقل از تغییر رژیم بازار در آینده ثابت می‌ماند.",
+          "en": "It proves that average profit per trade remains fixed regardless of future market regime shifts."
+        }
+      ],
+      "rationale": {
+        "fa": "نتایج معاملات بر حسب ضریب ریسک (R) مقایسه می‌شوند و شاخص‌های مرکزی و پراکندگی در کنار مدل واقعی هزینه‌ها و ثبت همه سیگنال‌های فعال‌شده به درک توزیع واقعی بازدهی کمک می‌کنند.",
+        "en": "Trade results are compared in R multiples, and central and dispersion measures alongside a realistic cost model and logging all triggered signals help clarify the true return distribution."
+      },
+      "remediationTopic": "descriptive-stats-and-reproducible-backtest",
+      "chapterRef": "MCFX-L06-C02"
+    },
+    {
+      "id": "L06-Q03",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل سوم، «سوگیری بقا (Survivorship Bias)» و «سوگیری انتخاب (Selection Bias)» به ترتیب به چه معنا هستند؟",
+        "en": "In Chapter 3, what do \"Survivorship Bias\" and \"Selection Bias\" mean respectively?"
+      },
+      "options": [
+        {
+          "fa": "گزینش سلیقه‌ای روزهای واضح و حذف معاملات نامناسب؛ و حذف نمادها یا دوره‌های ناموفق از نمونه آزمون",
+          "en": "Cherry-picking clear days and removing unsuitable trades; and removing unsuccessful symbols or periods from the test sample"
+        },
+        {
+          "fa": "حذف نمادها یا دوره‌های ناموفق از نمونه آزمون که باعث نمایش غیرواقعی عملکرد می‌شود؛ و گزینش سلیقه‌ای روزهای واضح و حذف معاملات نامناسب",
+          "en": "Removing unsuccessful symbols or periods from the test sample, causing an unrealistically favorable performance display; and cherry-picking clear days and removing unsuitable trades"
+        },
+        {
+          "fa": "بررسی هم‌زمان Max Drawdown و طولانی‌ترین توالی زیان؛ و محاسبه زمان بازیابی",
+          "en": "Jointly examining Max Drawdown and longest losing streak; and calculating recovery time"
+        },
+        {
+          "fa": "استفاده از واحد مشترک R؛ و سنجش مستقل بودن نمونه‌ها",
+          "en": "Using the common unit R; and measuring sample independence"
+        }
+      ],
+      "rationale": {
+        "fa": "سوگیری‌ها در انتخاب نمونه و گزینش داده‌ها می‌توانند کارایی روش را غیرواقعی نشان دهند و حساسیت به تغییر کوچک پارامترها نیز شکنندگی قانون را آشکار می‌کند؛ ارزیابی باید بازده خالص، Max Drawdown، توالی زیان، بازیابی و استقلال نمونه‌ها را هم‌زمان ببیند.",
+        "en": "Biases in sample selection and data filtering can make a method's performance look unrealistic, while sensitivity to small parameter changes reveals rule fragility; evaluation must jointly consider net return, Max Drawdown, losing streaks, recovery, and sample independence."
+      },
+      "remediationTopic": "biases-and-parameter-sensitivity",
+      "chapterRef": "MCFX-L06-C03"
+    },
+    {
+      "id": "L06-Q04",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در تمرین تحلیلی فصل چهارم، یک معامله‌گر الگوریتمی استراتژی خود را روی دوره آموزش (In-Sample؛ ۲۰۱۸ تا ۲۰۲۱، ۴۵۰ معامله: نرخ برد ۷۸٪، R/R برابر ۱.۸، Max Drawdown برابر ۸.۵٪، Sharpe Ratio برابر ۲.۶) و دوره آزمون (Out-of-Sample؛ ۲۰۲۲ تا ۲۰۲۳، ۸۵ معامله: نرخ برد ۴۲٪، R/R برابر ۱.۱، Max Drawdown برابر ۳۴.۲٪، Sharpe Ratio برابر ۰.۳) اجرا کرده است. این نتایج چه وضعیتی را نشان می‌دهند؟",
+        "en": "In the Chapter 4 analytical exercise, an algorithmic trader runs their strategy on a training period (In-Sample; 2018 to 2021, 450 trades: 78% win rate, R/R 1.8, Max Drawdown 8.5%, Sharpe Ratio 2.6) and a test period (Out-of-Sample; 2022 to 2023, 85 trades: 42% win rate, R/R 1.1, Max Drawdown 34.2%, Sharpe Ratio 0.3). What situation do these results indicate?"
+      },
+      "options": [
+        {
+          "fa": "پایداری کامل بدون نیاز به هیچ اصلاحی؛ زیرا Max Drawdown در دوره آزمون به ۸.۵٪ کاهش یافته است.",
+          "en": "Complete stability with no need for any adjustment, because Max Drawdown dropped to 8.5% in the test period."
+        },
+        {
+          "fa": "افزایش Sharpe Ratio از ۰.۳ به ۲.۶ هنگام انتقال از داده آموزش به داده آزمون.",
+          "en": "An increase in Sharpe Ratio from 0.3 to 2.6 when moving from training data to test data."
+        },
+        {
+          "fa": "بیش‌برازش (Overfitting) شدید؛ به دلیل افت نرخ برد، کاهش R/R، جهش Max Drawdown از ۸.۵٪ به ۳۴.۲٪ و سقوط Sharpe Ratio از ۲.۶ به ۰.۳.",
+          "en": "Severe Overfitting, due to a drop in win rate, lower R/R, a jump in Max Drawdown from 8.5% to 34.2%, and a plunge in Sharpe Ratio from 2.6 to 0.3."
+        },
+        {
+          "fa": "عدم وجود هیچ‌گونه تغییر رژیم بازار یا نویز در کل بازه ۲۰۱۸ تا ۲۰۲۳.",
+          "en": "Complete absence of any market regime shift or noise across the entire 2018 to 2023 period."
+        }
+      ],
+      "rationale": {
+        "fa": "وقتی عملکرد یک مدل با شرط‌ها و پارامترهای متعدد از داده آموزش به داده آزمون به‌شدت افت می‌کند و Max Drawdown یا Sharpe Ratio به شکل چشمگیری بدتر می‌شود، تطبیق با نویز گذشته یا تغییر رژیم بازار رخ داده است و Holdout Data را نباید بارها برای تنظیم مجدد پارامترها دست‌کاری کرد.",
+        "en": "When a model's performance with numerous conditions and parameters drops sharply from training to test data and Max Drawdown or Sharpe Ratio deteriorates markedly, fitting to past noise or a market regime shift has occurred, and Holdout Data must not be repeatedly altered to re-tune parameters."
+      },
+      "remediationTopic": "overfitting-data-snooping-and-splits",
+      "chapterRef": "MCFX-L06-C04"
+    },
+    {
+      "id": "L06-Q05",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در مثال عددی حد خروج سود فصل چهارم با حد زیان ثابت ($1R = $100) روی ۱۰۰ معامله متوالی، در سناریوی «ب» با حد سود تعیین‌شده $200 (2R)، نرخ برد ۴۸٪ (۴۸ برد) و نرخ باخت ۵۲٪ (۵۲ باخت)، عایدی خالص (Net Profit) بر حسب دلار چقدر است؟",
+        "en": "In the Chapter 4 numerical profit-exit example with a fixed Stop Loss ($1R = $100) over 100 consecutive trades, in Scenario \"B\" with a $200 (2R) profit target, 48% win rate (48 wins), and 52% loss rate (52 losses), what is the Net Profit in dollars?"
+      },
+      "rationale": {
+        "fa": "در آزمون حساسیت حد خروج با حد زیان ثابت، مقایسه مجموع سود برده‌ها با مجموع زیان باخته‌ها در سناریوهای مختلف نشان می‌دهد که آیا پارامتر در یک پلاوی پایدار قرار دارد یا به دیواره صخره‌ای نزدیک می‌شود.",
+        "en": "In a profit-exit sensitivity test with a fixed Stop Loss, comparing total gross wins against total gross losses across scenarios shows whether a parameter sits on a stable plateau or nears a cliff effect."
+      },
+      "remediationTopic": "profit-target-sensitivity-plateau-cliff",
+      "chapterRef": "MCFX-L06-C04"
+    },
+    {
+      "id": "L06-Q06",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در تمرین عملی فصل پنجم، کارنامه نمونه شامل ۱۲۰ معامله است که سود خالص کل آن $12,400 و بیشترین افت سرمایه (Max DD) آن $3,100 (12%) ثبت شده است. نسبت سود به افت (Return to Drawdown = Net Profit / Max Drawdown) چقدر است؟",
+        "en": "In the Chapter 5 practical exercise, the sample record covers 120 trades with total Net Profit of $12,400 and Max Drawdown (Max DD) of $3,100 (12%). What is the Return to Drawdown ratio (Net Profit / Max Drawdown)?"
+      },
+      "rationale": {
+        "fa": "تقسیم سود خالص کل بر بیشترین افت سرمایه توان بازیابی سرمایه نسبت به افت ارزش حساب را می‌سنجد، اما برای ارزیابی کامل باید کیفیت نمونه، استقلال معاملات و سهم چند معامله بزرگ در سود کل نیز بررسی شود.",
+        "en": "Dividing total net profit by maximum drawdown measures capital recovery relative to account drop, yet a complete evaluation must also check sample quality, trade independence, and the share of top trades in total profit."
+      },
+      "remediationTopic": "return-to-drawdown-and-outlier-share",
+      "chapterRef": "MCFX-L06-C05"
+    },
+    {
+      "id": "L06-Q07",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل پنجم، اگر با حذف ۵ درصد از بهترین معاملات، سود کل یک استراتژی به صفر یا زیان تبدیل شود، این وضعیت چه محدودیتی را نشان می‌دهد؟",
+        "en": "In Chapter 5, if removing 5 percent of the best trades turns a strategy's total profit into zero or a loss, what limitation does this indicate?"
+      },
+      "options": [
+        {
+          "fa": "عدم وابستگی به معاملات بزرگ (Outlier Sensitivity)؛ استراتژی فاقد پایداری ساختاری و متکی به چند معامله استثنایی است.",
+          "en": "Outlier sensitivity / non-reliance failure; the strategy lacks structural stability and relies on a few exceptional trades."
+        },
+        {
+          "fa": "کامل بودن استقلال آماری حتی در صورت استفاده از مارتینگل.",
+          "en": "Complete statistical independence even when using martingale."
+        },
+        {
+          "fa": "صفر شدن هزینه‌های اجرا (اسپرد، کمیسیون و لغزش قیمت) در معاملات پرفرکانس.",
+          "en": "Execution costs (spread, commission, and slippage) becoming zero in high-frequency trades."
+        },
+        {
+          "fa": "کافی بودن حجم نمونه زیر ۵۰ معامله برای اطمینان آماری کامل.",
+          "en": "A sample size under 50 trades being sufficient for full statistical confidence."
+        }
+      ],
+      "rationale": {
+        "fa": "ممیزی حرفه‌ای استراتژی به جای تکیه بر یک عدد منفرد، توزیع سود میان معاملات، تعداد مستقل نمونه‌ها و اثر هزینه‌های اجرا را کنار هم می‌سنجد تا سود واقعی از سود تصادفی یا متمرکز در چند معامله تفکیک شود.",
+        "en": "Professional strategy auditing evaluates profit distribution across trades, independent sample count, and execution cost impact together rather than relying on a single figure, separating genuine profit from random or outlier-concentrated profit."
+      },
+      "remediationTopic": "sample-quality-independence-and-outliers",
+      "chapterRef": "MCFX-L06-C05"
+    },
+    {
+      "id": "L06-Q08",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل ششم، در تمرین بررسی سه سطح هزینه اجرا و سه حد خروج نزدیک/متوسط/دور برای استراتژی شکست سطوح حمایتی/مقاومتی روی EUR/USD، چرا حد خروج نزدیک (SL: 10 / TP: 15) با افزایش هزینه از ۱ پپ به ۴.۵ پپ با افت شدیدتری نسبت به حد خروج دور (SL: 40 / TP: 60) روبه‌رو می‌شود؟",
+        "en": "In Chapter 6, in the exercise examining three execution cost levels and three near/medium/far exit scenarios for the support/resistance breakout strategy on EUR/USD, why does the near exit (SL: 10 / TP: 15) face a sharper drop as cost rises from 1 pip to 4.5 pips than the far exit (SL: 40 / TP: 60)?"
+      },
+      "options": [
+        {
+          "fa": "زیرا در تارگت‌های کوچک نسبت هزینه به فرکانس سود بالاست و اصطکاک بازار بخش عمده‌ای از سود را می‌بلعد، در حالی که تارگت‌های بزرگ‌تر در برابر اسپرد و لغزش قیمت مقاوم‌ترند.",
+          "en": "Because on tight targets the cost-to-profit-frequency ratio is high and market friction consumes much of the profit, whereas wider targets are more insulated against spread and slippage."
+        },
+        {
+          "fa": "زیرا در حد خروج دور (SL: 40 / TP: 60) هزینه اجرا در هیچ شرایطی وجود ندارد.",
+          "en": "Because on the far exit (SL: 40 / TP: 60) execution costs do not exist under any condition."
+        },
+        {
+          "fa": "زیرا برآورد نقطه‌ای همواره مقدار قطعی آینده است و نیازی به بازه اطمینان یا Bootstrap ندارد.",
+          "en": "Because a point estimate is always a definite future value and needs no confidence interval or Bootstrap."
+        },
+        {
+          "fa": "زیرا در حضور وابستگی زمانی (Autocorrelation) همیشه باید از Bootstrap ساده به جای Block Bootstrap استفاده کرد.",
+          "en": "Because in the presence of temporal autocorrelation you must always use simple Bootstrap instead of Block Bootstrap."
+        }
+      ],
+      "rationale": {
+        "fa": "سنجش استحکام استراتژی فراتر از برآورد نقطه‌ای اولیه است و بازه اطمینان، Bootstrap، فلات پایدار در برابر Parameter Cliff، سطوح مختلف هزینه اجرا و سناریوی بدبینانه ترکیبی را برای ارزیابی دوام در شرایط واقعی به کار می‌گیرد.",
+        "en": "Testing strategy robustness goes beyond an initial point estimate and applies confidence intervals, Bootstrap, a robust plateau versus parameter cliff, varying execution cost levels, and a combined worst-case scenario to assess durability in real conditions."
+      },
+      "remediationTopic": "robustness-ci-bootstrap-and-cost-stress",
+      "chapterRef": "MCFX-L06-C06"
+    },
+    {
+      "id": "L06-Q09",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در تمرین عملی فصل هفتم، مجموعه داده‌ای شامل ۲۴ ماه اطلاعات قیمتی موجود است؛ طول دوره آموزش (In-Sample) برابر ۱۲ ماه، طول دوره آزمون (Out-of-Sample) برابر ۴ ماه و نوع پنجره غلتان (Rolling) است. تعداد کل گام‌های قابل اجرا در این سری زمانی چند گام است؟",
+        "en": "In the Chapter 7 practical exercise, a dataset containing 24 months of price data is available; the In-Sample training period is 12 months, the Out-of-Sample testing period is 4 months, and the window type is Rolling. How many total executable steps are in this time series?"
+      },
+      "rationale": {
+        "fa": "در اعتبارسنجی Walk-Forward، پس از تخصیص دوره آموزش نخست، داده‌های باقیمانده بر اساس طول هر پنجره آزمون به گام‌های پیاپی تقسیم می‌شوند و همه پنجره‌های OOS—حتی گام‌های زیان‌ده—باید بدون دستکاری یا حذف در منحنی نهایی ثبت شوند.",
+        "en": "In Walk-Forward validation, after allocating the initial training period, remaining data are divided into sequential steps based on each test window's length, and all OOS windows—including losing steps—must be logged in the final curve without tampering or deletion."
+      },
+      "remediationTopic": "walk-forward-windows-and-integrity",
+      "chapterRef": "MCFX-L06-C07"
+    },
+    {
+      "id": "L06-Q10",
+      "kind": "order",
+      "prompt": {
+        "fa": "مراحل زیر از چارچوب سنجش استاندارد عبور در فصل هشتم را به ترتیب توالی نشان‌داده‌شده در نمودار فصل مرتب کنید.",
+        "en": "Arrange the following stages from the passing-standard evaluation framework in Chapter 8 in the sequence shown in the chapter's diagram."
+      },
+      "options": [
+        {
+          "fa": "[تکرارپذیری توسط ناظر]",
+          "en": "[Reproducibility by Observer]"
+        },
+        {
+          "fa": "[محتوای آزمون]",
+          "en": "[Test Content]"
+        },
+        {
+          "fa": "[پذیرش پروژه]",
+          "en": "[Project Acceptance]"
+        }
+      ],
+      "rationale": {
+        "fa": "در پروژه آزمون قابل بازتولید، ارزیابی بر پایه شفافیت و تکرارپذیری علمی، اجرای Strict Single-Run بدون دستکاری پس از مشاهده نتایج برون‌نمونه، و گزارش صادقانه خطاها، معاملات ناقص و هزینه‌های واقعی است.",
+        "en": "In the reproducible test project, evaluation rests on scientific transparency and reproducibility, Strict Single-Run execution without post-result tampering on Out-of-Sample data, and honest reporting of errors, incomplete trades, and real costs."
+      },
+      "remediationTopic": "reproducible-project-and-single-run-oos",
+      "chapterRef": "MCFX-L06-C08"
+    }
+  ]
+}

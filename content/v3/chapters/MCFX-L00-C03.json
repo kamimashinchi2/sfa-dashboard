@@ -1,0 +1,52 @@
+{
+  "code": "MCFX-L00-C03",
+  "level": "L00",
+  "order": 3,
+  "title": {
+    "fa": "چگونه قیمت را درست بخوانیم؟",
+    "en": "How to Read Price Correctly?"
+  },
+  "body": {
+    "fa": "عدد ثبت‌شده روی نمودار بدون شناخت واحد اندازه‌گیری و ارز قیمت‌گذاری معنای کاملی ندارد. قیمت یک اونس طلا با قیمت یک یورو و قیمت یک سهم سه کمیت متفاوت هستند.\n\n### ۱. **ارز پایه** و **ارز مظنه** در جفت‌ارزها\nدر هر جفت‌ارز، ارز اول **ارز پایه** **(Base Currency)** و ارز دوم **ارز مظنه** **(Quote Currency)** است. نرخ نمایش‌داده‌شده نشان می‌دهد یک واحد از **ارز پایه** برابر چند واحد از **ارز مظنه** است.\n\n**مثال:** عبارت EUR/USD = 1.20 یعنی هر ۱ یورو برابر با ۱.۲۰ دلار آمریکا است. اگر این نرخ از ۱.۱۰ به ۱.۲۰ افزایش یابد، یورو در برابر دلار تقویت شده و دلار تضعیف شده است.\n\nدر مقابل، در USD/JPY = 150 دلار **ارز پایه** است؛ پس کاهش نرخ به ۱۴۵ به معنای تضعیف دلار در برابر ین ژاپن است.\n\n### ۲. واحد قیمت‌گذاری طلا و قیمت دوطرفه (**Bid** / **Ask**)\nدر بازارهای بین‌المللی، طلا (XAU/USD) معمولاً بر حسب **دلار آمریکا به ازای هر اونس تروی** **(Troy Ounce)** قیمت‌گذاری می‌شود.\n\n- **قیمت **Ask**:** قیمتی که شما می‌توانید در آن بخرید (ورود به خرید یا بستن موقعیت فروش).\n- **قیمت **Bid**:** قیمتی که شما می‌توانید در آن بفروشید (ورود به فروش یا بستن موقعیت خرید).\n\nنمودارهای استاندارد در MetaTrader معمولاً بر پایه قیمت **Bid** رسم می‌شوند؛ بنابراین در موقعیت‌های خرید هنگام ورود و در موقعیت‌های فروش هنگام خروج، باید فاصله **Ask** را در نظر بگیرید.",
+    "en": "A number displayed on a chart has no complete meaning without knowing the unit of measurement and the pricing currency. The price of an ounce of gold, the price of a euro, and the price of a share are three different quantities.\n\n### 1. Base Currency and Quote Currency in Currency Pairs\nIn every currency pair, the first currency is the Base Currency and the second currency is the Quote Currency. The displayed rate shows how many units of the quote currency equal one unit of the base currency.\n\nExample: The expression EUR/USD = 1.20 means each 1 euro equals 1.20 US dollars. If this rate increases from 1.10 to 1.20, the euro has strengthened against the dollar and the dollar has weakened.\n\nConversely, in USD/JPY = 150, the dollar is the base currency; thus, a drop in the rate to 145 means the dollar has weakened against the Japanese yen.\n\n### 2. Gold Pricing Unit and Two-Way Pricing (**Bid** / **Ask**)\nIn international markets, gold (XAU/USD) is typically quoted in US dollars per Troy Ounce.\n\n- **Ask** Price: The price at which you can buy (entering a Long position or closing a Short position).\n- **Bid** Price: The price at which you can sell (entering a Short position or closing a Long position).\n\nStandard charts in MetaTrader are typically drawn based on the **Bid** price; therefore, you must account for the **Ask** gap when entering Long positions and when exiting Short positions."
+  },
+  "workedExample": {
+    "fa": "در نرخ EUR/USD = 1.20، یورو **ارز پایه** **(Base Currency)** و دلار آمریکا **ارز مظنه** **(Quote Currency)** است؛ یعنی هر ۱ یورو برابر با ۱.۲۰ دلار آمریکا است. اگر این نرخ از ۱.۱۰ به ۱.۲۰ افزایش یابد، یورو در برابر دلار تقویت شده و دلار تضعیف شده است. در مقابل، در USD/JPY = 150 دلار **ارز پایه** است؛ بنابراین کاهش نرخ به ۱۴۵ نشان‌دهنده تضعیف دلار در برابر ین ژاپن است.",
+    "en": "At the rate EUR/USD = 1.20, the euro is the Base Currency and the US dollar is the Quote Currency—meaning each 1 euro equals 1.20 US dollars. If this rate rises from 1.10 to 1.20, the euro has strengthened against the dollar and the dollar has weakened. Conversely, in USD/JPY = 150, the dollar is the Base Currency; therefore, a decrease in the rate to 145 indicates that the dollar has weakened against the Japanese yen."
+  },
+  "exercises": [
+    {
+      "prompt": {
+        "fa": "اگر نرخ EUR/USD = 1.25 باشد، هر ۱ دلار برابر چند یورو است؟",
+        "en": "If the rate EUR/USD = 1.25, how many euros equal 1 dollar?"
+      },
+      "selfCheck": {
+        "fa": "با تقسیم عدد ۱ بر ۱.۲۵، نرخ معکوس برابر ۰.۸۰ یورو به ازای هر دلار به دست می‌آید.",
+        "en": "By dividing 1 by 1.25, the inverse rate is obtained as 0.80 euros per dollar."
+      }
+    }
+  ],
+  "question": {
+    "fa": "از آنجا که نمودارهای استاندارد در MetaTrader بر پایه قیمت **Bid** رسم می‌شوند، در کدام مرحله از یک موقعیت خرید (Long) و در کدام مرحله از یک موقعیت فروش (Short) باید فاصله قیمت **Ask** را در نظر بگیرید؟",
+    "en": "Since standard charts in MetaTrader are drawn based on the **Bid** price, at which stage of a Long position and at which stage of a Short position must you account for the **Ask** price gap?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "**ارز پایه** **(Base Currency)** و **ارز مظنه** **(Quote Currency)** را در هر جفت‌ارز تشخیص می‌دهم و اثر افزایش یا کاهش نرخ را بر تقویت یا تضعیف هر ارز تفسیر می‌کنم.",
+      "en": "I can identify the Base Currency and Quote Currency in any pair and interpret the effect of a rate increase or decrease on the strengthening or weakening of each currency."
+    },
+    {
+      "fa": "واحد قیمت‌گذاری طلا (دلار به ازای هر اونس تروی) و تفاوت قیمت **Bid** و **Ask** را در ورود و خروج موقعیت‌های خرید و فروش به‌کار می‌برم.",
+      "en": "I can apply the pricing unit of gold (US dollars per **Troy Ounce)** and the difference between **Bid** and **Ask** prices when entering and exiting Long and Short positions."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L00-C03.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block in MCFX-L00-C03; objectives omitted.",
+    "NOT IN SOURCES: No standalone summary prose under section 3 (جمع‌بندی و تمرین) in MCFX-L00-C03; summary omitted.",
+    "NOT IN SOURCES: No chapter-specific risk-per-trade percentage cap, Stop Loss rule, or R:R rule in MCFX-L00-C03; riskExample omitted."
+  ],
+  "enReviewed": true
+}

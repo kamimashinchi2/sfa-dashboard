@@ -1,0 +1,46 @@
+{
+  "code": "MCFX-L03-C08",
+  "level": "L03",
+  "order": 8,
+  "title": {
+    "fa": "جمع‌بندی و ارزیابی پایان مرحله سوم",
+    "en": "Module 3 Summary and End-of-Stage Evaluation"
+  },
+  "body": {
+    "fa": "این فصل مهارت‌های کلیدی مرحله سوم — از تنظیم استاندارد نمودار و خواندن OHLC تا تشخیص ساختار چرخشی، ترسیم ناحیه و خط روند و نگارش سناریوی مشروط — را ارزیابی می‌کند.\n\n### ۱. چک‌لیست کنترل کیفیت تحلیل پیش از نگارش\n- آیا نماد، منبع قیمت، تایم‌فریم و منطقه زمانی در گزارش ثبت شده‌اند؟\n- آیا کندل مبنای تصمیم بسته شده است؟\n- آیا نقاط چرخشی با یک قاعده ثابت و بدون حذف موارد نامتناسب استخراج شده‌اند؟\n- آیا مشاهده خام از تفسیر و فرضیه تفکیک شده و شرط ابطال پیش از حرکت بازار نوشته شده است؟\n\n### ۲. زنجیره گذار به مرحله قواعد معاملاتی\n\n\\Observation (مشاهده) \\longrightarrow \\Rule (قاعده شفاف) \\longrightarrow \\Test (آزمون تاریخی) \\longrightarrow \\Evaluation (ارزیابی بی‌طرف)\n\nتوانایی تشخیص اینکه «هنوز داده کافی برای نتیجه‌گیری وجود ندارد» نشان‌دهنده بلوغ تحلیلی دانشجوست و آمادگی او را برای ورود به مرحله تدوین قواعد قابل آزمون تأیید می‌کند.",
+    "en": "This chapter evaluates the key skills of Module 3—from setting up a standard chart and reading OHLC to identifying swing structure, drawing zones and trendlines, and writing a conditional scenario.\n\n### 1. Pre-Writing Analysis Quality Control Checklist\n- Are the symbol, price source, timeframe, and time zone recorded in the report?\n- Has the decision-basis candle closed?\n- Are turning points extracted with a fixed rule and without deleting inconvenient cases?\n- Is raw observation separated from interpretation and hypothesis, and is the invalidation condition written before price moves?\n\n### 2. Transition Chain to the Trading Rules Stage\n\n\\Observation \\longrightarrow \\Rule \\longrightarrow \\Test \\longrightarrow \\Evaluation\n\nThe ability to recognize that \"there is still not enough data to draw a conclusion\" demonstrates analytical maturity and confirms readiness to enter the stage of formulating testable rules."
+  },
+  "summary": {
+    "fa": "ارزیابی پایان مرحله سوم بر کنترل کیفیت گزارش پیش از نگارش (ثبت مشخصات و منطقه زمانی، بسته بودن کندل تصمیم، استخراج نقاط چرخش با قاعده ثابت و بدون حذف موارد نامتناسب، تفکیک مشاهده خام از تفسیر، و ثبت شرط ابطال پیش از حرکت قیمت) و گذار منظم در زنجیره Observation → Rule → Test → Evaluation استوار است.",
+    "en": "End-of-Module-3 evaluation rests on pre-writing report quality control (recording metadata and time zone, decision candle closure, fixed-rule swing extraction without dropping inconvenient cases, separating raw observation from interpretation, and writing invalidation before price moves) and progression along the Observation → Rule → Test → Evaluation chain."
+  },
+  "question": {
+    "fa": "چرا تشخیص اینکه «هنوز داده کافی برای نتیجه‌گیری وجود ندارد» نشان‌دهنده بلوغ تحلیلی است، و چگونه این وضعیت در زنجیره Observation → Rule → Test → Evaluation از تدوین عجولانه قاعده یا قضاوت سوگیرانه جلوگیری می‌کند؟",
+    "en": "Why does recognizing that \"there is still not enough data to draw a conclusion\" indicate analytical maturity, and how does this state within the Observation → Rule → Test → Evaluation chain prevent hasty rule formulation or biased judgment?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "نماد، منبع قیمت، تایم‌فریم و منطقه زمانی را در گزارش ثبت می‌کنم و مطمئن می‌شوم کندل مبنای تصمیم بسته شده است.",
+      "en": "I record the symbol, price source, timeframe, and time zone in the report and verify that the decision-basis candle has closed."
+    },
+    {
+      "fa": "نقاط چرخش را با قاعده ثابت و بدون حذف موارد نامتناسب استخراج می‌کنم.",
+      "en": "I extract turning points using a fixed rule without deleting inconvenient cases."
+    },
+    {
+      "fa": "مشاهده خام را از تفسیر و فرضیه تفکیک می‌کنم و شرط ابطال را پیش از حرکت بازار می‌نویسم.",
+      "en": "I separate raw observation from interpretation and hypothesis, and write the invalidation condition before price moves."
+    },
+    {
+      "fa": "مسیر Observation → Rule → Test → Evaluation را دنبال می‌کنم و در صورت ناکافی بودن داده، پیش از نتیجه‌گیری یا تدوین قاعده مکث می‌کنم.",
+      "en": "I follow the Observation → Rule → Test → Evaluation progression and pause before concluding or formulating a rule when data is insufficient."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L03-C08.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, risk-per-trade percentage cap, Stop Loss rule, R:R floor, or labeled exercise is present in MCFX-L03-C08; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

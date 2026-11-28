@@ -1,0 +1,47 @@
+{
+  "code": "MCFX-L08-C03",
+  "level": "L08",
+  "order": 3,
+  "title": {
+    "fa": "اعتبارسنجی Walk-Forward و دفتر کلان پایانی (Capstone)",
+    "en": "Walk-Forward Validation and Final Macro Ledger (Capstone)"
+  },
+  "body": {
+    "fa": "آخرین گام دوره، ادغام تحلیل کلان، روابط بین‌بازاری، انضباط مدیریت ریسک و اعتبارسنجی علمی در یک پژوهش مستقل و قابل بازسازی است.\n\n### ۱. اعتبارسنجی Walk-Forward و تحلیل حساسیت\n- **آزمون گام‌به‌گام (Walk-Forward):** مدل یا قانون روی یک پنجره تاریخی آموزش می‌بیند و بلافاصله روی پنجره زمانی بعدی که در آموزش ندیده است آزموده می‌شود؛ تمامی پنجره‌ها بدون حذف دوره‌های ناموفق ثبت می‌گردند.\n- **گزارش پژوهش مستقل:** باید شامل تعریف داده، نسخه کد یا پرامپت، معیارهای عملکرد، نتایج مخالف و محدودیت‌های اجرا باشد؛ تکرارپذیری پژوهش از ظاهر نمودار مهم‌تر است.\n\n### ۲. پروژه نهایی آکادمی (Cross-Asset Capstone)\n- دانشجو در پایان این مرحله، یک گزارش جامع بین‌دارایی شامل تحلیل رژیم کلان، روابط بازده اوراق و دلار با طلا، بودجه ریسک، آزمون خارج از نمونه و شواهد مخالف تدوین می‌کند.",
+    "en": "The final step of the course is integrating macro analysis, intermarket relationships, risk-management discipline, and scientific validation into an independent, reproducible research study.\n\n### 1. Walk-Forward Validation and Sensitivity Analysis\n- **Walk-Forward** Testing: A model or rule is trained on a historical window and immediately tested on the next time window that it has not seen in training; all windows are recorded without deleting unsuccessful periods.\n- Independent Research Report: Must include data definition, code or prompt version, performance metrics, contradicting results, and execution limitations; research reproducibility is more important than chart appearance.\n\n### 2. Academy Final Project (Cross-Asset Capstone)\n- At the end of this stage, the student compiles a comprehensive cross-asset report including macro regime analysis, bond-yield and dollar relationships with gold, risk budget, out-of-sample testing, and contradicting evidence."
+  },
+  "riskExample": {
+    "fa": "در چارچوب پژوهش مستقل و Cross-Asset Capstone این فصل، تدوین بودجه ریسک، ثبت تمامی پنجره‌های آزمون Walk-Forward بدون حذف دوره‌های ناموفق، و مستندسازی نتایج مخالف و محدودیت‌های اجرا الزامی است. (درصد ریسک ثابت حساب، حد زیان نقطه‌ای/قیمتی و حداقل نسبت R:R عددی در این فصل ذکر نشده است.)",
+    "en": "Within this chapter's independent research and Cross-Asset Capstone, setting a risk budget, recording all **Walk-Forward** test windows without deleting unsuccessful periods, and documenting contradicting results and execution limitations are required. (No fixed account risk percentage, price/point Stop Loss, or numeric minimum R:R ratio is stated in this chapter.)"
+  },
+  "exercises": [
+    {
+      "prompt": {
+        "fa": "یک گزارش جامع بین‌دارایی (Cross-Asset Capstone) و پژوهش مستقل تدوین کنید که شامل تعریف داده، نسخه کد یا پرامپت، اعتبارسنجی Walk-Forward و آزمون خارج از نمونه با ثبت تمام پنجره‌ها بدون حذف دوره‌های ناموفق، تحلیل رژیم کلان، روابط بازده اوراق و دلار با طلا، بودجه ریسک، معیارهای عملکرد، و نتایج مخالف و محدودیت‌های اجرا باشد.",
+        "en": "Compile a comprehensive cross-asset report (Cross-Asset Capstone) and independent research study including data definition, code or prompt version, **Walk-Forward** validation and out-of-sample testing recording all windows without deleting unsuccessful periods, macro regime analysis, bond-yield and dollar relationships with gold, risk budget, performance metrics, and contradicting results and execution limitations."
+      },
+      "selfCheck": null
+    }
+  ],
+  "question": {
+    "fa": "چرا در اعتبارسنجی Walk-Forward و پژوهش مستقل (Cross-Asset Capstone) نباید دوره‌های ناموفق را از پنجره‌ها حذف کرد و چرا تکرارپذیری پژوهش در کنار گزارش نتایج مخالف و محدودیت‌های اجرا از ظاهر نمودار مهم‌تر است؟",
+    "en": "Why in **Walk-Forward** validation and independent research (Cross-Asset Capstone) must unsuccessful periods not be deleted from windows, and why is research reproducibility—alongside reporting contradicting results and execution limitations—more important than chart appearance?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "پنجره‌های Walk-Forward و آزمون خارج از نمونه را بدون حذف دوره‌های ناموفق ثبت کرده و گزارش پژوهش مستقل را همراه با تعریف داده، نسخه کد/پرامپت، معیارهای عملکرد، نتایج مخالف و محدودیت‌های اجرا ارائه می‌دهم.",
+      "en": "I record **Walk-Forward** windows and out-of-sample tests without deleting unsuccessful periods and present the independent research report with data definition, code/prompt version, performance metrics, contradicting results, and execution limitations."
+    },
+    {
+      "fa": "گزارش جامع بین‌دارایی (Cross-Asset Capstone) را شامل تحلیل رژیم کلان، روابط بازده اوراق و دلار با طلا و بودجه ریسک تدوین می‌کنم.",
+      "en": "I compile the comprehensive cross-asset report (Cross-Asset Capstone) including macro regime analysis, bond-yield and dollar relationships with gold, and risk budget."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L08-C03.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, worked example, fixed account risk percentage cap, Stop Loss rule, numeric R:R floor, or standalone summary section is present in MCFX-L08-C03."
+  ],
+  "enReviewed": true
+}

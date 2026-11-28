@@ -1,0 +1,40 @@
+{
+  "code": "MCFX-L01-C02",
+  "level": "L01",
+  "order": 2,
+  "title": {
+    "fa": "راه‌اندازی **Meta**Trade**r 5** و حساب آزمایشی",
+    "en": "Setting Up **Meta**Trade**r 5** and a Demo Account"
+  },
+  "objectives": [
+    {
+      "fa": "ساخت یک محیط تمرین استاندارد، قابل بازسازی و عاری از ابهام در پلتفرم **Meta**Trade**r 5**",
+      "en": "Build a standardized, reproducible, and unambiguous practice environment on the **Meta**Trade**r 5** platform"
+    }
+  ],
+  "body": {
+    "fa": "هدف این فصل ساخت یک محیط تمرین استاندارد، قابل بازسازی و عاری از ابهام در پلتفرم **Meta**Trade**r 5** است.\n\n### ۱. ساخت حساب آزمایشی (Demo) و اجزای ورود\nبرای اتصال دوباره یا ثبت ورود به حساب آزمایشی، سه داده کلیدی باید دقیقاً مطابق مشخصات حساب وارد شوند:\n- **شماره حساب (Login):** شناسه عددی حساب معاملاتی (نه نام نمایشی یا ایمیل).\n- **رمز عبور (Password):** رمز اصلی معامله‌گری (رمز Investor فقط امکان مشاهده دارد و اجازه ثبت سفارش نمی‌دهد).\n- **سرور دقیق (Server):** نام کامل سرور حساب آزمایشی.\n\n### ۲. شناخت چهار پنجره اصلی محیط کار\n- **Market Watch:** نمایش فهرست نمادها و نرخ لحظه‌ای **Bid** و **Ask**.\n- **Navigator:** مدیریت حساب‌ها و ابزارهای تحلیلی نصب‌شده.\n- **Chart:** نمایش تغییرات قیمت در تایم‌فریم انتخاب‌شده (مانند H1 و M15).\n- **Toolbox:** شامل سربرگ‌های **Trade** (موقعیت‌های باز و موجودی لحظه‌ای)، **History** (سوابق معاملات بسته‌شده) و **Journal** (پیام‌های فنی اتصال و اجرای سفارش).",
+    "en": "The objective of this chapter is to build a standardized, reproducible, and unambiguous practice environment on the **Meta**Trade**r 5** platform.\n\n### 1. Creating a Demo Account and Login Components\nTo reconnect or log in to a Demo account, three key pieces of data must be entered exactly according to the account specifications:\n- Login: The numeric identifier of the trading account (not the display name or email).\n- Password: The main trading password (the Investor password allows read-only viewing and does not permit placing orders).\n- Exact Server: The full server name of the Demo account.\n\n### 2. Understanding the Four Main Workspace Windows\n- **Market Watch**: Displays the list of symbols and real-time **Bid** and **Ask** quotes.\n- **Navigator**: Manages accounts and installed analytical tools.\n- **Chart**: Displays price movements in the selected timeframe (such as H1 and M15).\n- **Toolbox**: Includes the **Trade** tab (open positions and real-time account balance), the **History** tab (records of closed trades), and the **Journal** tab (technical connection and order execution messages)."
+  },
+  "question": {
+    "fa": "چه تفاوت عملی میان رمز اصلی معامله‌گری و رمز Investor هنگام ورود به حساب آزمایشی وجود دارد، و هر یک از سربرگ‌های **Trade**، **History** و **Journal** در پنجره Toolbox چه اطلاعاتی را برای بازبینی تمرین در اختیار شما می‌گذارد؟",
+    "en": "What is the practical difference between the main trading password and the Investor password when logging into a Demo account, and what information does each of the **Trade**, **History**, and **Journal** tabs in the **Toolbox** window provide for reviewing practice?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "سه داده کلیدی ورود به حساب آزمایشی (شماره حساب عددی Login، رمز اصلی معامله‌گری و نام دقیق Server) را به درستی ثبت و بازیابی می‌کنم.",
+      "en": "I accurately record and retrieve the three key Demo account login credentials (numeric Login ID, main trading Password, and exact Server name)."
+    },
+    {
+      "fa": "کارکرد چهار پنجره اصلی **Meta**Trade**r 5** (Market Watch، Navigator، Chart و سربرگ‌های **Trade**، **History** و **Journal** در Toolbox) را از هم تفکیک می‌کنم.",
+      "en": "I distinguish the functions of the four main **Meta**Trade**r 5** windows (**Market Watch**, **Navigator**, **Chart**, and the **Trade**, **History**, and **Journal** tabs in **Toolbox**)."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L01-C02.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No chapter-specific risk-per-trade percentage cap, Stop Loss rule, R:R rule, worked example, exercise, or summary section is present in MCFX-L01-C02; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

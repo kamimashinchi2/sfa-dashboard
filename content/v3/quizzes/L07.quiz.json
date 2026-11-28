@@ -1,0 +1,271 @@
+{
+  "level": "L07",
+  "items": [
+    {
+      "id": "L07-Q01",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "طبق مثال امید ریاضی در فصل اول، اگر نرخ برد ۴۰ درصد (0.40) با میانگین سود 2R و نرخ باخت ۶۰ درصد (0.60) با میانگین زیان 1R باشد، امید ریاضی (Expectancy) بر حسب R به صورت اعشاری با یک رقم اعشار (با علامت مثبت، یعنی 0.2) چقدر است؟",
+        "en": "According to the expectancy example in Chapter 1, if the win rate is 40 percent (0.40) with an average win of 2R and the loss rate is 60 percent (0.60) with an average loss of 1R, what is the Expectancy in R as a decimal with one decimal place (positive magnitude, i.e., 0.2)?"
+      },
+      "rationale": {
+        "fa": "امید ریاضی میانگین بازده مورد انتظار در بلندمدت به ازای هر واحد ریسک را نشان می‌دهد و معامله بعدی را قطعی نمی‌کند؛ در بازارهای مالی به دلیل دنباله‌های سنگین (Fat Tails) و چولگی، بررسی ریسک دنباله‌ای و صدک دهم در کنار میانگین ضروری است.",
+        "en": "Expectancy indicates average expected return per risk unit over the long run and does not make the next trade certain; in financial markets, due to Fat Tails and skewness, examining tail risk and the tenth percentile alongside the mean is essential."
+      },
+      "remediationTopic": "expectancy-and-fat-tails",
+      "chapterRef": "MCFX-L07-C01"
+    },
+    {
+      "id": "L07-Q02",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل اول، چرا تکیه صرف بر میانگین بازده بدون بررسی صدک دهم و دنباله‌های سنگین (Fat Tails) در بازارهای مالی خطرناک است؟",
+        "en": "In Chapter 1, why is relying solely on the mean return without checking the tenth percentile and Fat Tails dangerous in financial markets?"
+      },
+      "options": [
+        {
+          "fa": "زیرا زیان‌های شدید (دنباله‌های سنگین) بیش از پیش‌بینی مدل‌های استاندارد رخ می‌دهند و توزیع بازده معمولاً نرمال نیست.",
+          "en": "Because severe losses (Fat Tails) occur more often than standard models predict and return distributions are typically non-normal."
+        },
+        {
+          "fa": "زیرا امید ریاضی معامله بعدی را همیشه قطعی و بدون نوسان می‌کند.",
+          "en": "Because expectancy always makes the next trade certain and free of fluctuation."
+        },
+        {
+          "fa": "زیرا در بازارهای مالی هیچ‌گاه زیان شدید فراتر از مدل نرمال رخ نمی‌دهد.",
+          "en": "Because in financial markets severe losses beyond a normal model never occur."
+        },
+        {
+          "fa": "زیرا صدک دهم همیشه برابر با میانگین کل معاملات است.",
+          "en": "Because the tenth percentile is always equal to the mean of all trades."
+        }
+      ],
+      "rationale": {
+        "fa": "مدل کمی ابزار تصمیم‌گیری تحت عدم قطعیت است و توزیع بازده در بازارها معمولاً از توزیع نرمال پیروی نمی‌کند؛ بنابراین شناخت چولگی و ریسک دنباله‌ای به درک واقعی زیان‌های شدید کمک می‌کند.",
+        "en": "A quantitative model is a decision-making tool under uncertainty and market return distributions typically do not follow a normal distribution; recognizing skewness and tail risk helps clarify severe losses."
+      },
+      "remediationTopic": "heavy-tails-and-skewness",
+      "chapterRef": "MCFX-L07-C01"
+    },
+    {
+      "id": "L07-Q03",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل دوم، داشتن سه معامله هم‌زمان—مانند خرید طلا، فروش دلار و خرید شاخص سهام—چرا به معنای داشتن سه ریسک مستقل نیست؟",
+        "en": "In Chapter 2, why does holding three simultaneous trades—such as buying gold, selling the dollar, and buying an equity index—not mean having three independent risks?"
+      },
+      "options": [
+        {
+          "fa": "زیرا همبستگی پویا در پرتفوی باعث می‌شود معاملات هم‌زمان هرگز تحت تأثیر یک عامل مشترک قرار نگیرند.",
+          "en": "Because dynamic correlation in a portfolio ensures simultaneous trades are never affected by a common factor."
+        },
+        {
+          "fa": "زیرا هر سه ممکن است به یک عامل کلان مشترک (مانند افت بازده اوراق خزانه) وابسته باشند و هم‌زمان زیان ببینند.",
+          "en": "Because all three may depend on a common macro factor (such as falling Treasury yields) and suffer losses simultaneously."
+        },
+        {
+          "fa": "زیرا افزایش حجم پس از زیان‌های پیاپی ریسک حساب را متقارن و بی‌خطر می‌کند.",
+          "en": "Because increasing size after consecutive losses makes account risk symmetrical and risk-free."
+        },
+        {
+          "fa": "زیرا مدیریت ریسک حرفه‌ای تنها حجم یک معامله منفرد را می‌سنجد نه کل پرتفوی را.",
+          "en": "Because professional risk management measures only a single isolated trade's size, not the whole portfolio."
+        }
+      ],
+      "rationale": {
+        "fa": "مدیریت ریسک در سطح حرفه‌ای کل مواجهه پرتفوی و وابستگی مشترک دارایی‌ها به عوامل کلان را در نظر می‌گیرد و از افزایش حجم پس از زیان‌های پیاپی بدون پشتوانه آماری و آزمون خارج از نمونه پرهیز می‌کند.",
+        "en": "Professional-level risk management considers overall portfolio exposure and shared asset dependence on macro factors, avoiding size increases after consecutive losses without statistical backing and out-of-sample testing."
+      },
+      "remediationTopic": "portfolio-correlation-and-fixed-risk",
+      "chapterRef": "MCFX-L07-C02"
+    },
+    {
+      "id": "L07-Q04",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل سوم، در شبیه‌سازی Monte Carlo (مانند بازچینش تصادفی یا Bootstrap)، بازسازی توالی معاملات تاریخی صدها یا هزاران بار با ترتیب‌های مختلف برای چه هدفی انجام می‌شود؟",
+        "en": "In Chapter 3, in Monte Carlo simulation (such as random reshuffling or Bootstrap), for what purpose are historical trade sequences reconstructed hundreds or thousands of times in different orders?"
+      },
+      "options": [
+        {
+          "fa": "برای اصلاح خودکار کیفیت داده خام زمانی که نمونه اولیه کوچک، همبسته یا دچار سوگیری انتخاب است.",
+          "en": "To automatically fix raw input data quality when the initial sample is small, correlated, or affected by selection bias."
+        },
+        {
+          "fa": "برای اثبات اینکه همه مسیرهای احتمالی افت سرمایه یکسان خواهند بود.",
+          "en": "To prove that all possible drawdown paths will be identical."
+        },
+        {
+          "fa": "برای برآورد توزیع احتمالی بیشترین افت سرمایه (Max Drawdown) و طولانی‌ترین توالی زیان، زیرا دو استراتژی با امید ریاضی و سود نهایی یکسان می‌توانند مسیرهای سرمایه متفاوتی داشته باشند.",
+          "en": "To estimate the probability distribution of Maximum Drawdown (Max Drawdown) and longest losing streak, because two strategies with identical expectancy and final profit can experience different equity paths."
+        },
+        {
+          "fa": "برای جایگزین کردن کامل بررسی توزیع افت سرمایه با یک عدد سود نهایی منفرد.",
+          "en": "To completely replace examining the drawdown distribution with a single final profit number."
+        }
+      ],
+      "rationale": {
+        "fa": "شبیه‌سازی Monte Carlo به درک توزیع مسیر سرمایه و توالی افت‌ها کمک می‌کند، اما کیفیت داده ورودی را اصلاح نمی‌کند و در صورت کوچک بودن، هم‌بستگی یا سوگیری انتخاب در نمونه اولیه، ممکن است ریسک واقعی را کمتر از واقع نشان دهد.",
+        "en": "Monte Carlo simulation helps understand equity-path distribution and drawdown sequences, but it does not fix input data quality and may understate true risk if the initial sample is small, correlated, or subject to selection bias."
+      },
+      "remediationTopic": "monte-carlo-path-and-data-limits",
+      "chapterRef": "MCFX-L07-C03"
+    },
+    {
+      "id": "L07-Q05",
+      "kind": "order",
+      "prompt": {
+        "fa": "موارد زیر را که طبق فصل چهارم خروجی یک شبیه‌سازی منظم مسیر سرمایه نباید به سود نهایی محدود به آن‌ها بماند و باید گزارش شوند، مرتب کنید.",
+        "en": "Arrange the following items from Chapter 4 that a structured simulation output must report rather than stopping at final profit."
+      },
+      "options": [
+        {
+          "fa": "بیشترین افت سرمایه (Max Drawdown)",
+          "en": "Maximum drawdown (Max Drawdown)"
+        },
+        {
+          "fa": "سود نهایی",
+          "en": "Final profit"
+        },
+        {
+          "fa": "طولانی‌ترین توالی زیان",
+          "en": "Longest losing streak"
+        },
+        {
+          "fa": "احتمال رسیدن به آستانه زیان یا توقف",
+          "en": "Probability of reaching a loss or stop threshold"
+        }
+      ],
+      "rationale": {
+        "fa": "بازچینش نتایج تاریخی نشان می‌دهد تغییر ترتیب معاملات چگونه مسیر سرمایه را تغییر می‌دهد؛ اما خروجی شبیه‌سازی ریسک مسیر و عدم‌قطعیت توالی را نشان می‌دهد و تضمین محدوده عملکرد در آینده نیست.",
+        "en": "Reshuffling historical results shows how changing trade order alters the equity path, yet simulation output reflects path risk and sequence uncertainty rather than guaranteeing future performance bounds."
+      },
+      "remediationTopic": "equity-path-simulation-outputs",
+      "chapterRef": "MCFX-L07-C04"
+    },
+    {
+      "id": "L07-Q06",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل چهارم، اگر نمونه اولیه پیش از شبیه‌سازی مسیر سرمایه به دلیل وابستگی معاملات به یک خبر یا حرکت مشترک هم‌بسته باشد، این وضعیت چه محدودیتی ایجاد می‌کند؟",
+        "en": "In Chapter 4, if the initial sample before equity-path simulation is correlated due to trades depending on a single news release or common move, what limitation does this create?"
+      },
+      "options": [
+        {
+          "fa": "هم‌بستگی به یک خبر مشترک تضمین می‌کند که در آینده هیچ افت سرمایه یا زیان پیاپی رخ ندهد.",
+          "en": "Correlation to a single news release guarantees no drawdown or consecutive losses will occur in the future."
+        },
+        {
+          "fa": "نمونه هم‌بسته نیاز به بررسی حجم نمونه و سوگیری انتخاب را در شبیه‌سازی از بین می‌برد.",
+          "en": "A correlated sample removes the need to check sample size and selection bias in simulation."
+        },
+        {
+          "fa": "بازچینش نتایج در این حالت سود نهایی را به صورت قطعی تضمین می‌کند.",
+          "en": "Reshuffling results in this case definitely guarantees final profit."
+        },
+        {
+          "fa": "شبیه‌سازی کیفیت داده خام را اصلاح نمی‌کند و خروجی می‌تواند تصویری محدود یا خوش‌بینانه از ریسک واقعی ارائه دهد.",
+          "en": "Simulation does not fix raw data quality, and output can present a narrow or overly optimistic picture of true risk."
+        }
+      ],
+      "rationale": {
+        "fa": "شبیه‌سازی ابزار شناخت عدم‌قطعیت توالی و ریسک مسیر است، اما ضعف‌های نمونه اولیه مانند حجم کوچک، هم‌بستگی یا انتخاب سلیقه‌ای را جبران نمی‌کند.",
+        "en": "Simulation is a tool for understanding sequence uncertainty and path risk, but it does not overcome initial sample flaws such as small size, correlation, or arbitrary selection."
+      },
+      "remediationTopic": "simulation-data-quality-dependence",
+      "chapterRef": "MCFX-L07-C04"
+    },
+    {
+      "id": "L07-Q07",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در تمرین ماتریس حساسیت حد خروج (Exit Threshold: 1.0%، 2.0%، 3.0%) و فیلتر زمانی (2، 5، 10 کندل) در فصل پنجم، بهترین بازدهی کل ثبت‌شده در ماتریس (در ترکیب حد خروج 2.0% و فیلتر زمانی 5 کندل) چند درصد است؟",
+        "en": "In the Chapter 5 sensitivity matrix exercise for Exit Threshold (1.0%, 2.0%, 3.0%) and Time Filter (2, 5, 10 candles), what is the best total return recorded in the matrix (at the combination of 2.0% exit threshold and 5-candle time filter), in percent?"
+      },
+      "rationale": {
+        "fa": "در تحلیل حساسیت پارامترها، به جای تکیه صرف بر بالاترین عدد منفرد و افتادن در دام خوش‌بینی کاذب (Random Best-Point Trap)، باید همسایگی اطراف نقطه بهینه و وجود فلات پایداری (Plateau of Stability) در برابر قله تیز بررسی شود.",
+        "en": "In parameter sensitivity analysis, rather than relying solely on the single highest number and falling into the Random Best-Point Trap, you should examine the neighborhood around the optimal point and check for a Plateau of Stability versus a sharp peak."
+      },
+      "remediationTopic": "sensitivity-matrix-and-stability-plateau",
+      "chapterRef": "MCFX-L07-C05"
+    },
+    {
+      "id": "L07-Q08",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در فصل پنجم، ثبت دقیق «نسخه قانون (Rule Versioning)» و «تعداد کل آزمون‌های اجراشده (Total Run Count)» چه نقشی در جلوگیری از اعتبار کاذب ایفا می‌کند؟",
+        "en": "In Chapter 5, what role do recording exact \"Rule Versioning\" and \"Total Run Count\" play in preventing false validity?"
+      },
+      "options": [
+        {
+          "fa": "از تغییر شناور قوانین در طول آزمون جلوگیری می‌کند، همه فضاهای پارامتری را ثبت می‌کند و امکان تعدیل آماری برای خطای کشف کاذب (Type I Error) را فراهم می‌سازد.",
+          "en": "They prevent floating rule changes during testing, record all parameter spaces examined, and enable statistical adjustment for false-positive error (Type I Error)."
+        },
+        {
+          "fa": "باعث می‌شود هرچه تعداد آزمون‌های تصادفی بیشتر شود، احتمال خطای کشف کاذب (Type I Error) به صفر برسد.",
+          "en": "They make the probability of false-positive error (Type I Error) drop to zero as more random tests are run."
+        },
+        {
+          "fa": "نیاز به بررسی همسایگی پارامترها و تفاوت قله تیز با فلات پایداری را از بین می‌برد.",
+          "en": "They eliminate the need to check parameter neighborhoods and the difference between a sharp peak and a stability plateau."
+        },
+        {
+          "fa": "اجازه می‌دهد فقط نتایج موفق ثبت شوند و آزمون‌های ضعیف کاملاً فراموش گردند.",
+          "en": "They allow recording only successful results while forgetting weak runs completely."
+        }
+      ],
+      "rationale": {
+        "fa": "افزایش تعداد آزمون‌ها احتمال کشف کاذب را بالا می‌برد؛ مستندسازی نسخه قانون و تعداد کل آزمون‌ها و به‌کارگیری تعدیل‌هایی مانند آزمون هولم-بونفرونی یا نسبت شارپ تعدیل‌شده برای داده‌کاوی از ارزیابی‌های گمراه‌کننده جلوگیری می‌کند.",
+        "en": "Running more tests increases false-discovery risk; documenting rule version and total run count and applying adjustments such as the Holm–Bonferroni test or data-mining-adjusted Sharpe ratio prevents misleading evaluations."
+      },
+      "remediationTopic": "rule-versioning-and-multiple-testing",
+      "chapterRef": "MCFX-L07-C05"
+    },
+    {
+      "id": "L07-Q09",
+      "kind": "numeric",
+      "prompt": {
+        "fa": "در جدول کنترل دستی ۵ معامله نمونه در فصل ششم، سود و زیان معاملات به ترتیب +$250، -$100، +$150، -$100 و +$200 دلار ثبت شده است. امید ریاضی (E) محاسبه‌شده به ازای هر معامله چند دلار است؟",
+        "en": "In the Chapter 6 manual verification table of 5 sample trades, trade profits and losses are recorded as +$250, -$100, +$150, -$100, and +$200. What is the calculated Expectancy (E) per trade in dollars?"
+      },
+      "rationale": {
+        "fa": "کنترل دستی فرمول‌ها روی یک داده آزمایشی کوچک پیش از اعتماد به محاسبات خودکار یا کد، صحت منطق مدل را راستی‌آزمایی می‌کند؛ در پروژه هشت‌بخشی، گزارش عدم‌قطعیت (بازه اطمینان) و شواهد مخالف نیز در کنار بازتولیدپذیری ارزیابی می‌شوند.",
+        "en": "Manually auditing formulas on a small test sample before trusting automated calculations or code verifies model logic; in the eight-part project, uncertainty reporting (confidence intervals) and disconfirming evidence are evaluated alongside reproducibility."
+      },
+      "remediationTopic": "manual-audit-and-eight-part-quant-model",
+      "chapterRef": "MCFX-L07-C06"
+    },
+    {
+      "id": "L07-Q10",
+      "kind": "mc",
+      "prompt": {
+        "fa": "در بخش هشتم ساختار هشت‌بخشی پروژه فصل ششم، هدف از «گزارش شواهد مخالف (Falsification & Disconfirming Evidence)» چیست؟",
+        "en": "In Part Eight of the eight-part model structure in Chapter 6, what is the purpose of the \"Falsification & Disconfirming Evidence\" report?"
+      },
+      "options": [
+        {
+          "fa": "حذف فرض‌ها و محدودیت‌های مدل تا خروجی به صورت یک عدد قطعی بدون بازه اطمینان ارائه شود.",
+          "en": "Removing model assumptions and limitations so output is presented as a single absolute number without a confidence interval."
+        },
+        {
+          "fa": "ثبت شرایطی که باعث از کار افتادن یا ناکارآمدی مدل می‌شوند تا از سوگیری تایید (Confirmation Bias) جلوگیری شود و استرس‌تست‌ها مستند گردند.",
+          "en": "Recording conditions that cause the model to break down or become ineffective, preventing Confirmation Bias and documenting stress tests conducted on the model."
+        },
+        {
+          "fa": "وابسته کردن محاسبات کدها به متغیرهای پنهان برای جلوگیری از بازتولیدپذیری توسط تحلیل‌گر دیگر.",
+          "en": "Making code calculations depend on hidden variables to prevent reproducibility by another analyst."
+        },
+        {
+          "fa": "نادیده گرفتن ماتریس همبستگی و کوواریانس در سبد چنددارایی هم‌زمان.",
+          "en": "Ignoring correlation and covariance matrices in a multi-asset simultaneous portfolio."
+        }
+      ],
+      "rationale": {
+        "fa": "یک مدل کمی استاندارد باید شفاف، دارای ورودی‌های مشخص، فرض‌های صریح و محدودیت‌های روشن باشد و نتایجش همراه با بازتولیدپذیری و گزارش عدم‌قطعیت ارزیابی شود تا از شهود صرف یا سوگیری تایید فاصله بگیرد.",
+        "en": "A standard quantitative model should be transparent with clear inputs, explicit assumptions, and stated limitations, and its results should be evaluated with reproducibility and uncertainty reporting to move beyond pure intuition or confirmation bias."
+      },
+      "remediationTopic": "falsification-and-uncertainty-reporting",
+      "chapterRef": "MCFX-L07-C06"
+    }
+  ]
+}

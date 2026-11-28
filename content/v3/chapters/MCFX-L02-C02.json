@@ -1,0 +1,38 @@
+{
+  "code": "MCFX-L02-C02",
+  "level": "L02",
+  "order": 2,
+  "title": {
+    "fa": "انواع سفارش‌های بازار، محدود (Limit) و توقفی (Stop)",
+    "en": "Market, Limit, and Stop Order Types"
+  },
+  "body": {
+    "fa": "انتخاب نوع دستور معاملاتی باید ترجمه دقیق شرط ورود شما باشد، نه یک حدس عجولانه.\n\n### ۱. مقایسه ساختار سفارش‌های اصلی\n\n| **نوع سفارش** | **شرط فعال‌سازی** | **کاربرد اصلی** | **ریسک ذاتی** |\n| --- | --- | --- | --- |\n| **Market Order** | اجرای فوری در بهترین قیمت موجود | ورود آنی به بازار | احتمال لغزش قیمت در زمان نوسان |\n| **Buy / Sell Limit** | خرید در قیمت مشخص یا پایین‌تر / فروش در قیمت مشخص یا بالاتر | ورود در اصلاح‌های قیمتی با کنترل سقف قیمت | احتمال نرسیدن قیمت و جا ماندن از معامله |\n| **Buy / Sell Stop** | فعال شدن سفارش پس از عبور قیمت از یک سطح مشخص | ورود پس از شکست سطوح | اجرا با قیمت نامطلوب‌تر پس از فعال‌سازی |\n| **Stop Limit** | فعال شدن یک سفارش Limit پس از رسیدن به سطح Stop | ترکیب شرط شکست با محدودیت قیمت اجرا | احتمال پر نشدن سفارش در حرکت‌های سریع |\n\n\n### ۲. تفاوت بنیادی Stop ورود با **Stop Loss**\nسفارش‌های **Buy Stop** و **Sell Stop** دستورهای ورود به معامله جدید هستند، در حالی که **Stop Loss** دستور خروج حفاظتی برای بستن موقعیت باز است و قیمت آن نیز تضمینی در برابر شکاف‌های قیمتی ندارد.",
+    "en": "The choice of order type must be an exact translation of your entry condition, not a hasty guess.\n\n### 1. Comparison of Core Order Structures\n\n| Order Type | Activation Condition | Primary Use | Inherent Risk |\n| --- | --- | --- | --- |\n| **Market Order** | Immediate execution at the best available price | Instant market entry | Possibility of price slippage during volatility |\n| **Buy / Sell Limit** | Buy at a specified price or lower / Sell at a specified price or higher | Entry on price pullbacks with price-limit control | Possibility that price does not reach the level and the trade is missed |\n| **Buy / Sell Stop** | Order activation after price crosses a specified level | Entry after level breakouts | Execution at a worse price after activation |\n| **Stop Limit** | Activation of a Limit order upon reaching the Stop level | Combining a breakout condition with an execution price limit | Possibility of the order not filling during fast moves |\n\n\n### 2. Fundamental Difference Between Entry Stop and **Stop Loss**\n**Buy Stop** and **Sell Stop** orders are instructions to enter a new trade, whereas **Stop Loss** is a protective exit order to close an open position, and its execution price is likewise not guaranteed against price gaps."
+  },
+  "riskExample": {
+    "fa": "ریسک‌های اجرایی هر **نوع سفارش** و خروج حفاظتی در این فصل: **Market Order** دارای احتمال لغزش قیمت در زمان نوسان است؛ **Buy / Sell Limit** دارای احتمال نرسیدن قیمت و جا ماندن از معامله است؛ **Buy / Sell Stop** دارای ریسک اجرا با قیمت نامطلوب‌تر پس از فعال‌سازی است؛ **Stop Limit** دارای احتمال پر نشدن سفارش در حرکت‌های سریع است؛ و **Stop Loss** به‌عنوان دستور خروج حفاظتی برای بستن موقعیت باز، تضمینی در برابر شکاف‌های قیمتی ندارد.",
+    "en": "Execution risks of each order type and protective exit in this chapter: **Market Order** carries the possibility of price slippage during volatility; **Buy / Sell Limit** carries the risk that price does not reach the level and the trade is missed; **Buy / Sell Stop** carries the risk of execution at a worse price after activation; **Stop Limit** carries the possibility of not filling during fast moves; and **Stop Loss**, as a protective exit order to close an open position, is not guaranteed against price gaps."
+  },
+  "question": {
+    "fa": "هنگام ورود پس از شکست یک سطح، چه مبادله‌ای میان **ریسک ذاتی** یک سفارش Buy/**Sell Stop** و یک سفارش **Stop Limit** وجود دارد، و چرا نباید کارکرد Stop ورود را با **Stop Loss** یکسان دانست؟",
+    "en": "When entering after a level breakout, what trade-off exists between the inherent risk of a Buy/**Sell Stop** order and a **Stop Limit** order, and why must the function of an entry Stop not be conflated with a **Stop Loss**?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "**شرط فعال‌سازی**، **کاربرد اصلی** و **ریسک ذاتی** هر چهار **نوع سفارش** (**Market Order**، Buy/Sell Limit، Buy/**Sell Stop** و **Stop Limit**) را مقایسه می‌کنم.",
+      "en": "I can compare the activation condition, primary use, and inherent risk of all four order types (**Market Order**, Buy/Sell Limit, Buy/**Sell Stop**, and **Stop Limit**)."
+    },
+    {
+      "fa": "تفاوت بنیادی سفارش‌های ورود Buy/**Sell Stop** را با دستور خروج حفاظتی **Stop Loss** توضیح می‌دهم و می‌دانم **Stop Loss** تضمینی در برابر شکاف‌های قیمتی ندارد.",
+      "en": "I can explain the fundamental difference between entry Buy/**Sell Stop** orders and a protective **Stop Loss** exit order, and recognize that **Stop Loss** is not guaranteed against price gaps."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L02-C02.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block, numeric risk-per-trade percentage cap, R:R floor, worked numeric example, labeled exercise, or summary section is present in MCFX-L02-C02; those optional fields are omitted."
+  ],
+  "enReviewed": true
+}

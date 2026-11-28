@@ -1,0 +1,40 @@
+{
+  "code": "MCFX-L00-C06",
+  "level": "L00",
+  "order": 6,
+  "title": {
+    "fa": "تشخیص اطلاعات معتبر و مسیر یادگیری",
+    "en": "Identifying Reliable Information and the Learning Path"
+  },
+  "body": {
+    "fa": "پیش از ورود به اجرای عملی در پلتفرم معاملاتی، دانشجو باید بتواند در مواجهه با گزارش‌های عملکرد، تحلیل‌ها و ادعاهای بازار، واقعیت قابل راستی‌آزمایی را از فرض و تبلیغ جدا کند.\n\n### ۱. تفکیک چهار لایه در هر متن تحلیلی\n- **داده (Data):** عدد یا رویداد ثبت‌شده با منبع، تاریخ و واحد مشخص (مانند ثبت عدد ۵۰ در گزارش اولیه شاخص).\n- **برداشت یا تفسیر (Interpretation):** معنای اقتصادی یا تحلیلی که از داده استنباط می‌شود و نیازمند شواهد پشتیبان است.\n- **فرض (Assumption):** شرط محاسباتی یا تحلیلی (مانند ثابت ماندن هزینه اجرا در یک مثال).\n- **سناریو (Scenario):** بیان شرطی مسیرهای احتمالی آینده («اگر شرط الف رخ دهد، وضعیت ب بررسی می‌شود»)، نه پیش‌بینی قطعی.\n\n### ۲. راستی‌آزمایی زمان و نسخه داده‌ها (جلوگیری از خطای نگاه به آینده)\nدر تحلیل داده‌های اقتصادی و قیمتی باید سه زمان را از هم جدا کرد:\n1. **دوره مرجع داده**\n2. **زمان انتشار اولیه**\n3. **زمان بازنگری** **(Revision)**\n\nاستفاده از داده‌های بازنگری‌شده بعدی برای توجیه تصمیم‌های گذشته، خطای نگاه به آینده ایجاد می‌کند.\n\n### ۳. اصول محیط تمرین و قرارداد یادگیری\nتمرین‌های عملی در محیط حساب آزمایشی (**Demo**) با هدف یادگیری اجرا، ثبت دقیق سفارش و کنترل ریسک انجام می‌شود؛ سود یک روز در حساب آزمایشی معیار آمادگی برای سرمایه واقعی نیست.\n\nدر دفتر خطاهای یادگیری، هر اشتباه با سه ستون ثبت می‌شود:\n- چه اشتباهی رخ داد؟\n- علت آن چه بود؟\n- در تمرین بعدی چگونه اصلاح شد؟",
+    "en": "Before entering practical execution on a trading platform, the student must be able to separate verifiable fact from assumption and promotion when encountering performance reports, analyses, and market claims.\n\n### 1. Separating Four Layers in Every Analytical Text\n- Data: A recorded number or event with a specific source, date, and unit (such as the recording of the number 50 in an initial index release).\n- Interpretation: The economic or analytical meaning inferred from the data, which requires supporting evidence.\n- Assumption: A computational or analytical condition (such as execution cost remaining constant in an example).\n- Scenario: A conditional statement of possible future paths (\"if condition A occurs, situation B is examined\"), not a certain prediction.\n\n### 2. Verifying Data Timing and Versions (Preventing Look-Ahead Bias)\nIn analyzing economic and price data, three timestamps must be kept distinct:\n1. Data reference period\n2. Initial release time\n3. Revision time\n\nUsing later revised data to justify past decisions creates look-ahead bias.\n\n### 3. Practice Environment Principles and Learning Contract\nPractical exercises in the **Demo** account environment are carried out with the goal of learning execution, accurate order entry, and risk control; a single day's profit in a **Demo** account is not a criterion of readiness for real capital.\n\nIn the learning error log, every mistake is recorded across three columns:\n- What mistake occurred?\n- What was its cause?\n- How was it corrected in the next exercise?"
+  },
+  "question": {
+    "fa": "چرا استفاده از داده‌های بازنگری‌شده بعدی برای توجیه تصمیم‌های گذشته خطای نگاه به آینده ایجاد می‌کند، و چگونه ثبت سه ستون در دفتر خطاهای یادگیری به اصلاح تمرین‌های بعدی کمک می‌کند؟",
+    "en": "Why does using later revised data to justify past decisions create look-ahead bias, and how does recording three columns in the learning error log help improve subsequent exercises?"
+  },
+  "selfReviewRubric": [
+    {
+      "fa": "در هر متن تحلیلی چهار لایه داده (Data)، برداشت (Interpretation)، فرض (Assumption) و سناریوی شرطی (Scenario) را از یکدیگر تفکیک می‌کنم.",
+      "en": "In any analytical text, I can separate the four layers of Data, Interpretation, Assumption, and conditional Scenario."
+    },
+    {
+      "fa": "سه زمان **دوره مرجع داده**، **زمان انتشار اولیه** و **زمان بازنگری** **(Revision)** را برای جلوگیری از خطای نگاه به آینده از هم جدا می‌کنم.",
+      "en": "I distinguish between data reference period, initial release time, and revision time to avoid look-ahead bias."
+    },
+    {
+      "fa": "هدف محیط حساب آزمایشی (**Demo**) را یادگیری اجرا، ثبت دقیق سفارش و کنترل ریسک می‌دانم و اشتباهات را با سه ستون در دفتر خطاها ثبت می‌کنم.",
+      "en": "I recognize the purpose of the **Demo** environment as learning execution, accurate order entry, and risk control, and log mistakes across three columns in the error log."
+    }
+  ],
+  "sourceRefs": [
+    "md/MCFX-L00-C06.md"
+  ],
+  "gaps": [
+    "NOT IN SOURCES: No explicit learning objectives block in MCFX-L00-C06; objectives omitted.",
+    "NOT IN SOURCES: No labeled exercise or summary section in MCFX-L00-C06; exercises and summary omitted.",
+    "NOT IN SOURCES: No chapter-specific risk-per-trade percentage cap, Stop Loss rule, or R:R ratio rule is stated in MCFX-L00-C06; riskExample omitted."
+  ],
+  "enReviewed": true
+}
