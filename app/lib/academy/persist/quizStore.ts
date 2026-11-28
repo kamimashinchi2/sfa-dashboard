@@ -63,14 +63,49 @@ export function pushQuizAttempt(
   };
 }
 
+/** Exact item-id set. Order does not matter. A different bank does not match. */
+export function attemptMatchesServedBank(
+  attempt: { items: { itemId: string }[] },
+  servedItemIds: readonly string[],
+): boolean {
+  const stored = attempt.items.map((item) => item.itemId);
+  if (stored.length !== servedItemIds.length) return false;
+  const remaining = new Map<string, number>();
+  for (const id of stored) remaining.set(id, (remaining.get(id) ?? 0) + 1);
+  for (const id of servedItemIds) {
+    const count = remaining.get(id);
+    if (!count) return false;
+    if (count === 1) remaining.delete(id);
+    else remaining.set(id, count - 1);
+  }
+  return remaining.size === 0;
+}
+
 export function latestAssessedAttempt(
   store: QuizStore,
   quizId: string,
+  servedItemIds?: readonly string[],
 ): QuizAttemptRecord | null {
   const list = store.attempts.filter(
-    (a) => a.quizId === quizId && a.mode === "ASSESSED",
+    (a) =>
+      a.quizId === quizId &&
+      a.mode === "ASSESSED" &&
+      (servedItemIds === undefined || attemptMatchesServedBank(a, servedItemIds)),
   );
   return list[0] ?? null;
+}
+
+/** Newest stored attempt whose item ids are the bank on screen. */
+export function latestAttemptForServedBank(
+  store: QuizStore,
+  quizId: string,
+  servedItemIds: readonly string[],
+): QuizAttemptRecord | null {
+  return (
+    store.attempts.find(
+      (attempt) => attempt.quizId === quizId && attemptMatchesServedBank(attempt, servedItemIds),
+    ) ?? null
+  );
 }
 
 /** Imported clientCorrect/score/PASS stay UNVERIFIED claims. */

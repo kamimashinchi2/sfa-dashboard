@@ -13,6 +13,8 @@ import { ASSESSMENT_CRITERIA_VERSION } from "../../lib/academy/assessmentVersion
 import { QUIZ_THRESHOLDS } from "../../lib/academy/thresholds";
 import { resolveBuildStamp } from "../../lib/academy/buildStamp";
 import {
+  attemptMatchesServedBank,
+  latestAttemptForServedBank,
   prefsStore,
   pushQuizAttempt,
   quizStore,
@@ -106,10 +108,12 @@ export default function QuizGate({
   const [persistError, setPersistError] = useState<string | null>(null);
   const [outboxNote, setOutboxNote] = useState<string | null>(null);
 
+  const servedItemIds = items.map((item) => item.id);
+  const storedForThisBank = latestAttemptForServedBank(quizSnap, quizId, servedItemIds);
   const priorAttempt =
-    lastAttempt ??
-    quizSnap.attempts.find((a) => a.quizId === quizId) ??
-    null;
+    lastAttempt && attemptMatchesServedBank(lastAttempt, servedItemIds)
+      ? lastAttempt
+      : storedForThisBank;
 
   useEffect(() => {
     try {
@@ -331,7 +335,7 @@ export default function QuizGate({
     }
   };
 
-  const displayAttempt = lastAttempt ?? priorAttempt;
+  const displayAttempt = priorAttempt;
   const showResult =
     result ??
     (displayAttempt
