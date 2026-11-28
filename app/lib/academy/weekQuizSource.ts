@@ -25,14 +25,15 @@ export function v3QuizItemsForWeek(weekId: string): QuizItem[] | null {
   const level = v3LevelForWeek(weekId);
   if (!level) return null;
   const quiz = V3_QUIZZES[level];
-  return quiz.items.map((item) => ({
-    id: item.id,
-    kind: item.kind,
-    prompt: { en: item.prompt.en, fa: item.prompt.fa },
-    ...(item.options
-      ? { options: item.options.map((option) => ({ en: option.en, fa: option.fa })) }
-      : {}),
-    rationale: { en: item.rationale.en, fa: item.rationale.fa },
-    remediationTopic: item.remediationTopic,
-  }));
+  return quiz.items.map((item) => {
+    const options = "options" in item ? item.options : undefined;
+    return {
+      id: item.id,
+      kind: item.kind,
+      prompt: { en: item.prompt.en, fa: item.prompt.fa },
+      ...(options ? { options: options.map((option) => ({ en: option.en, fa: option.fa })) } : {}),
+      rationale: { en: item.rationale.en, fa: item.rationale.fa },
+      remediationTopic: item.remediationTopic,
+    };
+  });
 }
