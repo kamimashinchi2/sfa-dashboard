@@ -1,7 +1,10 @@
 """Per-level risk bounds from content/v3/rules.json.
 
-Numeric fields and the stop flags are enforced. Situations are copied into the
-Echo packet and are not scored. The shipped file is Kamyar's approved gate.
+Numeric fields and the stop flags are enforced. Style floors and the stop-move
+reason policy are copied into the Echo packet as authored (decimal strings or
+null, and the full reason map). Situations and the L05 cap/pause notes sit
+beside `effective` and are not scored. The approval block stays off the packet.
+The shipped file is Kamyar's approved gate.
 shared/legacy-rules.json keeps the previous 1% / mental-stop behaviour for vectors.
 """
 import json
@@ -13,6 +16,9 @@ _NUMERIC = (
     'maxRiskPctPerTrade', 'minRiskPctPerTrade', 'stopRequirement', 'mentalStopIsHardBlock', 'minNetRR',
     'stopBlockMode', 'unplannedStopMoveIsHardBlock', 'plannedStopMoveAllowed', 'dailyLossCapPct',
 )
+# Echo packet maps. Values stay as authored: decimal strings, null, or a reason policy.
+_MAPS = ('minNetRRByStyle', 'stopMoveReasons')
+# Level notes on the packet, not inside effective.
 _PASSTHROUGH = ('dailyActiveRiskCap', 'weeklyCompliancePause')
 
 
@@ -22,6 +28,11 @@ def _pick(row, defaults, key, fallback=None):
     if key in defaults:
         return defaults[key]
     return fallback
+
+
+def _merge_map(row, defaults, key):
+    """Level keys replace the same keys on the default map. Nested values stay as authored."""
+    return {**(defaults.get(key) or {}), **(row.get(key) or {})}
 
 
 def rules_path():
@@ -67,10 +78,11 @@ def effective_rules(level=None, document=None):
         'stopRequirement': _pick(row, defaults, 'stopRequirement', 'REGISTERED_STOP'),
         'mentalStopIsHardBlock': bool(mental),
         'minNetRR': _pick(row, defaults, 'minNetRR', '2.00'),
-        'minNetRRByStyle': {**(defaults.get('minNetRRByStyle') or {}), **(row.get('minNetRRByStyle') or {})},
+        'minNetRRByStyle': _merge_map(row, defaults, 'minNetRRByStyle'),
         'stopBlockMode': mode,
         'unplannedStopMoveIsHardBlock': bool(move),
         'plannedStopMoveAllowed': bool(planned) if planned is not None else True,
+        'stopMoveReasons': _merge_map(row, defaults, 'stopMoveReasons'),
         'dailyLossCapPct': _pick(row, defaults, 'dailyLossCapPct', None),
         'situations': row.get('situations') or [],
         'dailyActiveRiskCap': row.get('dailyActiveRiskCap'),
@@ -87,7 +99,7 @@ def rules_for_stage(stage, document=None):
         row = doc['levels'].get(level) or {}
     packet = {
         'level': level,
-        'effective': {key: rules[key] for key in _NUMERIC},
+        'effective': {key: rules[key] for key in _NUMERIC + _MAPS},
         'situations': rules['situations'],
     }
     for key in _PASSTHROUGH:
