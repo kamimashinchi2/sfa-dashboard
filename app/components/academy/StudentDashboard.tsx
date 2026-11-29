@@ -431,7 +431,7 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
         </p>
       ) : null}
 
-      {reportMd ? (
+      {me?.role === "ADMIN" && reportMd ? (
         <section className="space-y-2 border border-line bg-ink/40 p-4" data-testid="report-panel">
           <h2 className="font-display text-xl text-paper">{locale === "fa" ? "گزارش" : "Report"}</h2>
           <SafeMarkdown source={reportMd} />

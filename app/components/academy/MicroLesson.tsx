@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Lesson } from "../../lib/academy/contracts";
 import { t } from "../../lib/academy/dictionary";
-import { SafeMarkdown } from "../../lib/academy/safeMarkdown";
+import { SafeInline, SafeMarkdown } from "../../lib/academy/safeMarkdown";
 import { useProgress } from "./ProgressProvider";
 
 export default function MicroLesson({ lesson }: { lesson: Lesson }) {
@@ -16,7 +16,9 @@ export default function MicroLesson({ lesson }: { lesson: Lesson }) {
         {lesson.stub ? (
           <p className="text-[10px] tracking-[0.18em] text-gold-soft uppercase">STUB</p>
         ) : null}
-        <h3 className="font-display text-2xl text-paper">{t(lesson.title, locale)}</h3>
+        <h3 className="font-display text-2xl text-paper">
+          <SafeInline source={t(lesson.title, locale)} />
+        </h3>
       </header>
       {lesson.objectives?.length ? (
         <section>
@@ -25,7 +27,9 @@ export default function MicroLesson({ lesson }: { lesson: Lesson }) {
           </h4>
           <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-fog">
             {lesson.objectives.map((item, index) => (
-              <li key={index}>{t(item, locale)}</li>
+              <li key={index}>
+                <SafeMarkdown source={t(item, locale)} />
+              </li>
             ))}
           </ul>
         </section>
@@ -43,7 +47,9 @@ export default function MicroLesson({ lesson }: { lesson: Lesson }) {
           <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">
             {locale === "fa" ? "اشتباه رایج" : "Common mistake"}
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.trap, locale)}</p>
+          <div className="mt-2 text-sm leading-relaxed text-fog">
+            <SafeMarkdown source={t(lesson.trap, locale)} />
+          </div>
         </section>
       ) : null}
       {t(lesson.reality, locale) ? (
@@ -51,7 +57,9 @@ export default function MicroLesson({ lesson }: { lesson: Lesson }) {
           <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">
             {locale === "fa" ? "آنچه مهم است" : "What matters"}
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.reality, locale)}</p>
+          <div className="mt-2 text-sm leading-relaxed text-fog">
+            <SafeMarkdown source={t(lesson.reality, locale)} />
+          </div>
         </section>
       ) : null}
       {lesson.summary ? (
@@ -59,7 +67,9 @@ export default function MicroLesson({ lesson }: { lesson: Lesson }) {
           <h4 className="text-xs tracking-[0.18em] text-gold-soft uppercase">
             {locale === "fa" ? "جمع‌بندی" : "Summary"}
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.summary, locale)}</p>
+          <div className="mt-2 text-sm leading-relaxed text-fog">
+            <SafeMarkdown source={t(lesson.summary, locale)} />
+          </div>
         </section>
       ) : null}
       {lesson.exercises?.length ? (
@@ -79,7 +89,9 @@ export default function MicroLesson({ lesson }: { lesson: Lesson }) {
               ? "مثال حل‌شده (اعداد آموزشی، نه داده واقعی بازار)"
               : "Worked example (illustrative numbers, not real market data)"}
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{t(lesson.workedExample, locale)}</p>
+          <div className="mt-2 text-sm leading-relaxed text-fog">
+            <SafeMarkdown source={t(lesson.workedExample, locale)} />
+          </div>
           <p className="mt-2 text-xs text-fog">
             {locale === "fa"
               ? "این مثال سیگنال یا توصیه مالی نیست."
@@ -103,7 +115,7 @@ function ExerciseRow({
   const [open, setOpen] = useState(false);
   return (
     <div className="border border-line p-3 text-sm text-fog">
-      <p>{prompt}</p>
+      <SafeMarkdown source={prompt} />
       <button
         type="button"
         className="mt-2 min-h-11 text-gold-soft underline-offset-4 hover:underline"
@@ -118,7 +130,9 @@ function ExerciseRow({
             : "Show answer"}
       </button>
       {open ? (
-        <p className="mt-2">{answer ?? (locale === "fa" ? "پاسخ نمونه ندارد." : "No sample answer.")}</p>
+        <div className="mt-2">
+          {answer ? <SafeMarkdown source={answer} /> : (locale === "fa" ? "پاسخ نمونه ندارد." : "No sample answer.")}
+        </div>
       ) : null}
     </div>
   );

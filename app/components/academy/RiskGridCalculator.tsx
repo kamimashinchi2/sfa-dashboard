@@ -27,6 +27,10 @@ import {
   evaluateRisk,
   explainStopType,
 } from "../../lib/academy/risk";
+import { effectiveRiskRules, LEVEL_BY_STAGE } from "../../lib/academy/academyRules";
+import { decCompare } from "../../lib/academy/decimal";
+import { bridgeStageForId } from "../../lib/academy/publicCatalog";
+import { riskPlainLines, type RiskStyle } from "../../lib/academy/riskPlain";
 import { unsafeRiskExample } from "../../lib/academy/fixtures";
 import {
   calcHistoryToSimRun,
@@ -93,6 +97,12 @@ export default function RiskGridCalculator({
   const locale = progress.locale;
 
   const [preset, setPreset] = useState<InstrumentPresetId>("SYNTHETIC_XAUUSD");
+  const [style, setStyle] = useState<RiskStyle>("SCALP");
+  const rules = useMemo(() => {
+    const stage = missionId ? bridgeStageForId(missionId) : null;
+    const level = stage != null ? LEVEL_BY_STAGE[stage] ?? null : null;
+    return effectiveRiskRules(level);
+  }, [missionId]);
   const [accountCurrency] = useState("USD");
   const [conversion, setConversion] = useState("1");
   const [direction, setDirection] = useState<"LONG" | "SHORT">("LONG");
@@ -194,6 +204,7 @@ export default function RiskGridCalculator({
       preEntry,
       riskPct: draft.riskPct,
       submittedLots: null,
+      tradeStyle: style,
       costs: {
         status: "KNOWN",
         fixedFee: "0",
@@ -206,30 +217,34 @@ export default function RiskGridCalculator({
 
   const result = useMemo(() => {
     const draft = draftToRiskPrices({ equity, riskPct, entry, stop, target });
-    return evaluateRisk({
-      spec: activeSpec,
-      equity: draft.equity,
-      accountCurrency,
-      conversion: parseConversion(conversion),
-      conversionUnits: "ACCOUNT_PER_PNL",
-      direction,
-      entry: draft.entry,
-      stop: draft.stop,
-      target: draft.target,
-      stopType,
-      structuralEvidenceIds:
-        stopType === "HARD_STRUCTURAL" ? ["ev-ui-1"] : [],
-      preEntry,
-      riskPct: draft.riskPct,
-      submittedLots: null,
-      costs: {
-        status: "KNOWN",
-        fixedFee: "0",
-        feePerLot: "0",
-        slippageTicks: "0",
-        pricesIncludeSpread: "YES",
+    return evaluateRisk(
+      {
+        spec: activeSpec,
+        equity: draft.equity,
+        accountCurrency,
+        conversion: parseConversion(conversion),
+        conversionUnits: "ACCOUNT_PER_PNL",
+        direction,
+        entry: draft.entry,
+        stop: draft.stop,
+        target: draft.target,
+        stopType,
+        structuralEvidenceIds:
+          stopType === "HARD_STRUCTURAL" ? ["ev-ui-1"] : [],
+        preEntry,
+        riskPct: draft.riskPct,
+        submittedLots: null,
+        tradeStyle: style,
+        costs: {
+          status: "KNOWN",
+          fixedFee: "0",
+          feePerLot: "0",
+          slippageTicks: "0",
+          pricesIncludeSpread: "YES",
+        },
       },
-    });
+      rules,
+    );
   }, [
     equity,
     riskPct,
@@ -242,6 +257,8 @@ export default function RiskGridCalculator({
     direction,
     stopType,
     preEntry,
+    style,
+    rules,
   ]);
 
   const persistResult = (evaluated: RiskResult, input: RiskInput) => {
@@ -264,7 +281,7 @@ export default function RiskGridCalculator({
 
   const runEval = () => {
     const cleanInput = buildInput();
-    const evaluated = evaluateRisk(cleanInput);
+    const evaluated = evaluateRisk(cleanInput, rules);
     persistResult(evaluated, cleanInput);
     onResult?.(evaluated);
   };
@@ -459,6 +476,18 @@ export default function RiskGridCalculator({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-[10px] tracking-[0.16em] text-fog uppercase">
+              {locale === "fa" ? "سبک" : "Style"}
+              <select
+                className="mt-2 min-h-11 w-full border border-line bg-ink px-3 text-sm text-paper"
+                value={style}
+                data-testid="risk-style"
+                onChange={(e) => setStyle(e.target.value as RiskStyle)}
+              >
+                <option value="SCALP">SCALP</option>
+                <option value="SWING">SWING</option>
+              </select>
+            </label>
+            <label className="block text-[10px] tracking-[0.16em] text-fog uppercase">
               Side
               <select
                 className="mt-2 min-h-11 w-full border border-line bg-ink px-3 text-sm text-paper"
@@ -511,7 +540,13 @@ export default function RiskGridCalculator({
               onClick={loadUnsafe}
               className="min-h-11 border border-line px-4 text-sm text-fog"
             >
-              {locale === "fa" ? "مثال ناامن ۲٪" : "Load unsafe 2% example"}
+              {decCompare("2", rules.maxRiskPctPerTrade) > 0
+                ? locale === "fa"
+                  ? "مثال ناامن ۲٪"
+                  : "Load unsafe 2% example"
+                : locale === "fa"
+                  ? "مثال ۲٪"
+                  : "Load 2% example"}
             </button>
           </div>
 
@@ -526,23 +561,15 @@ export default function RiskGridCalculator({
                     : "Finish the inputs"}
             </p>
             <ul className="mt-3 space-y-1 text-fog">
-              <li>
-                {result.issues.some((issue) => issue.code === "RISK_PCT_HARD_BLOCK")
-                  ? "Risk is above 1% of equity."
-                  : "Risk is at most 1% of equity."}
-              </li>
-              <li>
-                {result.issues.some((issue) =>
-                  ["MENTAL_STOP", "NO_STOP", "PRE_ENTRY_NO"].includes(issue.code),
-                )
-                  ? "A hard structural stop is required."
-                  : "A hard structural stop is in place."}
-              </li>
-              <li>
-                {result.issues.some((issue) => issue.code === "NET_RR_BELOW_2")
-                  ? "Net reward is below 1:2."
-                  : "Net reward is at least 1:2."}
-              </li>
+              {riskPlainLines({
+                rules,
+                issues: result.issues,
+                style,
+                stopType,
+                locale,
+              }).map((line) => (
+                <li key={line}>{line}</li>
+              ))}
             </ul>
             <p className="mt-3 text-paper" dir="ltr">
               Position size: {result.maxLots ?? "—"}

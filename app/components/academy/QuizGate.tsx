@@ -13,6 +13,7 @@ import { ASSESSMENT_CRITERIA_VERSION } from "../../lib/academy/assessmentVersion
 import { scoreText } from "../../lib/academy/studentCopy";
 import { QUIZ_THRESHOLDS } from "../../lib/academy/thresholds";
 import { resolveBuildStamp } from "../../lib/academy/buildStamp";
+import { SafeInline } from "../../lib/academy/safeMarkdown";
 import {
   attemptMatchesServedBank,
   latestAttemptForServedBank,
@@ -389,7 +390,9 @@ export default function QuizGate({
           showResult?.perItem.find((p) => p.id === item.id)?.unanswered;
         return (
           <div key={item.id} className="border border-line bg-ink/40 p-4" data-item-id={item.id}>
-            <p className="text-sm text-paper">{t(item.prompt, locale)}</p>
+            <p className="text-sm text-paper">
+              <SafeInline source={t(item.prompt, locale)} />
+            </p>
             {item.kind === "mc" && item.options && optionMap ? (
               <div className="mt-3 space-y-2" role="radiogroup" aria-label={item.id}>
                 {optionMap.map((canonicalIdx, displayIdx) => (
@@ -410,7 +413,7 @@ export default function QuizGate({
                         }));
                       }}
                     />
-                    {t(item.options![canonicalIdx]!, locale)}
+                    <SafeInline source={t(item.options![canonicalIdx]!, locale)} />
                   </label>
                 ))}
               </div>
@@ -453,7 +456,7 @@ export default function QuizGate({
                       {pos + 1}.
                     </span>
                     <span className="flex-1 text-sm text-fog">
-                      {t(item.options![optIdx]!, locale)}
+                      <SafeInline source={t(item.options![optIdx]!, locale)} />
                     </span>
                     <button
                       type="button"

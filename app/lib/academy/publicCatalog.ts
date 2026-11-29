@@ -195,8 +195,8 @@ export const publicReadiness = {
     en: "L00 — Readiness",
   },
   summary: {
-    fa: "سطح عمومی، بدون آزمون و بدون نمره. بعد از آن L01 است و ورود می‌خواهد.",
-    en: "Public readiness. No quiz and no grade. L01 comes next and needs a login.",
+    fa: "سطح عمومی، بدون آزمون و بدون نمره. بعدی: هفته ۱ و ورود می‌خواهد.",
+    en: "Public readiness. No quiz and no grade. Next: Week 1. It needs a login.",
   },
   href: "/academy/l00",
 };
@@ -232,4 +232,10 @@ export function curriculumPrimaryStage(id: string): number | null {
 /** @deprecated prefer bridgeStageForId for gating/transport */
 export function stageNumberForId(id: string): number | null {
   return bridgeStageForId(id);
+}
+
+/** Student-facing link for the week that is already open. */
+export function hrefForStage(stage: number): string | null {
+  if (stage < 1 || stage > 8) return null;
+  return stage >= 6 ? `/academy/advanced/A${stage}` : `/academy/missions/M${stage}`;
 }

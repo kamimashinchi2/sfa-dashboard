@@ -10,7 +10,7 @@ const FA: Record<string, string> = {
   RATE_LIMIT: "تعداد درخواست‌ها زیاد است. کمی صبر کنید.",
   RATE_LIMITED: "تعداد درخواست‌ها زیاد است. کمی صبر کنید.",
   UNAUTHORIZED: "برای ادامه وارد شوید.",
-  STAGE_LOCKED: "این درس هنوز قفل است. تأیید آزمون درس بعدی را باز نمی‌کند.",
+  STAGE_LOCKED: "این هفته هنوز باز نشده است. تأیید آزمون درس بعدی را باز نمی‌کند؛ فقط تمرین عملی مثبت مرحله را جلو می‌برد.",
   GONE: "این مسیر بازنشسته شده است. از حساب کاربری استفاده کنید.",
   VALIDATION_FAILED: "درخواست پذیرفته نشد.",
   PAYLOAD_TOO_LARGE: "حجم درخواست بیش از حد مجاز است.",
@@ -59,7 +59,7 @@ const EN: Record<string, string> = {
   RATE_LIMITED: "Too many requests. Please wait.",
   UNAUTHORIZED: "Please sign in to continue.",
   STAGE_LOCKED:
-    "This lesson is still locked. Quiz approval never unlocks the next lesson.",
+    "This week is not unlocked yet. Quiz approval never unlocks the next lesson; a positive practical does.",
   GONE: "This endpoint is retired. Use the account API.",
   VALIDATION_FAILED: "The request was rejected.",
   PAYLOAD_TOO_LARGE: "The request is too large.",

@@ -21,7 +21,8 @@ function AdvancedBody({ content }: { content: AuthorizedContent }) {
   const mod = content;
   const { progress, recordAttempt } = useProgress();
   const locale = progress.locale;
-  useServerResponses(content.stages[0], content.id);
+  const preview = content.preview === true;
+  useServerResponses(preview ? undefined : content.stages[0], content.id);
 
   const assessedEnabled = Boolean(progress.advancedAssessedEnabled);
   const prereqOk = missionPassedForUnlock(progress, "M5");
@@ -39,6 +40,11 @@ function AdvancedBody({ content }: { content: AuthorizedContent }) {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-10 px-6 py-10 sm:px-8">
       <header>
+        {preview ? (
+          <p className="border border-gold/50 bg-ink/60 px-3 py-2 text-sm text-gold-soft" data-testid="admin-preview-banner">
+            {locale === "fa" ? "پیش‌نمایش مدیر – فقط خواندنی" : "Admin preview – read only"}
+          </p>
+        ) : null}
         {readOnly ? (
           <p
             className="mt-2 border border-gold/40 bg-ink/50 px-3 py-2 text-sm text-gold-soft"
@@ -76,6 +82,7 @@ function AdvancedBody({ content }: { content: AuthorizedContent }) {
         </section>
       ) : null}
 
+      {preview ? null : (
       <section className="space-y-3 border border-line bg-ink/30 p-5">
         <h2 className="font-display text-2xl text-paper">
           {locale === "fa" ? "تمرین عملی پیشرفته" : "Advanced practical"}
@@ -95,7 +102,9 @@ function AdvancedBody({ content }: { content: AuthorizedContent }) {
         {mod.id === "A8" ? <CrossAssetCapstone readOnly={readOnly} /> : null}
         </div>
       </section>
+      )}
 
+      {preview || !mod.quiz || !content.shuffleNonce ? null : (
       <QuizGate
         items={mod.quiz}
         quizId={mod.id}
@@ -128,6 +137,7 @@ function AdvancedBody({ content }: { content: AuthorizedContent }) {
           recordAttempt(attempt);
         }}
       />
+      )}
 
     </div>
   );

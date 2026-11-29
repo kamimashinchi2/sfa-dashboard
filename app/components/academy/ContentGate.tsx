@@ -5,7 +5,7 @@ import {
   useAuthorizedContent,
   type AuthorizedContent,
 } from "../../lib/academy/useAuthorizedContent";
-import { publicAdvancedOutline, publicMissionOutline } from "../../lib/academy/publicCatalog";
+import { hrefForStage, publicAdvancedOutline, publicMissionOutline } from "../../lib/academy/publicCatalog";
 import { t } from "../../lib/academy/dictionary";
 import { useProgress } from "./ProgressProvider";
 
@@ -36,11 +36,10 @@ export default function ContentGate({
   }
 
   if (state.status === "auth" || state.status === "locked" || state.status === "error") {
-    const reason =
-      state.reason ??
-      (locale === "fa"
-        ? { fa: "محتوا قفل است.", en: "Content locked." }
-        : { fa: "محتوا قفل است.", en: "Content locked." });
+    const reason = state.reason ?? {
+      fa: "این هفته هنوز باز نشده است. تأیید آزمون درس بعدی را باز نمی‌کند؛ فقط تمرین عملی مثبت مرحله را جلو می‌برد.",
+      en: "This week is not unlocked yet. Quiz approval never unlocks the next lesson; a positive practical does.",
+    };
     return (
       <div
         className="mx-auto max-w-3xl space-y-4 px-6 py-16"
@@ -67,6 +66,23 @@ export default function ContentGate({
             <p className="mt-3">
               <a className="underline" href="/login">
                 {locale === "fa" ? "ورود" : "Log in"}
+              </a>
+            </p>
+          ) : null}
+          {state.status === "locked" ? (
+            <p className="mt-3">
+              <a
+                className="underline"
+                href={state.unlockedStage ? hrefForStage(state.unlockedStage) ?? "/progress" : "/progress"}
+                data-testid="back-to-week"
+              >
+                {state.unlockedStage
+                  ? locale === "fa"
+                    ? `بازگشت به هفته ${state.unlockedStage}`
+                    : `Back to week ${state.unlockedStage}`
+                  : locale === "fa"
+                    ? "بازگشت به هفته جاری"
+                    : "Back to the current week"}
               </a>
             </p>
           ) : null}

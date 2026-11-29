@@ -27,8 +27,10 @@ export type AuthorizedContent = {
     riskDrill: Text | null;
   } | null;
   /** Per-attempt server shuffle. Sent back with the submission; not a permutation map. */
-  shuffleNonce: string;
-  entitlement: {
+  shuffleNonce?: string;
+  /** Server-set. An ADMIN read of lesson text. Never taken from a query or header. */
+  preview?: boolean;
+  entitlement?: {
     unlockedStage: number;
     currentWeek: number;
     status: string;
