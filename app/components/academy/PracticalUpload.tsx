@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { scoreText } from "../../lib/academy/studentCopy";
 
 const MAX_FILES = 12;
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -21,6 +22,7 @@ type Submission = {
   week?: number;
   stage?: number;
   practicalModel?: string;
+  score?: number | null;
 };
 
 type PracticalList = {
@@ -113,6 +115,7 @@ export default function PracticalUpload({
 }) {
   const [submissionId, setSubmissionId] = useState<string | null>(null);
   const [state, setState] = useState<string | null>(null);
+  const [practicalScore, setPracticalScore] = useState<number | null>(null);
   const [remote, setRemote] = useState<RemoteFile[]>([]);
   const [local, setLocal] = useState<LocalFile[]>([]);
   const [message, setMessage] = useState<string | null>(null);
@@ -128,11 +131,13 @@ export default function PracticalUpload({
     if (!current) {
       setSubmissionId(null);
       setState(null);
+      setPracticalScore(null);
       setRemote([]);
       return;
     }
     setSubmissionId(current.id);
     setState(current.state);
+    setPracticalScore(typeof current.score === "number" ? current.score : null);
     setRemote(current.files ?? []);
   }, []);
 
@@ -290,6 +295,9 @@ export default function PracticalUpload({
       <h2 className="font-display text-xl text-paper">
         {locale === "fa" ? "تمرین عملی این هفته" : "This week's practical"}
       </h2>
+      <p className="text-sm text-gold-soft" data-testid="practical-score">
+        {locale === "fa" ? "نمره تمرین" : "Practical score"}: {scoreText(practicalScore)}
+      </p>
       <p className="text-sm text-paper">
         {locale === "fa"
           ? "کار شما به صورت امن روی سرور آکادمی ذخیره می‌شود."

@@ -68,6 +68,34 @@ const pct2Run: SimRunRecord = {
 };
 
 describe("buildPacket + validate", () => {
+  it("omits an unscored quiz and keeps a real zero", async () => {
+    const packet = await buildPacket({
+      domains: {
+        quizAttempts: [
+          baseAttempt({ attemptId: "pending-attempt", client: { correct: 0, total: 10, score: null, numericPass: false, weakTopics: [] } }),
+          baseAttempt({ attemptId: "zero-attempt", client: { correct: 0, total: 10, score: 0, numericPass: false, weakTopics: [] } }),
+        ],
+        lessonResponses: [],
+        simulatorRuns: [],
+        journalEntries: [],
+        selfReports: [],
+        prefs: { ...defaultPrefs("en"), studentId: "S07", alias: "Falcon-07" },
+      },
+      isoWeek: "2026-W46",
+      locale: "en",
+      weeklyReflection: {
+        text: "This week I assumed sweep equals entry and will check structure confirmation next time carefully.",
+        emotionBefore: 4,
+        emotionAfter: 6,
+      },
+      quizBankHash: "b".repeat(64),
+      generatedAtISO: "2026-11-09T15:00:00.000Z",
+    });
+    expect(packet.quizAttempts.map((row) => row.attemptId)).toEqual(["zero-attempt"]);
+    expect(packet.quizAttempts[0]?.client.score).toBe(0);
+    expect(JSON.stringify(packet)).not.toMatch(/pending-attempt/);
+  });
+
   it("builds a valid packet with derived hard blocks and matching digest", async () => {
     const packet = await buildPacket({
       domains: {

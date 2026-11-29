@@ -105,7 +105,7 @@ function AdvancedBody({ content }: { content: AuthorizedContent }) {
         initialScore={quizScore}
         onScored={(score, topics) => {
           setQuizScore(score);
-          if (readOnly) return;
+          if (readOnly || typeof score !== "number") return;
           const gate = evaluateReadiness({
             quizScore: score,
             taskComplete,

@@ -10,6 +10,7 @@ import {
 import { buildQuizSubmission, normalizeBuildCommit } from "../../lib/academy/quizSubmit";
 import { buildDisplayedQuiz, displayToCanonicalMc } from "../../lib/academy/quizShuffle";
 import { ASSESSMENT_CRITERIA_VERSION } from "../../lib/academy/assessmentVersion";
+import { scoreText } from "../../lib/academy/studentCopy";
 import { QUIZ_THRESHOLDS } from "../../lib/academy/thresholds";
 import { resolveBuildStamp } from "../../lib/academy/buildStamp";
 import {
@@ -44,7 +45,7 @@ export default function QuizGate({
   items: PublicQuizItem[];
   quizId: string;
   shuffleNonce: string;
-  onScored: (score: number, weakTopics: string[], attempt: QuizAttemptRecord) => void;
+  onScored: (score: number | null, weakTopics: string[], attempt: QuizAttemptRecord) => void;
   initialAnswers?: Record<string, QuizAnswer>;
   initialScore?: number | null;
   readOnly?: boolean;
@@ -88,7 +89,7 @@ export default function QuizGate({
   const [draftReady, setDraftReady] = useState(false);
   const [skipped, setSkipped] = useState<Set<string>>(() => new Set());
   const [result, setResult] = useState<{
-    score: number;
+    score: number | null;
     correct: number;
     total: number;
     weakTopics: string[];
@@ -215,10 +216,15 @@ export default function QuizGate({
         );
       }
       const assessment = payload.assessment;
-      const pending = assessment?.status !== "RECOMPUTED";
+      const rawScore = assessment?.score;
+      const published =
+        assessment?.status === "RECOMPUTED" && typeof rawScore === "number" && Number.isFinite(rawScore)
+          ? rawScore
+          : null;
+      const pending = published === null;
       const byId = new Map((assessment?.items ?? []).map((item) => [item.itemId, item.correct]));
       const scored = {
-        score: pending ? 0 : (assessment?.score ?? 0),
+        score: published,
         correct: assessment?.correct ?? 0,
         total: assessment?.total ?? asQuizItems.length,
         weakTopics: [] as string[],
@@ -294,7 +300,7 @@ export default function QuizGate({
           correct: scored.correct,
           total: scored.total,
           score: scored.score,
-          numericPass: scored.score >= QUIZ_THRESHOLDS.approvedMin,
+          numericPass: scored.score !== null && scored.score >= QUIZ_THRESHOLDS.approvedMin,
           weakTopics: scored.weakTopics,
         },
         unverifiedClaim: true,
@@ -312,7 +318,7 @@ export default function QuizGate({
       }
 
       setLastAttempt(attempt);
-      onScored(pending ? 0 : scored.score, scored.weakTopics, attempt);
+      onScored(scored.score, scored.weakTopics, attempt);
       setOutboxNote(
         pending
           ? locale === "fa"
@@ -487,7 +493,7 @@ export default function QuizGate({
               />
               {locale === "fa" ? "رد کردن این مورد" : "Skip this item"}
             </label>
-            {showResult && !("pending" in showResult && showResult.pending) ? (
+            {showResult && typeof showResult.score === "number" ? (
               <p className="mt-3 text-xs text-fog" data-testid={`rationale-${item.id}`}>
                 {showResult.perItem.find((p) => p.id === item.id)?.unanswered
                   ? locale === "fa"
@@ -545,19 +551,17 @@ export default function QuizGate({
           aria-live="polite"
         >
           <p className="text-sm text-gold-soft">
-            {"pending" in showResult && showResult.pending
+            {typeof showResult.score === "number"
               ? locale === "fa"
-                ? "نمره هنوز قطعی نیست."
-                : "The score is not final yet."
-              : locale === "fa"
                 ? `نمره ${showResult.score} از ۱۰۰`
-                : `Score ${showResult.score} out of 100`}
+                : `Score ${showResult.score} out of 100`
+              : scoreText(null)}
           </p>
           <ul className="space-y-1 text-sm text-fog" data-testid="per-item-table">
             {showResult.perItem.map((item, index) => (
               <li key={item.id}>
                 {locale === "fa" ? `سؤال ${index + 1}: ` : `Question ${index + 1}: `}
-                {"pending" in showResult && showResult.pending
+                {typeof showResult.score !== "number" || ("pending" in showResult && showResult.pending)
                   ? locale === "fa"
                     ? "در انتظار"
                     : "waiting"

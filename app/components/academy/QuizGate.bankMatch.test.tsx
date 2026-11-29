@@ -32,7 +32,7 @@ function jsonItem(id: string): PublicQuizItem {
   };
 }
 
-function storedAttempt(quizId: string, ids: string[], score = 100): QuizAttemptRecord {
+function storedAttempt(quizId: string, ids: string[], score: number | null = 100): QuizAttemptRecord {
   return {
     attemptId: `${quizId}-${ids[0]}`,
     quizId,
@@ -56,7 +56,7 @@ function storedAttempt(quizId: string, ids: string[], score = 100): QuizAttemptR
       correct: ids.length,
       total: ids.length,
       score,
-      numericPass: score >= 80,
+      numericPass: typeof score === "number" && score >= 80,
       weakTopics: [],
     },
     unverifiedClaim: true,
@@ -147,6 +147,23 @@ describe("quiz UI ignores a stored attempt from another bank", () => {
     expect(panel?.textContent).toMatch(/100/);
     expect(container?.textContent ?? "").toMatch(/Correct \(server\)|درست \(سرور\)/);
     expect(quizStore.getSnapshot().attempts).toHaveLength(2);
+  });
+
+  it("shows not scored for a pending attempt and keeps a real zero", async () => {
+    quizStore.set({ schemaVersion: 3, attempts: [storedAttempt("M2", v3Ids, null)] });
+    ({ container, root } = await renderQuiz());
+    const pending = container?.querySelector("[data-testid=quiz-results]")?.textContent ?? "";
+    expect(pending).toMatch(/not scored/);
+    expect(pending).toMatch(/نمره‌دهی نشده/);
+    expect(pending).not.toMatch(/Score 0/);
+
+    act(() => root?.unmount());
+    container?.remove();
+    quizStore.set({ schemaVersion: 3, attempts: [storedAttempt("M2", v3Ids, 0)] });
+    ({ container, root } = await renderQuiz());
+    const zero = container?.querySelector("[data-testid=quiz-results]")?.textContent ?? "";
+    expect(zero).toMatch(/Score 0 out of 100|نمره 0 از ۱۰۰/);
+    expect(zero).not.toMatch(/not scored/);
   });
 
   it("keeps the old approval on the stage map", () => {

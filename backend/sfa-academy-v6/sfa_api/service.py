@@ -6,6 +6,7 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError, InvalidHashError
 from .core import CoreService, now
 from .contracts import require, canonical, validate_decision, validate_quiz, Invalid, text
+from .grading import published_score, published_practical_score
 from .daily import DailyMixin, require_window, server_due_friday, parse_iso, week_has_recorded_trade
 from .academy_rules import rules_for_stage
 from .plan_policy import plan_policy, plan_policy_table
@@ -225,6 +226,8 @@ class Service(DailyMixin, CoreService):
         for i in p['items']:
             require(isinstance(i,dict) and set(i)=={'itemId','itemHash','kind','studentAnswer','touched','reflection'},'ITEM_FIELDS_INVALID')
             items.append({**i,'topic':'Server-verified topic','clientCorrect':False})
+        # score/correct here are the schema's unverified client-claim fields, not the grade.
+        # Students read published_score() from the assessment. A missing grade stays null.
         body={'format':'sfa-quiz-result','schemaVersion':2,'studentId':s['student'],'alias':s['alias'],'attemptId':p['attemptId'],'quizId':p['quizId'],'missionId':p['quizId'],'stage':stage,'submittedAtISO':datetime.now(ZoneInfo('Europe/Amsterdam')).isoformat(),'buildCommit':p['buildCommit'],'score':0,'correct':0,'total':len(items),'readiness':'REMEDIATION','weakTopics':[],'items':items,'telegramLinkStatus':'UNKNOWN'}
         # submittedAt generated once; repeated same answers must retain original server timestamp.
         old=self.db.rows('SELECT body FROM quizzes WHERE attempt=?',(p['attemptId'],))
@@ -235,10 +238,23 @@ class Service(DailyMixin, CoreService):
         rows=self.db.rows('SELECT * FROM quizzes WHERE student=? AND attempt=?',(s['student'],aid)); require(bool(rows),'ATTEMPT_NOT_FOUND')
         a=json.loads(rows[0]['assessment']); decisions=self.db.rows("SELECT body,state FROM mentor_decisions WHERE target=?",('quiz:'+aid,))
         # Full expected answers are Echo-only; student sees correctness after a complete submission.
-        public={k:v for k,v in a.items() if k in ('status','reason','score','correct','total','verdict')}
+        # Never copy the packet's claim score. Pending and null stay None; a recomputed 0 stays 0.
+        public={k:v for k,v in a.items() if k in ('status','reason','correct','total','verdict')}
+        public['score']=published_score(a.get('status'), a.get('score'))
         public['items']=[{'itemId':i['itemId'],'correct':i['correct']} for i in a['items']]
         decision=json.loads(decisions[0]['body']) if decisions and decisions[0]['state']=='DELIVERED' else None
         return redact_student({'attemptId':aid,'assessment':public,'decision':decision})
+    def quiz_history(self,s):
+        out=[]
+        for r in self.db.rows('SELECT * FROM quizzes WHERE student=? ORDER BY created DESC LIMIT 100',(s['student'],)):
+            packet=json.loads(r['body']); assessment=json.loads(r['assessment'])
+            out.append({'attemptId':r['attempt'],'quizId':packet['quizId'],'stage':packet['stage'],'week':r['week'],'created':r['created'],'assessmentStatus':assessment.get('status'),'score':published_score(assessment.get('status'), assessment.get('score'))})
+        return {'attempts':out}
+    def practical_score(self,sid):
+        rows=self.db.rows("SELECT state, body FROM mentor_decisions WHERE target=? AND kind='practical'",('practical:'+sid,))
+        delivered=[r for r in rows if r['state']=='DELIVERED']
+        if not delivered: return None
+        return published_practical_score('DELIVERED', json.loads(delivered[-1]['body']))
     def draft(self,s): return self.new_submission(s)
     def upload(self,s,sid,uploaded):
         with self.db.tx() as c:
@@ -303,7 +319,7 @@ class Service(DailyMixin, CoreService):
         return {
             'currentWeek': week,
             'practicalModel': model,
-            'submissions': [{**r, 'practicalModel': model, 'files': self.file_list(r['id'])} for r in rows],
+            'submissions': [{**r, 'practicalModel': model, 'files': self.file_list(r['id']), 'score': self.practical_score(r['id'])} for r in rows],
         }
     def claim(self,rid):
         require(any(r['requestId']==rid for r in self.queue()),'REQUEST_NOT_PENDING')

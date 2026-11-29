@@ -106,12 +106,8 @@ def create_app(config=None):
     def legacy(): return svc.legacy(student(),payload())
     @ep('POST','/api/v1/quizzes','QuizInput','{attemptId,assessment:PublicAssessment,decision:Decision|null}')
     def quizzes(): return svc.quiz_submit(payload(),student())
-    @ep('GET','/api/v1/quizzes','none','{attempts:[{attemptId,quizId,stage,week,created,assessmentStatus}]}')
-    def quiz_history():
-        s=student(); out=[]
-        for r in svc.db.rows('SELECT * FROM quizzes WHERE student=? ORDER BY created DESC LIMIT 100',(s['student'],)):
-            p=json.loads(r['body']); out.append({'attemptId':r['attempt'],'quizId':p['quizId'],'stage':p['stage'],'week':r['week'],'created':r['created'],'assessmentStatus':json.loads(r['assessment'])['status']})
-        return {'attempts':out}
+    @ep('GET','/api/v1/quizzes','none','{attempts:[{attemptId,quizId,stage,week,created,assessmentStatus,score:number|null}]}')
+    def quiz_history(): return svc.quiz_history(student())
     @ep('GET','/api/v1/quizzes/<attempt>','none','{attemptId,assessment:PublicAssessment,decision:Decision|null}')
     def feedback(attempt): return svc.quiz_feedback(student(),attempt)
     @ep('GET','/api/v1/assignment','none','{week,stage,status,assignment,practicalModel,planPolicy}')
@@ -130,7 +126,7 @@ def create_app(config=None):
         s=student(); require(len(request.files.getlist('file'))==1 and set(request.files)=={'file'},'ONE_FILE_REQUIRED'); return svc.add_daily_file(s, eid, request.files['file']), 201
     @ep('GET','/echo/v1/daily-log','student and week query','{studentId,week,practicalModel,entries}',auth='Echo Bearer')
     def echo_daily(): return svc.echo_daily_log(request.args.get('student'), request.args.get('week'))
-    @ep('GET','/api/v1/practicals','none','{currentWeek,practicalModel,submissions:[{id,stage,week,practicalModel,state,created,files:[File]}]}')
+    @ep('GET','/api/v1/practicals','none','{currentWeek,practicalModel,submissions:[{id,stage,week,practicalModel,state,created,score:number|null,files:[File]}]}')
     def practical_history():
         return svc.list_practicals(student())
     @ep('POST','/api/v1/practicals/draft','{}','{submissionId,files:[File]}')

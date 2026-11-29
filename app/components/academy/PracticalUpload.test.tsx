@@ -83,5 +83,29 @@ describe("current week practical upload", () => {
     const input = container?.querySelector("[data-testid=upload-file-input]") as HTMLInputElement;
     expect(input.disabled).toBe(true);
     expect(container?.querySelector("[data-testid=upload-submit]")?.textContent).toMatch(/QUEUED/);
+    const queued = container?.querySelector("[data-testid=practical-score]")?.textContent ?? "";
+    expect(queued).toMatch(/not scored/);
+    expect(queued).toMatch(/نمره‌دهی نشده/);
+    expect(queued).not.toMatch(/Practical score: 0/);
+  });
+
+  it("keeps a delivered zero and does not invent one for a missing score", async () => {
+    await renderWith({
+      currentWeek: 2,
+      practicalModel: "DAILY_LOG_V1",
+      submissions: [{ id: "week-2", state: "DELIVERED", week: 2, practicalModel: "DAILY_LOG_V1", files: [], score: 0 }],
+    });
+    expect(container?.querySelector("[data-testid=practical-score]")?.textContent).toMatch(/Practical score: 0$/);
+
+    act(() => root?.unmount());
+    container?.remove();
+    await renderWith({
+      currentWeek: 2,
+      practicalModel: "DAILY_LOG_V1",
+      submissions: [{ id: "week-2", state: "QUEUED", week: 2, practicalModel: "DAILY_LOG_V1", files: [], score: null }],
+    });
+    const missing = container?.querySelector("[data-testid=practical-score]")?.textContent ?? "";
+    expect(missing).toMatch(/not scored \/ نمره‌دهی نشده/);
+    expect(missing).not.toMatch(/: 0$/);
   });
 });
