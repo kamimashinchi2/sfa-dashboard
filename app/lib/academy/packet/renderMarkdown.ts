@@ -51,7 +51,7 @@ export function renderMarkdown(packet: SubmissionPacket): string {
   for (const a of packet.quizAttempts) {
     body.push(`### ${a.attemptId}`);
     body.push(
-      `- quizId: ${a.quizId} · mode: ${a.mode} · client score claim: ${a.client.score}/100 (${a.client.correct}/${a.client.total}) — **UNVERIFIED**`,
+      `- quizId: ${a.quizId} · mode: ${a.mode} · client score claim: ${typeof a.client.score === "number" ? `${a.client.score}/100` : "not scored / نمره‌دهی نشده"} (${a.client.correct}/${a.client.total}) — **UNVERIFIED**`,
     );
     body.push(
       `- submitted: ${a.submittedAtISO} · shuffleSeed: \`${a.shuffleSeed}\` · buildCommit: ${a.buildCommit ?? "version unavailable"}`,

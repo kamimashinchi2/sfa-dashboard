@@ -3,13 +3,13 @@
 import Link from "next/link";
 import MicroLesson from "./MicroLesson";
 import { NextLevel } from "./L00Level";
-import { packLessons } from "../../lib/academy/v3Lessons";
+import { packPublicL00 } from "../../lib/academy/publicL00";
 import { useProgress } from "./ProgressProvider";
 
 export default function L00Chapter({ code }: { code: string }) {
   const { progress } = useProgress();
   const locale = progress.locale;
-  const lessons = packLessons("L00", "L00");
+  const lessons = packPublicL00();
   const lesson = lessons.find((item) => item.id === code);
   const index = lessons.findIndex((item) => item.id === code);
   const next = index >= 0 ? lessons[index + 1] : undefined;

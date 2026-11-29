@@ -55,7 +55,7 @@ export type QuizAttemptRecord = {
   client: {
     correct: number;
     total: number;
-    score: number;
+    score: number | null;
     numericPass: boolean;
     weakTopics: string[];
   };

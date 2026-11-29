@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decisionPresentation, missionHref, nextStep, statusLabel } from "./studentCopy";
+import { decisionPresentation, missionHref, nextStep, scoreText, statusLabel } from "./studentCopy";
 
 describe("student next step", () => {
   it("tells a signed-out student to log in and use chat, not email", () => {
@@ -20,6 +20,13 @@ describe("student next step", () => {
     const done = nextStep({ signedIn: true, status: "AWAITING_SENIOR_MENTOR", stage: 8, locale: "en" });
     expect(done.body).toMatch(/no stage 9/i);
     expect(done.href).toBeNull();
+  });
+
+  it("prints not scored for a missing grade and keeps a real zero", () => {
+    expect(scoreText(null)).toBe("not scored / نمره‌دهی نشده");
+    expect(scoreText(undefined)).toBe("not scored / نمره‌دهی نشده");
+    expect(scoreText(0)).toBe("0");
+    expect(scoreText(80)).toBe("80");
   });
 
   it("uses plain status words", () => {

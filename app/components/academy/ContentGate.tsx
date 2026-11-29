@@ -63,14 +63,6 @@ export default function ContentGate({
         )}
         <div className="border border-gold/50 bg-ink/50 p-4 text-sm text-gold-soft">
           <p>{locale === "fa" ? reason.fa : reason.en}</p>
-          {state.status === "locked" && state.unlockedStage != null ? (
-            <p className="mt-2 font-mono text-xs">
-              unlockedStage={state.unlockedStage}
-              {state.requestedStage != null
-                ? ` · requested=${state.requestedStage}`
-                : ""}
-            </p>
-          ) : null}
           {state.status === "auth" ? (
             <p className="mt-3">
               <a className="underline" href="/login">

@@ -179,6 +179,7 @@ function MissionBody({
         onScored={(score, topics, detailed) => {
           setQuizScore(score);
           setWeakTopics(topics);
+          if (typeof score !== "number") return;
           persistAttempt(score, topics, { id: detailed.attemptId });
         }}
       />

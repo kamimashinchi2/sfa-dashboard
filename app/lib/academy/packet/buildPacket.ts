@@ -107,6 +107,7 @@ export async function buildPacket(
   const quizAttempts = input.domains.quizAttempts
     .filter((a) => inPeriod(a.submittedAtISO, period))
     .filter((a) => !quizInclude || quizInclude.has(a.attemptId))
+    .filter((a): a is typeof a & { client: typeof a.client & { score: number } } => typeof a.client.score === "number")
     .map((a) => ({
       attemptId: a.attemptId,
       quizId: a.quizId,

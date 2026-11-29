@@ -45,6 +45,14 @@ export function missionHref(stage: number): string {
   return stage >= 6 ? `/academy/advanced/${id}` : `/academy/missions/${id}`;
 }
 
+/** Shown when a quiz or practical has no grade yet. A real 0 is not this string. */
+export const NOT_SCORED = { en: "not scored", fa: "نمره‌دهی نشده" } as const;
+
+export function scoreText(score: number | null | undefined): string {
+  if (typeof score === "number" && Number.isFinite(score)) return String(score);
+  return `${NOT_SCORED.en} / ${NOT_SCORED.fa}`;
+}
+
 export function statusLabel(status: string, locale: Locale): string {
   return (STATUS[status] ?? { fa: "وضعیت نامشخص", en: "Status unavailable" })[locale];
 }

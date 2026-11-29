@@ -89,6 +89,9 @@ export function buildQuizResultV2(input: {
         ? null
         : null;
 
+  if (typeof attempt.client.score !== "number") {
+    throw new Error("SCORE_NOT_READY");
+  }
   const items: QuizResultV2Item[] = attempt.items.map((it) => ({
     itemId: it.itemId,
     itemHash: it.itemHash,

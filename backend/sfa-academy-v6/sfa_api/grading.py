@@ -73,6 +73,23 @@ def load_key(path,commit):
     require(len(matches)<=1,'Ambiguous answer keys for build commit')
     return matches[0] if matches else None
 
+def published_score(status, score):
+    """Student-facing quiz score. Pending, unverified, and null stay None. A real 0 stays 0."""
+    if status != 'RECOMPUTED' or type(score) is not int: return None
+    return score
+
+def published_practical_score(state, body):
+    """Student-facing practical total. Only a delivered decision with integer parts counts."""
+    if state != 'DELIVERED' or not isinstance(body, dict): return None
+    scores = body.get('scores')
+    if not isinstance(scores, dict): return None
+    total = 0
+    for key in ('risk', 'technicalMacro', 'journalPsychology'):
+        value = scores.get(key)
+        if type(value) is not int: return None
+        total += value
+    return total
+
 def assess(p,cfg):
     pending=lambda reason: {'status':'UNVERIFIED','reason':reason,'score':None,'verdict':None,'items':[]}
     try: key=load_key(cfg.answer_key_path,p['buildCommit'])

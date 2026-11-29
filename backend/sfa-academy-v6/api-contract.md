@@ -44,8 +44,8 @@ Flask separately spools/hashes before parsing; temp files closed in finally. All
 |GET|`/api/v1/entitlements`|student|`none`|`{unlockedStage,currentWeek,status}`|
 |GET|`/api/v1/me`|student|`none`|`Me`|
 |GET|`/api/v1/notifications`|student|`none`|`{notifications:[{id,body:object,created,isRead}]}`|
-|GET|`/api/v1/practicals`|student|`none`|`{currentWeek,practicalModel,submissions:[{id,stage,week,practicalModel,state,created,files:[File]}]}`|
-|GET|`/api/v1/quizzes`|student|`none`|`{attempts:[{attemptId,quizId,stage,week,created,assessmentStatus}]}`|
+|GET|`/api/v1/practicals`|student|`none`|`{currentWeek,practicalModel,submissions:[{id,stage,week,practicalModel,state,created,score:number or null,files:[File]}]}`|
+|GET|`/api/v1/quizzes`|student|`none`|`{attempts:[{attemptId,quizId,stage,week,created,assessmentStatus,score:number or null}]}`|
 |GET|`/api/v1/quizzes/<attempt>`|student|`none`|`{attemptId,assessment:PublicAssessment,decision:Decision or null}`|
 |GET|`/api/v1/report`|student|`none`|`Report`|
 |GET|`/api/v1/responses/<int:stage>`|student|`none`|`{responses:object or null}`|

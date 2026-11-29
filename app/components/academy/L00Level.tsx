@@ -2,13 +2,10 @@
 
 import Link from "next/link";
 import MicroLesson from "./MicroLesson";
-import { L00_CHAPTERS } from "../../lib/academy/generated/v3PublicL00";
-import { packLessons } from "../../lib/academy/v3Lessons";
+import { packPublicL00 } from "../../lib/academy/publicL00";
 import { useProgress } from "./ProgressProvider";
 
-const chapters = packLessons("L00", "L00").filter((lesson) =>
-  L00_CHAPTERS.some((chapter) => chapter.code === lesson.id),
-);
+const chapters = packPublicL00();
 
 /** Public L00. Logged-in students see the same pages; L01 does not wait on it. */
 export default function L00Level() {
