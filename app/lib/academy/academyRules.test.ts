@@ -57,6 +57,16 @@ describe("approved risk rules", () => {
     expect(practicalHardBlock({ ...clean, stopType: "NONE" }, rules)).toBe(true);
   });
 
+  it("uses the style floor in the calculator engine", () => {
+    const rules = effectiveRiskRules(null, approved);
+    const low = goldBase({ target: "2510" });
+    expect(evaluateRisk({ ...low, tradeStyle: "SCALP" }, rules).issues.some((issue) => issue.code === "NET_RR_BELOW_2")).toBe(true);
+    expect(evaluateRisk({ ...low, tradeStyle: "SWING" }, rules).issues.some((issue) => issue.code === "NET_RR_BELOW_2")).toBe(false);
+    expect(evaluateRisk({ ...low, tradeStyle: "SWING" }, rules).status).toBe("PASS_SIMULATION");
+    const l05 = effectiveRiskRules("L05", approved);
+    expect(evaluateRisk(goldBase({ riskPct: "2", tradeStyle: "SCALP" }), l05).issues.some((issue) => issue.code === "RISK_PCT_HARD_BLOCK")).toBe(false);
+  });
+
   it("enforces the scalp floor and leaves swing reward to the mentor", () => {
     const rules = effectiveRiskRules(null, approved);
     const low = { ...clean, riskAmount: "100", netReward: "150" };

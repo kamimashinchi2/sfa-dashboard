@@ -112,4 +112,51 @@ describe("dashboard after practical submit", () => {
     expect(banner()).not.toMatch(/upload a document/i);
     expect(container?.querySelector("[data-testid=week-status]")?.textContent).toMatch(/Practical submitted/i);
   });
+
+  it("shows the raw report only to an admin", async () => {
+    const report = "# Report\n```json\n{\"score\":1,\"correctAnswer\":0}\n```";
+    const renderAs = async (role: "STUDENT" | "ADMIN") => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) => {
+          const target = String(url);
+          if (target.endsWith("/api/mentor/me")) {
+            return jsonResponse({
+              studentId: "S01",
+              displayName: "Learner",
+              email: null,
+              role,
+              unlockedStage: 1,
+              currentWeek: 1,
+              status: "LESSON_OPEN",
+              telegramEnabled: false,
+              telegramLinked: false,
+            });
+          }
+          if (target.endsWith("/api/mentor/legacy-import")) return jsonResponse({ unlocksChanged: false });
+          if (target.endsWith("/api/mentor/assignment")) return jsonResponse({ status: "LESSON_OPEN", assignment: null });
+          if (target.endsWith("/api/mentor/report")) return jsonResponse({ markdown: report, decisions: [] });
+          if (target.endsWith("/api/mentor/notifications")) return jsonResponse({ notifications: [] });
+          return jsonResponse({ error: "UNEXPECTED" }, 500);
+        }),
+      );
+      container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+      await act(async () => {
+        root?.render(<StudentDashboard locale="en" />);
+      });
+      await flush();
+      await flush();
+    };
+
+    await renderAs("STUDENT");
+    expect(container?.querySelector("[data-testid=report-panel]")).toBeNull();
+    expect(container?.textContent).not.toContain("correctAnswer");
+    act(() => root?.unmount());
+    container?.remove();
+
+    await renderAs("ADMIN");
+    expect(container?.querySelector("[data-testid=report-panel]")?.textContent).toContain("correctAnswer");
+  });
 });

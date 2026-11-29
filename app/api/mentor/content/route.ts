@@ -13,12 +13,78 @@ import { newShuffleNonce, serveQuizAttempt } from "@/app/lib/academy/server/quiz
 import { quizItemHmacKey } from "@/app/lib/academy/server/quizHmacKey";
 import { stageNumberForId } from "@/app/lib/academy/publicCatalog";
 import { homeworkForTrack } from "@/app/lib/academy/v3Lessons";
+import type { Lesson } from "@/app/lib/academy/contracts";
 
 /**
  * Authenticated lesson delivery.
  * Python authorize/<stage> runs before any lesson or quiz body is read into the response.
- * Future stages are not returned. Answer keys and rationale stay on the server.
+ * A student who is not allowed receives STAGE_LOCKED. An ADMIN role, read from the
+ * account record, may read lesson text only. Query params and headers cannot grant that.
+ * Answer keys and rationale stay on the server.
  */
+
+function lessonText(lesson: Lesson) {
+  return {
+    id: lesson.id,
+    missionId: lesson.missionId,
+    stages: lesson.stages,
+    title: lesson.title,
+    core: lesson.core,
+    trap: lesson.trap,
+    reality: lesson.reality,
+    question: lesson.question,
+    selfReviewRubric: lesson.selfReviewRubric,
+    workedExample: lesson.workedExample,
+    objectives: lesson.objectives,
+    riskExample: lesson.riskExample,
+    exercises: lesson.exercises?.map((row) => ({
+      prompt: row.prompt,
+      selfCheck: row.selfCheck,
+    })),
+    summary: lesson.summary,
+    stub: lesson.stub,
+  };
+}
+
+/** Role comes from the account row. A missing or non-ADMIN role is not a preview. */
+async function bridgeIsAdmin(token: string): Promise<boolean> {
+  const me = await proxyToBridge({
+    method: "GET",
+    flaskPath: "/api/v1/me",
+    bearerToken: token,
+  });
+  if (!me.ok || me.result.status !== 200 || !me.result.body || typeof me.result.body !== "object") {
+    return false;
+  }
+  return (me.result.body as { role?: unknown }).role === "ADMIN";
+}
+
+function adminPreview(missionId: string | null, moduleId: string | null) {
+  if (missionId) {
+    const mission = getPrivateMission(missionId);
+    if (!mission) return noStoreJson({ error: "NOT_FOUND" }, 404);
+    return noStoreJson({
+      kind: "mission",
+      id: mission.id,
+      stages: mission.stages,
+      title: mission.title,
+      summary: mission.summary,
+      lessons: mission.lessons.map(lessonText),
+      preview: true,
+    });
+  }
+  const mod = getPrivateAdvanced(moduleId!);
+  if (!mod) return noStoreJson({ error: "NOT_FOUND" }, 404);
+  return noStoreJson({
+    kind: "advanced",
+    id: mod.id,
+    stages: mod.stages,
+    title: mod.title,
+    summary: mod.summary,
+    lessons: mod.lessons.map(lessonText),
+    preview: true,
+  });
+}
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const missionId = url.searchParams.get("missionId");
@@ -74,6 +140,9 @@ export async function GET(req: Request) {
     typeof authBody === "object" &&
     (authBody as { allowed?: unknown }).allowed === true &&
     (authBody as { stage?: unknown }).stage === stage;
+  if (await bridgeIsAdmin(token)) {
+    return adminPreview(missionId, moduleId);
+  }
   if (!allowed) {
     const ent = await resolveEntitlement();
     const unlocked =
@@ -86,8 +155,8 @@ export async function GET(req: Request) {
         ...(unlocked != null ? { unlockedStage: unlocked } : {}),
         ...bilingual("STAGE_LOCKED"),
         reason: {
-          fa: `درس مرحله ${stage} قفل است. تأیید آزمون درس بعدی را باز نمی‌کند؛ فقط تمرین عملی مثبت مرحله را جلو می‌برد.`,
-          en: `Stage ${stage} is locked. Quiz approval never unlocks the next lesson; a positive practical does.`,
+          fa: `هفته ${stage} هنوز باز نشده است. تأیید آزمون درس بعدی را باز نمی‌کند؛ فقط تمرین عملی مثبت مرحله را جلو می‌برد.`,
+          en: `Week ${stage} is not unlocked yet. Quiz approval never unlocks the next lesson; a positive practical does.`,
         },
       },
       authorized.result.status === 401 ? 401 : 403,

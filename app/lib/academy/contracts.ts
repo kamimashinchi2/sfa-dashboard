@@ -202,6 +202,8 @@ export type RiskInput = {
   preEntry: Fact;
   riskPct: Dec | null;
   submittedLots: Dec | null;
+  /** Omitted uses the default reward floor. SCALP and SWING use minNetRRByStyle. */
+  tradeStyle?: "SCALP" | "SWING" | null;
   costs: {
     status: "KNOWN" | "UNKNOWN";
     fixedFee: Dec | null;

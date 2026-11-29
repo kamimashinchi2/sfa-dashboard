@@ -469,4 +469,105 @@ describe("account API proxy", () => {
     expect(mc).toBeTruthy();
     expect(forwarded).not.toContain(hmac);
   });
+
+  it("lets an admin read a locked week as text and still locks a student", async () => {
+    jar.set("__Host-sfa_session", "student-a", {});
+    const methods: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        methods.push((init?.method ?? "GET").toUpperCase());
+        const target = String(url);
+        if (target.includes("/api/v1/authorize/2")) {
+          return new Response(JSON.stringify({ error: "STAGE_LOCKED" }), { status: 403 });
+        }
+        if (target.includes("/api/v1/me")) {
+          return new Response(
+            JSON.stringify({ role: "ADMIN", unlockedStage: 1, currentWeek: 1, status: "LESSON_OPEN" }),
+            { status: 200 },
+          );
+        }
+        return new Response(JSON.stringify({ error: "UNEXPECTED" }), { status: 500 });
+      }),
+    );
+    const previewUrl = `${ORIGIN}/api/mentor/content?missionId=M2&preview=1`;
+    const headers = { "x-sfa-role": "ADMIN", "x-admin-preview": "1" };
+    const res = await contentGET(new Request(previewUrl, { headers }));
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.preview).toBe(true);
+    expect(body.kind).toBe("mission");
+    expect(body.lessons.length).toBeGreaterThan(0);
+    expect(body.lessons[0].id).toMatch(/^MCFX-L02-/);
+    expect(body.quiz).toBeUndefined();
+    expect(body.shuffleNonce).toBeUndefined();
+    expect(body.practicalTask).toBeUndefined();
+    expect(JSON.stringify(body)).not.toMatch(/"answer"|"correctAnswer"|"rationale"|V3_QUIZ_ANSWER_KEY/);
+    expect(methods.every((method) => method === "GET")).toBe(true);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        methods.push((init?.method ?? "GET").toUpperCase());
+        const target = String(url);
+        if (target.includes("/api/v1/authorize/2")) {
+          return new Response(JSON.stringify({ error: "STAGE_LOCKED" }), { status: 403 });
+        }
+        if (target.includes("/api/v1/me")) {
+          return new Response(
+            JSON.stringify({ role: "STUDENT", unlockedStage: 1, currentWeek: 1, status: "LESSON_OPEN" }),
+            { status: 200 },
+          );
+        }
+        if (target.includes("/api/v1/entitlements")) {
+          return new Response(
+            JSON.stringify({ unlockedStage: 1, currentWeek: 1, status: "LESSON_OPEN" }),
+            { status: 200 },
+          );
+        }
+        return new Response(JSON.stringify({ error: "UNEXPECTED" }), { status: 500 });
+      }),
+    );
+    const locked = await contentGET(new Request(previewUrl, { headers }));
+    expect(locked.status).toBe(403);
+    const lockedBody = await locked.json();
+    expect(lockedBody.error).toBe("STAGE_LOCKED");
+    expect(lockedBody.lessons).toBeUndefined();
+    expect(lockedBody.preview).toBeUndefined();
+    expect(lockedBody.quiz).toBeUndefined();
+    expect(lockedBody.reason.en).toMatch(/not unlocked yet/);
+    expect(lockedBody.reason.en).not.toMatch(/Stage 2 is locked/);
+    expect(methods.every((method) => method === "GET")).toBe(true);
+  });
+
+  it("keeps an already-open week read-only for an admin", async () => {
+    jar.set("__Host-sfa_session", "student-a", {});
+    const methods: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        methods.push((init?.method ?? "GET").toUpperCase());
+        const target = String(url);
+        if (target.includes("/api/v1/authorize/6")) {
+          return new Response(JSON.stringify({ allowed: true, stage: 6 }), { status: 200 });
+        }
+        if (target.includes("/api/v1/me")) {
+          return new Response(
+            JSON.stringify({ role: "ADMIN", unlockedStage: 8, currentWeek: 8, status: "LESSON_OPEN" }),
+            { status: 200 },
+          );
+        }
+        return new Response(JSON.stringify({ error: "UNEXPECTED" }), { status: 500 });
+      }),
+    );
+    const res = await contentGET(new Request(`${ORIGIN}/api/mentor/content?moduleId=A6`));
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.preview).toBe(true);
+    expect(body.kind).toBe("advanced");
+    expect(body.lessons[0].id).toMatch(/^MCFX-L06-/);
+    expect(body.quiz).toBeUndefined();
+    expect(JSON.stringify(body)).not.toMatch(/"answer"|"correctAnswer"|V3_QUIZ_ANSWER_KEY/);
+    expect(methods.every((method) => method === "GET")).toBe(true);
+  });
 });

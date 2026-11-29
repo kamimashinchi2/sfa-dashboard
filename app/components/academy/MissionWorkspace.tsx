@@ -30,7 +30,8 @@ function MissionBody({
   const mission = content;
   const { progress, recordAttempt } = useProgress();
   const locale = progress.locale;
-  useServerResponses(content.stages[0], content.id);
+  const preview = content.preview === true;
+  useServerResponses(preview ? undefined : content.stages[0], content.id);
 
   const access = resolveMissionAccess(progress, mission.id as MissionId);
   // The server already authorized this lesson body. Local XP cannot lock it
@@ -98,6 +99,11 @@ function MissionBody({
   return (
     <div className="mx-auto w-full max-w-6xl space-y-10 px-6 py-10 sm:px-8">
       <header>
+        {preview ? (
+          <p className="border border-gold/50 bg-ink/60 px-3 py-2 text-sm text-gold-soft" data-testid="admin-preview-banner">
+            {locale === "fa" ? "پیش‌نمایش مدیر – فقط خواندنی" : "Admin preview – read only"}
+          </p>
+        ) : null}
         <h1 className="mt-2 font-display text-4xl text-paper">
           {t(mission.title, locale)}
         </h1>
@@ -125,6 +131,7 @@ function MissionBody({
         </section>
       ) : null}
 
+      {preview ? null : (
       <section className="space-y-3 border border-line bg-ink/30 p-5">
         <h2 className="font-display text-2xl text-paper">
           {locale === "fa" ? "تمرین عملی" : "Practical task"}
@@ -168,7 +175,9 @@ function MissionBody({
         ) : null}
         </div>
       </section>
+      )}
 
+      {preview || !mission.quiz || !mission.shuffleNonce ? null : (
       <QuizGate
         items={mission.quiz}
         quizId={mission.id}
@@ -183,6 +192,7 @@ function MissionBody({
           persistAttempt(score, topics, { id: detailed.attemptId });
         }}
       />
+      )}
 
       {saved?.archivedLegacy ? (
         <p className="border border-line bg-ink/40 p-3 text-sm text-gold-soft">
@@ -192,6 +202,7 @@ function MissionBody({
         </p>
       ) : null}
 
+      {preview ? null : (
       <RiskGridCalculator
         open={sizerOpen}
         onClose={() => setSizerOpen(false)}
@@ -205,6 +216,7 @@ function MissionBody({
           }
         }}
       />
+      )}
     </div>
   );
 }

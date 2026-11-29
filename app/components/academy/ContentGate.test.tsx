@@ -45,7 +45,10 @@ describe("locked lesson screen", () => {
     const text = container.textContent ?? "";
     expect(container.querySelector("[data-testid=content-locked]")).toBeTruthy();
     expect(text).toMatch(/Content locked/);
+    expect(text).toMatch(/Back to week 1/);
+    expect(container.querySelector("[data-testid=back-to-week]")?.getAttribute("href")).toBe("/academy/missions/M1");
     expect(text).not.toMatch(/unlockedStage=/);
     expect(text).not.toMatch(/requested=/);
+    expect(text).not.toMatch(/Stage 5 is locked/);
   });
 });

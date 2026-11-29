@@ -6,10 +6,8 @@ import {
   publicMissions,
   publicReadiness,
 } from "../lib/academy/publicCatalog";
-import { resolveBuildStamp } from "../lib/academy/buildStamp";
 
 export default function AcademyPage() {
-  const stamp = resolveBuildStamp();
   return (
     <AcademyShell>
       <div className="mx-auto w-full max-w-6xl space-y-12 px-6 py-10 sm:px-8">
@@ -22,7 +20,6 @@ export default function AcademyPage() {
           <Link href="/progress" className="inline-flex min-h-11 items-center border border-gold/50 px-3 text-sm text-gold-soft">
             Go to the dashboard
           </Link>
-          <p className="text-[10px] text-fog">{stamp.label}</p>
         </section>
 
         <StageMap />

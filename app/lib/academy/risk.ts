@@ -6,6 +6,7 @@ import type {
 } from "./contracts";
 import { effectiveRiskRules, type EffectiveRiskRules } from "./academyRules";
 import { classifyStop } from "./paperParse";
+import { rrFloor } from "./paperPlanRules";
 import {
   canonicalize,
   decAbs,
@@ -40,7 +41,7 @@ export function evaluateRisk(
   rules: EffectiveRiskRules = effectiveRiskRules(null),
 ): RiskResult {
   const maxRiskPct = rules.maxRiskPctPerTrade;
-  const minNetRR = rules.minNetRR;
+  const rewardFloor = rrFloor(rules, input.tradeStyle);
   const issues: Issue[] = [];
   let hardBlock = false;
   let unverified = false;
@@ -408,8 +409,9 @@ export function evaluateRisk(
 
                 if (
                   input.costs.status === "KNOWN" &&
+                  rewardFloor != null &&
                   netRR !== null &&
-                  decCompare(netRR, minNetRR) < 0
+                  decCompare(netRR, rewardFloor) < 0
                 ) {
                   markHard("NET_RR_BELOW_2", "netRR");
                 }
@@ -440,10 +442,9 @@ export function evaluateRisk(
   } else if (
     maxLots &&
     loss &&
-    netRR &&
-    decCompare(netRR, minNetRR) >= 0 &&
     riskPct &&
-    decCompare(riskPct, maxRiskPct) <= 0
+    decCompare(riskPct, maxRiskPct) <= 0 &&
+    (rewardFloor == null || (netRR != null && decCompare(netRR, rewardFloor) >= 0))
   ) {
     status = "PASS_SIMULATION";
   } else {
