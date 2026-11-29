@@ -288,6 +288,37 @@ def test_a8_missing_plan_reissues_the_practical(svc, account):
     row=report['decisions'][-1]
     assert row['reasonCode']=='PLAN_MISSING_REMEDIAL' and row['body']['verdict']=='NOT_APPROVED' and row['body']['unlockNext'] is False
 
+def test_plan_missing_owner_line_is_readable(svc, account):
+    s,_=account
+    svc.config.admin_id=4242
+    svc.config.bot_token='test'
+    svc.config.bot_username='test_bot'
+    svc.link(svc.connect(s).split('=')[1], 5151)
+    _open(svc, s, 8)
+    sid=practical(svc, s)
+    d=pdecision(svc, sid, 96, False)
+    secret='every MC answer is index 1'
+    d['echoNotes']=secret
+    d['verdict']='NOT_APPROVED'
+    d['unlockNext']=False
+    d['finalHardBlock']=False
+    d['nextAssignment']=None
+    d['remedialAssignment']=assignment(d['week']+1, d['stage'])
+    rid='practical:'+sid
+    svc.decision(d, rid, svc.claim(rid)['leaseToken'], None, False, None, True)
+    owners=[r['body'] for r in svc.db.rows('SELECT body FROM outbox WHERE chat=? ORDER BY rowid', (4242,))]
+    assert owners==[f"{s['student']} · plan missing: redo and re-upload\n{svc.config.origin}/admin"]
+    assert 'NOT_APPROVED' not in owners[0] and 'remedial issued' not in owners[0] and 'academy notice' not in owners[0]
+    assert '{' not in owners[0] and 'echoNotes' not in owners[0] and secret not in owners[0]
+    students=[r['body'] for r in svc.db.rows('SELECT body FROM outbox WHERE chat=?', (5151,))]
+    assert students==['plan missing: redo and re-upload\nطرح نیست: دوباره انجام دهید و دوباره بارگذاری کنید\n'+svc.config.origin+'/progress']
+    assert '{' not in students[0] and 'NOT_APPROVED' not in students[0] and secret not in students[0]
+    note=json.loads(svc.db.rows('SELECT body FROM notifications WHERE student=? ORDER BY created', (s['student'],))[-1]['body'])
+    assert note['kind']=='PLAN_MISSING_REUPLOAD' and note['en']=='plan missing: redo and re-upload' and note['reasonCode']=='PLAN_MISSING_REMEDIAL'
+    assert secret not in json.dumps(note)
+    stored=json.loads(svc.db.rows('SELECT body FROM mentor_decisions WHERE id=?', (d['decisionId'],))[0]['body'])
+    assert stored['echoNotes']==secret
+
 def _counted_gate(packet, passed):
     counted=[e for e in packet['entries'] if e['localDate'] in packet['countedLocalDates']]
     dates=sorted({e['localDate'] for e in counted})
