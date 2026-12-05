@@ -1,7 +1,7 @@
 import type { AdvancedId, Lesson, PracticalPlan, StageId, Text } from "./contracts";
 import type { QuizItem } from "./curriculum";
 import { PLANS } from "./practicalPlans";
-import { packLessons } from "./v3Lessons";
+import { openingTrackTitle, packLessons } from "./v3Lessons";
 import { v3QuizItemsForWeek } from "./weekQuizSource";
 
 export type AdvancedModuleDef = {
@@ -39,10 +39,7 @@ export const advancedModules: AdvancedModuleDef[] = [
   {
     id: "A7",
     stages: [7],
-    title: {
-      fa: "A7 — آزمایشگاه equity و drawdown",
-      en: "A7 — Equity Risk & Drawdown Lab",
-    },
+    title: openingTrackTitle("L07", "A7"),
     summary: PLANS.A7.summary!,
     href: "/academy/advanced/A7",
     featureFlag: "advancedAssessedEnabled",
@@ -54,10 +51,7 @@ export const advancedModules: AdvancedModuleDef[] = [
   {
     id: "A8",
     stages: [8],
-    title: {
-      fa: "A8 — کپستون چنددارایی",
-      en: "A8 — Cross-Asset Capstone",
-    },
+    title: openingTrackTitle("L08", "A8"),
     summary: {
       fa: "تز point-in-time، مشاهدات شرطی، ضدشواهد و بازبینی.",
       en: "Point-in-time release thesis, conditional observations, counterevidence and review.",
