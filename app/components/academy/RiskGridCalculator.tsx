@@ -28,10 +28,8 @@ import {
   explainStopType,
 } from "../../lib/academy/risk";
 import { effectiveRiskRules, LEVEL_BY_STAGE } from "../../lib/academy/academyRules";
-import { decCompare } from "../../lib/academy/decimal";
 import { bridgeStageForId } from "../../lib/academy/publicCatalog";
-import { riskPlainLines, type RiskStyle } from "../../lib/academy/riskPlain";
-import { unsafeRiskExample } from "../../lib/academy/fixtures";
+import { displayPct, riskPlainLines, type RiskStyle } from "../../lib/academy/riskPlain";
 import {
   calcHistoryToSimRun,
   createPersistedStore,
@@ -50,6 +48,12 @@ type Props = {
   onClose: () => void;
   onResult?: (result: RiskResult) => void;
   missionId?: string | null;
+  /**
+   * Student's level. Null means there is no mission and no level: show the
+   * default cap and name the levels it covers. Omit it to derive the level
+   * from missionId.
+   */
+  level?: string | null;
 };
 
 const FOCUSABLE =
@@ -88,6 +92,7 @@ export default function RiskGridCalculator({
   onClose,
   onResult,
   missionId = null,
+  level: levelProp,
 }: Props) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -98,11 +103,13 @@ export default function RiskGridCalculator({
 
   const [preset, setPreset] = useState<InstrumentPresetId>("SYNTHETIC_XAUUSD");
   const [style, setStyle] = useState<RiskStyle>("SCALP");
-  const rules = useMemo(() => {
-    const stage = missionId ? bridgeStageForId(missionId) : null;
-    const level = stage != null ? LEVEL_BY_STAGE[stage] ?? null : null;
-    return effectiveRiskRules(level);
-  }, [missionId]);
+  const level =
+    levelProp !== undefined
+      ? levelProp
+      : missionId
+        ? LEVEL_BY_STAGE[bridgeStageForId(missionId) ?? -1] ?? null
+        : null;
+  const rules = useMemo(() => effectiveRiskRules(level), [level]);
   const [accountCurrency] = useState("USD");
   const [conversion, setConversion] = useState("1");
   const [direction, setDirection] = useState<"LONG" | "SHORT">("LONG");
@@ -308,13 +315,12 @@ export default function RiskGridCalculator({
     }
   };
 
-  const loadUnsafe = () => {
-    setEquity(unsafeRiskExample.equity);
-    setRiskPct(unsafeRiskExample.riskPct);
-    setEntry(unsafeRiskExample.entry);
-    setStop(unsafeRiskExample.stop);
-    setTarget(unsafeRiskExample.target);
+  const loadExample = () => {
+    applyPreset("SYNTHETIC_XAUUSD");
+    setEquity("10000");
+    setRiskPct(displayPct(rules.maxRiskPctPerTrade));
     setStopType("HARD_STRUCTURAL");
+    setPreEntry("YES");
   };
 
   const mounted = useSyncExternalStore(
@@ -537,16 +543,13 @@ export default function RiskGridCalculator({
             </button>
             <button
               type="button"
-              onClick={loadUnsafe}
+              data-testid="risk-example"
+              onClick={loadExample}
               className="min-h-11 border border-line px-4 text-sm text-fog"
             >
-              {decCompare("2", rules.maxRiskPctPerTrade) > 0
-                ? locale === "fa"
-                  ? "مثال ناامن ۲٪"
-                  : "Load unsafe 2% example"
-                : locale === "fa"
-                  ? "مثال ۲٪"
-                  : "Load 2% example"}
+              {locale === "fa"
+                ? `بارگذاری مثال ${displayPct(rules.maxRiskPctPerTrade)}٪`
+                : `Load ${displayPct(rules.maxRiskPctPerTrade)}% example`}
             </button>
           </div>
 
@@ -567,6 +570,7 @@ export default function RiskGridCalculator({
                 style,
                 stopType,
                 locale,
+                level,
               }).map((line) => (
                 <li key={line}>{line}</li>
               ))}

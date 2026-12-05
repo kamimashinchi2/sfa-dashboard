@@ -86,7 +86,9 @@ function AdminBody() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-8" data-testid="admin-page">
       <h1 className="font-display text-3xl text-paper">{locale === "fa" ? "تصمیم‌ها" : "Decisions"}</h1>
-      <p className="text-[10px] text-fog" data-testid="admin-build-stamp">{resolveBuildStamp().label}</p>
+      <p className="text-[10px] text-fog" data-testid="admin-build-stamp">
+        {resolveBuildStamp().label} · Iteration 6
+      </p>
       <p className="text-xs text-fog">
         {locale === "fa"
           ? "پنجره اصلاح ۲۴ ساعت است. اگر دانشجو بعد از آن کار جدیدی شروع کرده باشد، بازگشت خودکار رد می‌شود."

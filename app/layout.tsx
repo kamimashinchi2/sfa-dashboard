@@ -24,7 +24,7 @@ const persian = Vazirmatn({
 });
 
 export const metadata: Metadata = {
-  title: "Smart Financial Academy — Iteration 6",
+  title: "Smart Financial Academy",
   description:
     "Bilingual M1–M5 + A6–A8 educational pilot within the eight-stage Smart Financial Academy roadmap. Synthetic practice only. Weekly submission packets are local evidence exports.",
 };

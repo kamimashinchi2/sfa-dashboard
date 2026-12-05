@@ -520,15 +520,15 @@ export function explainRiskStatus(status: RiskStatus): string {
 export function explainStopType(stopType: RiskInput["stopType"], locale: "fa" | "en"): string {
   if (stopType === "MENTAL") {
     return locale === "fa"
-      ? "حد ذهنی مجاز نیست. چه قیمتی ایده را باطل می‌کند؟ آن را قبل از ورود روی پلتفرم بگذارید."
-      : "What price proves your idea wrong? Place it on the platform before entry.";
+      ? "حد ذهنی مسدودسازی سخت نیست."
+      : "A mental stop is not a hard block.";
   }
   if (stopType === "NONE") {
     return locale === "fa"
-      ? "بدون حد ضرر ساختاری ورود شبیه‌سازی نمی‌شود."
-      : "No structural stop — simulation entry is blocked.";
+      ? "حد ضرر ساختاری ثبت نشده است. این مسدودسازی سخت است."
+      : "No registered structural stop. This is a hard block.";
   }
   return locale === "fa"
-    ? "حد ساختاری سخت روی پلتفرم الزامی است."
-    : "Hard structural stop on the platform is required.";
+    ? "حد ضرر ساختاری ثبت شده است."
+    : "A structural stop is registered.";
 }

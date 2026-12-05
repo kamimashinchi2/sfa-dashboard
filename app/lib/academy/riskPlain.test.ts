@@ -30,7 +30,9 @@ describe("calculator wording follows the approved rules", () => {
       stopType: "HARD_STRUCTURAL",
       locale: "en",
     });
-    expect(swing[2]).toBe("This style has no numeric reward floor in these rules.");
+    expect(swing[2]).toBe(
+      "SWING has no numeric net R:R floor unless the chapter sets one. It is judged per chapter.",
+    );
     expect(swing[2]).not.toMatch(/1:2/);
   });
 

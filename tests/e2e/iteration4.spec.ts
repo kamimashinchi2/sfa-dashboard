@@ -17,7 +17,7 @@ test.describe("Iteration 4", () => {
     expect(body).not.toMatch(/correctAnswer/);
   });
 
-  test("risk grid PASS + mental HARD_BLOCK record sim runs; submit export", async ({
+  test("risk grid PASS, and a mental stop is not a hard block; submit export", async ({
     page,
   }) => {
     const requests: string[] = [];
@@ -37,7 +37,7 @@ test.describe("Iteration 4", () => {
 
     await dialog.getByLabel(/Mental/i).check();
     await dialog.getByRole("button", { name: /Evaluate|ارزیابی/ }).click();
-    await expect(dialog.getByText("BLOCKED", { exact: true }).first()).toBeVisible();
+    await expect(dialog.getByText("BLOCKED", { exact: true })).toHaveCount(0);
     await dialog.getByRole("button", { name: /Close|بستن|×/ }).first().click({ force: true }).catch(() => {});
     // Escape close
     await page.keyboard.press("Escape");

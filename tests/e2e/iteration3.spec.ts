@@ -19,7 +19,7 @@ test.describe("Iteration 3 P0/P1", () => {
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel(/^None$/i).check();
     await expect(dialog.getByText("BLOCKED", { exact: true })).toBeVisible();
-    await expect(dialog.getByText(/hard structural stop is required/i)).toBeVisible();
+    await expect(dialog.getByText(/No registered structural stop|حد ضرر ساختاری/)).toBeVisible();
     await dialog.getByLabel(/^Mental$/i).check();
     await expect(dialog.getByText("BLOCKED", { exact: true })).toHaveCount(0);
   });

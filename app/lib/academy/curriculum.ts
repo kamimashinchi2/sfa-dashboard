@@ -1,6 +1,6 @@
 import type { Lesson, MissionId, PracticalPlan, StageId, Text } from "./contracts";
 import { PLANS } from "./practicalPlans";
-import { packLessons } from "./v3Lessons";
+import { openingTrackTitle, packLessons } from "./v3Lessons";
 import { v3QuizItemsForWeek } from "./weekQuizSource";
 
 export type QuizItem = {
@@ -78,10 +78,7 @@ export const missions: MissionDef[] = [
   {
     id: "M1",
     stages: [1],
-    title: {
-      fa: "M1 — مبانی قرارداد و جلسه",
-      en: "M1 — Foundations & Contract Cards",
-    },
+    title: openingTrackTitle("L01", "M1"),
     summary: {
       fa: "پایه/نقل، bid/ask، اسپرد، pip/tick/lot، مارجین در برابر ریسک، جلسات، اسپات در برابر فیوچرز.",
       en: "Base/quote, bid/ask, spread, pip/tick/lot, margin vs risk, sessions, spot vs futures.",
@@ -112,10 +109,7 @@ export const missions: MissionDef[] = [
   {
     id: "M3",
     stages: [3],
-    title: {
-      fa: "M3 — ستاپ و ریسک",
-      en: "M3 — Setup & Risk",
-    },
+    title: openingTrackTitle("L03", "M3"),
     summary: {
       fa: "ریپلی، MSS بسته‌شده، جابه‌جایی، FVG/OB، مومنتوم/ریتریس، stop ساختاری و اندازه.",
       en: "Replay, closed MSS, displacement, FVG/OB, momentum/retracement, structural SL and sizing.",
@@ -129,10 +123,7 @@ export const missions: MissionDef[] = [
   {
     id: "M4",
     stages: [4],
-    title: {
-      fa: "M4 — زنجیره کلان",
-      en: "M4 — Macro Transmission",
-    },
+    title: openingTrackTitle("L04", "M4"),
     summary: {
       fa: "تورم Level/Direction/Momentum؛ Actual/Forecast/Previous/Revisions؛ NFP، JOLTS، Claims، Sahm — CONTEXT_ONLY.",
       en: "Inflation Level/Direction/Momentum; Actual/Forecast/Previous/Revisions; NFP, JOLTS, Claims, Sahm — CONTEXT_ONLY.",

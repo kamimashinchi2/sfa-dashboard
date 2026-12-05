@@ -1,10 +1,8 @@
 /**
  * Build stamp from supplied metadata when available.
  * Falls back to "version unavailable" — never invents a version.
- * APP_RELEASE_LABEL is the single release name used across pages.
+ * The release name is rendered only on the admin page.
  */
-
-export const APP_RELEASE_LABEL = "Iteration 6";
 
 export type BuildStamp = {
   label: string;
@@ -31,13 +29,13 @@ export function resolveBuildStamp(env?: {
       label: "version unavailable",
       commit: null,
       builtAt: null,
-      release: APP_RELEASE_LABEL,
+      release: "",
     };
   }
   return {
-    label: [commit, builtAt, APP_RELEASE_LABEL].filter(Boolean).join(" · "),
+    label: [commit, builtAt].filter(Boolean).join(" · "),
     commit,
     builtAt,
-    release: APP_RELEASE_LABEL,
+    release: "",
   };
 }

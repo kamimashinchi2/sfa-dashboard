@@ -1,5 +1,5 @@
 import { RISK_ENGINE_VERSION } from "../contracts";
-import { APP_RELEASE_LABEL, resolveBuildStamp } from "../buildStamp";
+import { resolveBuildStamp } from "../buildStamp";
 import { ASSESSMENT_CRITERIA_VERSION } from "../assessmentVersion";
 import type { JournalV2 } from "../journalV2";
 import type {
@@ -188,7 +188,7 @@ export async function buildPacket(
     build: {
       commit: stamp.commit,
       builtAt: stamp.builtAt,
-      label: stamp.label || APP_RELEASE_LABEL,
+      label: stamp.label || "version unavailable",
     },
     versions: {
       assessmentCriteria: ASSESSMENT_CRITERIA_VERSION,

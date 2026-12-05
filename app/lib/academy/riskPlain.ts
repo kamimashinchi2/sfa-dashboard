@@ -1,4 +1,4 @@
-import type { EffectiveRiskRules } from "./academyRules";
+import { effectiveRiskRules, type EffectiveRiskRules } from "./academyRules";
 import type { StopType } from "./contracts";
 import { rrFloor } from "./paperPlanRules";
 
@@ -24,20 +24,36 @@ export function riskPlainLines(input: {
   style: RiskStyle;
   stopType: StopType;
   locale: "fa" | "en";
+  /** Null means no mission and no level: state the default and name where it applies. */
+  level?: string | null;
 }): string[] {
-  const { rules, issues, style, stopType, locale } = input;
+  const { rules, issues, style, stopType, locale, level } = input;
   const fa = locale === "fa";
   const pct = displayPct(rules.maxRiskPctPerTrade);
   const overRisk = issues.some(
     (issue) => issue.code === "RISK_PCT_HARD_BLOCK" || issue.code === "ACTUAL_RISK_OVER_CAP",
   );
-  const risk = overRisk
-    ? fa
-      ? `ریسک بیش از ${pct}٪ سرمایه است.`
-      : `Risk is above ${pct}% of equity.`
-    : fa
-      ? `ریسک حداکثر ${pct}٪ سرمایه است.`
-      : `Risk is at most ${pct}% of equity.`;
+  const l05Cap = displayPct(effectiveRiskRules("L05").maxRiskPctPerTrade);
+  const defaultScope = fa
+    ? `این سقف پیش‌فرض است و برای هر سطحی است که سقف خودش را تعیین نکرده. L05 تا ${l05Cap}٪ مجاز است.`
+    : `This default cap applies to every level that does not set its own cap. L05 allows up to ${l05Cap}%.`;
+  const named = level ? (fa ? ` این سقف برای ${level} است.` : ` It applies to ${level}.`) : "";
+  const risk =
+    level === null
+      ? overRisk
+        ? fa
+          ? `ریسک بیش از ${pct}٪ سرمایه است. ${defaultScope}`
+          : `Risk is above ${pct}% of equity. ${defaultScope}`
+        : fa
+          ? `سقف ریسک پیش‌فرض ${pct}٪ است. ${defaultScope}`
+          : `The default risk cap is ${pct}%. ${defaultScope}`
+      : overRisk
+        ? fa
+          ? `ریسک بیش از ${pct}٪ سرمایه است.${named}`
+          : `Risk is above ${pct}% of equity.${named}`
+        : fa
+          ? `ریسک حداکثر ${pct}٪ سرمایه است.${named}`
+          : `Risk is at most ${pct}% of equity.${named}`;
 
   const blocksMental = rules.stopBlockMode === "MENTAL_OR_NONE" && rules.mentalStopIsHardBlock;
   const noStop = stopType === "NONE" || issues.some((issue) => issue.code === "NO_STOP");
@@ -69,9 +85,10 @@ export function riskPlainLines(input: {
   const below = issues.some((issue) => issue.code === "NET_RR_BELOW_2");
   let reward: string;
   if (floor == null) {
+    const name = style === "SWING" ? (fa ? "سوئینگ" : "SWING") : fa ? "اسکالپ" : "SCALP";
     reward = fa
-      ? "برای این سبک، این قاعده‌ها کف عددی پاداش ندارند."
-      : "This style has no numeric reward floor in these rules.";
+      ? `${name} کف عددی برای نسبت پاداش خالص ندارد، مگر اینکه فصل یکی تعیین کند. قضاوت با همان فصل است.`
+      : `${name} has no numeric net R:R floor unless the chapter sets one. It is judged per chapter.`;
   } else {
     const ratio = displayRewardRatio(floor);
     reward = below

@@ -4,6 +4,7 @@
  */
 import type { AdvancedId, MissionId, StageId, Text } from "./contracts";
 import { V3_LEVELS } from "./generated/v3Manifest";
+import { openingTrackTitle } from "./v3Lessons";
 
 export type PublicMissionOutline = {
   id: MissionId;
@@ -65,10 +66,7 @@ export const publicMissions: PublicMissionOutline[] = [
   {
     id: "M1",
     stages: [1],
-    title: {
-      fa: "M1 — مکانیک و بودجه ریسک",
-      en: "M1 — Mechanics & Risk Budget",
-    },
+    title: openingTrackTitle("L01", "M1"),
     summary: {
       fa: "pip/tick، قرارداد synthetic، بودجه ۱٪، و برچسب داده آموزشی.",
       en: "pip/tick, synthetic contract, 1% budget, and educational data labels.",
@@ -91,10 +89,7 @@ export const publicMissions: PublicMissionOutline[] = [
   {
     id: "M3",
     stages: [3],
-    title: {
-      fa: "M3 — سواد چارت",
-      en: "M3 — Chart Literacy",
-    },
+    title: openingTrackTitle("L03", "M3"),
     summary: {
       fa: "MSS، جابه‌جایی، FVG/OB، stop ساختاری و اندازه.",
       en: "MSS, displacement, FVG/OB, structural SL and sizing.",
@@ -104,10 +99,7 @@ export const publicMissions: PublicMissionOutline[] = [
   {
     id: "M4",
     stages: [4],
-    title: {
-      fa: "M4 — کلان و انتقال",
-      en: "M4 — Macro & Transmission",
-    },
+    title: openingTrackTitle("L04", "M4"),
     summary: {
       fa: "Fed، بازده، و مسیر انتقال بین‌بازاری (آموزشی).",
       en: "Fed, yields, and intermarket transmission (educational).",
@@ -146,10 +138,7 @@ export const publicAdvanced: PublicAdvancedOutline[] = [
   {
     id: "A7",
     stages: [7],
-    title: {
-      fa: "A7 — drawdown و انضباط",
-      en: "A7 — Drawdown & Discipline",
-    },
+    title: openingTrackTitle("L07", "A7"),
     summary: {
       fa: "مسیر زیان synthetic و سقف‌های انضباطی.",
       en: "Synthetic drawdown paths and discipline caps.",
@@ -159,10 +148,7 @@ export const publicAdvanced: PublicAdvancedOutline[] = [
   {
     id: "A8",
     stages: [8],
-    title: {
-      fa: "A8 — کپستون بین‌دارایی",
-      en: "A8 — Cross-Asset Capstone",
-    },
+    title: openingTrackTitle("L08", "A8"),
     summary: {
       fa: "ترکیب مهارت‌های قبلی در یک دفتر پایانی آموزشی.",
       en: "Combine prior skills into an educational capstone notebook.",

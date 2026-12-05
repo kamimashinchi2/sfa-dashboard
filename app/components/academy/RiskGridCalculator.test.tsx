@@ -33,7 +33,8 @@ describe("risk calculator rules", () => {
   it("reads 1% for week 1 and 2% from L05", async () => {
     expect(await open("M1")).toMatch(/Risk is at most 1% of equity/);
     expect(document.body.textContent).toMatch(/Net reward is at least 1:2/);
-    expect(document.body.textContent).toMatch(/Load unsafe 2% example/);
+    expect(document.body.textContent).toMatch(/Load 1% example/);
+    expect(document.body.textContent).not.toMatch(/unsafe/i);
     act(() => root?.unmount());
     document.body.innerHTML = "";
     expect(await open("M5")).toMatch(/Risk is at most 2% of equity/);
@@ -49,7 +50,8 @@ describe("risk calculator rules", () => {
       select.dispatchEvent(new Event("change", { bubbles: true }));
     });
     const text = document.body.querySelector("[data-testid=risk-plain]")?.textContent ?? "";
-    expect(text).toMatch(/no numeric reward floor/);
+    expect(text).toMatch(/judged per chapter/);
+    expect(text).toMatch(/no numeric net R:R floor/);
     expect(text).not.toMatch(/1:2/);
     expect(text).not.toMatch(/hard structural stop is required/i);
   });

@@ -89,6 +89,19 @@ export function packLessons(
   });
 }
 
+/**
+ * Student-facing track title. manifest.json lists chapters and has no title
+ * field, so this is the first chapter that list names.
+ */
+export function openingTrackTitle(level: string, trackId: string): Text {
+  const code = chapterCodesForLevel(level)[0];
+  const chapter = code
+    ? (V3_CHAPTERS[code as keyof typeof V3_CHAPTERS] as { title?: Text } | undefined)
+    : undefined;
+  const title = chapter?.title ?? { fa: trackId, en: trackId };
+  return { fa: `${trackId} — ${title.fa}`, en: `${trackId} — ${title.en}` };
+}
+
 export function homeworkForTrack(id: string): PackHomework | null {
   const level = levelForTrack(id);
   if (!level) return null;
