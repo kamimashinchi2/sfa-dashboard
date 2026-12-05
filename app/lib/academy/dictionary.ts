@@ -9,14 +9,6 @@ export const ui = {
     fa: "آکادمی هوشمند بازارهای مالی",
     en: "Smart Financial Academy",
   },
-  pilotNotice: {
-    fa: "نسخه آزمایشی آموزشی محلی — داده‌ها شبیه‌سازی‌شده‌اند. هویت امن یا entitlement نیست.",
-    en: "Local educational demo — data are SYNTHETIC. Practice state only; not secure identity or entitlement.",
-  },
-  syntheticBanner: {
-    fa: "شبیه‌سازی‌شده / SYNTHETIC — واقعیت تاریخی نیست",
-    en: "SYNTHETIC / شبیه‌سازی‌شده — not historical fact",
-  },
   stagesPreview: {
     fa: "پیش‌نمایش مراحل (PREVIEW)",
     en: "Stage PREVIEW (browsable)",
