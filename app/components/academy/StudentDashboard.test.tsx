@@ -159,4 +159,64 @@ describe("dashboard after practical submit", () => {
     await renderAs("ADMIN");
     expect(container?.querySelector("[data-testid=report-panel]")?.textContent).toContain("correctAnswer");
   });
+
+  it("shows the rolled Friday for an overdue practical and the upload link only while the window is open", async () => {
+    const renderOverdue = async (windowOpen: boolean) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) => {
+          const target = String(url);
+          if (target.endsWith("/api/mentor/me")) {
+            return jsonResponse({
+              studentId: "S01",
+              displayName: "Learner",
+              email: null,
+              role: "STUDENT",
+              unlockedStage: 2,
+              currentWeek: 3,
+              status: "PRACTICAL_OVERDUE",
+              telegramEnabled: false,
+              telegramLinked: false,
+            });
+          }
+          if (target.endsWith("/api/mentor/legacy-import")) return jsonResponse({ unlocksChanged: false });
+          if (target.endsWith("/api/mentor/assignment")) {
+            return jsonResponse({ status: "PRACTICAL_OVERDUE", assignment });
+          }
+          if (target.includes("/api/mentor/daily-log")) {
+            return jsonResponse({ dueFriday: "2026-12-04", windowOpen, active: true, state: "PRACTICAL_OVERDUE" });
+          }
+          if (target.endsWith("/api/mentor/report")) return jsonResponse({ markdown: "", decisions: [] });
+          if (target.endsWith("/api/mentor/notifications")) return jsonResponse({ notifications: [] });
+          if (target.endsWith("/api/mentor/practicals")) {
+            return jsonResponse({ currentWeek: 3, practicalModel: "DAILY_LOG_V1", submissions: [] });
+          }
+          return jsonResponse({ error: "UNEXPECTED" }, 500);
+        }),
+      );
+      container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+      await act(async () => {
+        root?.render(<StudentDashboard locale="en" />);
+      });
+      await flush();
+      await flush();
+    };
+
+    await renderOverdue(false);
+    const closed = container?.querySelector("[data-testid=next-step]")?.textContent ?? "";
+    expect(closed).toMatch(/Your practical is overdue/);
+    expect(closed).toMatch(/4 Dec 2026/);
+    expect(closed).not.toMatch(/Refresh the dashboard/);
+    expect(container?.querySelector("[data-testid=next-step-link]")).toBeNull();
+    expect(container?.querySelector("[data-testid=assignment-due]")?.textContent).toBe(
+      "Due 4 Dec 2026 Europe/Amsterdam",
+    );
+    act(() => root?.unmount());
+    container?.remove();
+
+    await renderOverdue(true);
+    expect(container?.querySelector("[data-testid=next-step-link]")?.getAttribute("href")).toBe("/progress#upload");
+  });
 });

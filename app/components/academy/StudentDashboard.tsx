@@ -5,7 +5,7 @@ import PracticalUpload from "./PracticalUpload";
 import DailyLogCard from "./DailyLogCard";
 import { SafeMarkdown } from "../../lib/academy/safeMarkdown";
 import { maybeLegacyImport } from "../../lib/academy/legacyImport";
-import { decisionPresentation, formatDualTime, nextStep, noticeLabel, statusLabel } from "../../lib/academy/studentCopy";
+import { decisionPresentation, formatAmsterdamDay, formatDualTime, nextStep, noticeLabel, statusLabel } from "../../lib/academy/studentCopy";
 
 type Text = { fa: string; en: string };
 
@@ -69,6 +69,13 @@ function text(value: Text | undefined, locale: "fa" | "en"): string {
   return locale === "fa" ? value.fa : value.en;
 }
 
+function readDeadline(body: { dueFriday?: unknown; windowOpen?: unknown }): { dueAt: string | null; uploadAllowed: boolean } {
+  return {
+    dueAt: typeof body.dueFriday === "string" && body.dueFriday ? body.dueFriday : null,
+    uploadAllowed: body.windowOpen === true,
+  };
+}
+
 export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
   const [me, setMe] = useState<Me | null>(null);
   const [assignment, setAssignment] = useState<Assignment | null>(null);
@@ -80,6 +87,8 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
   const [legacyNote, setLegacyNote] = useState<string | null>(null);
   const [telegramMsg, setTelegramMsg] = useState<string | null>(null);
   const [loadState, setLoadState] = useState<"loading" | "anon" | "ready" | "error">("loading");
+  const [dueAt, setDueAt] = useState<string | null>(null);
+  const [uploadAllowed, setUploadAllowed] = useState(false);
 
   useEffect(() => {
     let cancel = false;
@@ -105,9 +114,10 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
             : "Local history belongs to a different id and was not imported.",
         );
       }
-      const [asg, report] = await Promise.all([
+      const [asg, report, log] = await Promise.all([
         fetch("/api/mentor/assignment", { credentials: "same-origin", cache: "no-store" }),
         fetch("/api/mentor/report", { credentials: "same-origin", cache: "no-store" }),
+        fetch("/api/mentor/daily-log?week=current", { credentials: "same-origin", cache: "no-store" }),
       ]);
       if (asg.ok) {
         const body = (await asg.json()) as {
@@ -129,6 +139,11 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
           setDecisions(Array.isArray(body.decisions) ? body.decisions : []);
         }
       }
+      if (log.ok && !cancel) {
+        const deadline = readDeadline((await log.json()) as { dueFriday?: unknown; windowOpen?: unknown });
+        setDueAt(deadline.dueAt);
+        setUploadAllowed(deadline.uploadAllowed);
+      }
     };
     void load().catch(() => {
       if (!cancel) setLoadState("error");
@@ -139,15 +154,21 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
   }, [locale]);
 
   const refreshAccount = async () => {
-    const [meRes, asg] = await Promise.all([
+    const [meRes, asg, log] = await Promise.all([
       fetch("/api/mentor/me", { credentials: "same-origin", cache: "no-store" }),
       fetch("/api/mentor/assignment", { credentials: "same-origin", cache: "no-store" }),
+      fetch("/api/mentor/daily-log?week=current", { credentials: "same-origin", cache: "no-store" }),
     ]);
     if (meRes.ok) setMe((await meRes.json()) as Me);
     if (asg.ok) {
       const body = (await asg.json()) as { status?: string; assignment?: Assignment | null };
       setWeekStatus(body.status ?? null);
       setAssignment(body.assignment ?? null);
+    }
+    if (log.ok) {
+      const deadline = readDeadline((await log.json()) as { dueFriday?: unknown; windowOpen?: unknown });
+      setDueAt(deadline.dueAt);
+      setUploadAllowed(deadline.uploadAllowed);
     }
   };
 
@@ -223,7 +244,10 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
     status: weekStatus ?? me?.status ?? null,
     stage: me?.unlockedStage ?? 1,
     locale,
+    dueAt,
+    uploadAllowed,
   });
+  const overdue = weekStatus === "PRACTICAL_OVERDUE" || me?.status === "PRACTICAL_OVERDUE";
 
   return (
     <div className="space-y-6" data-testid="student-dashboard">
@@ -358,7 +382,8 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
           <div className="space-y-3 text-sm text-fog">
             <h3 className="text-paper">{text(assignment.title, locale)}</h3>
             <p className="font-mono text-xs text-teal-bright" data-testid="assignment-due">
-              {locale === "fa" ? "موعد" : "Due"} {when(assignment.dueAtISO)}
+              {locale === "fa" ? "موعد" : "Due"}{" "}
+              {overdue && dueAt ? `${formatAmsterdamDay(dueAt)} Europe/Amsterdam` : when(assignment.dueAtISO)}
             </p>
             <ul className="list-disc space-y-1 ps-5">
               {assignment.coreTasks.map((task, idx) => (
