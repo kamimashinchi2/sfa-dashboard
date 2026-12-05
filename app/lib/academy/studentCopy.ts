@@ -91,13 +91,34 @@ export function decisionPresentation(
   };
 }
 
+/** Calendar day in Europe/Amsterdam. Date-only values are already Amsterdam dates. */
+export function formatAmsterdamDay(value: string): string {
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  const date = dateOnly
+    ? new Date(Date.UTC(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]), 12))
+    : new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Amsterdam",
+      dateStyle: "medium",
+    }).format(date);
+  } catch {
+    return value;
+  }
+}
+
 export function nextStep(input: {
   signedIn: boolean;
   status: string | null;
   stage: number;
   locale: Locale;
+  /** Rolled due date from the daily-log payload (`dueFriday` or a deadline timestamp). */
+  dueAt?: string | null;
+  /** True only while the Friday window (or an admin override) still accepts the upload. */
+  uploadAllowed?: boolean;
 }): NextStep {
-  const { signedIn, status, stage, locale } = input;
+  const { signedIn, status, stage, locale, dueAt, uploadAllowed } = input;
   const fa = locale === "fa";
   if (!signedIn) {
     return {
@@ -139,6 +160,44 @@ export function nextStep(input: {
         : "The deadline is shown in Europe/Amsterdam and in your device time. Up to 12 files, 20 MiB each: PDF, DOCX, TXT, MD, PNG, or JPG. Phone HEIC photos are rejected; export JPEG. Screenshots alone are not enough. Persian filenames are fine. After the files upload, press final submit.",
       href: "/progress#upload",
       cta: fa ? "رفتن به بارگذاری" : "Go to upload",
+    };
+  }
+  if (status === "PRACTICAL_OVERDUE") {
+    const due = dueAt ? formatAmsterdamDay(dueAt) : null;
+    const when = due
+      ? fa
+        ? `${due} (وقت آمستردام)`
+        : `${due} (Europe/Amsterdam)`
+      : fa
+        ? "جمعه بعد (وقت آمستردام)"
+        : "next Friday (Europe/Amsterdam)";
+    return {
+      heading: fa ? "تمرین عملی‌تان عقب افتاده است" : "Your practical is overdue",
+      body: fa
+        ? `جمعه بدون بارگذاری گذشت. موعد به ${when} منتقل شد. کار روزانه را ادامه دهید و تا آن جمعه همان تمرین را بارگذاری کنید.`
+        : `Friday passed without an upload. The deadline moved to ${when}. Keep doing the daily tasks and upload the same practical by then.`,
+      href: uploadAllowed ? "/progress#upload" : null,
+      cta: uploadAllowed ? (fa ? "رفتن به بارگذاری" : "Go to upload") : null,
+    };
+  }
+  if (status === "PRACTICAL_ASSESSED") {
+    return {
+      heading: fa ? "تمرین بررسی شد" : "Your practical was reviewed",
+      body: fa
+        ? "Echo نتیجه را ثبت کرد. نتیجه مثبت درس بعدی را باز می‌کند. نتیجه منفی هفته جبرانی در همین مرحله می‌سازد. نتیجه همین صفحه است."
+        : "Echo recorded a result. A positive result opens the next lesson. A negative result starts a remedial week on the same stage. The result is on this page.",
+      href: "/progress",
+      cta: fa ? "دیدن نتیجه" : "See the result",
+    };
+  }
+  if (status === "NEXT_UNLOCKED") {
+    return {
+      heading: fa ? "درس بعدی باز شد" : "The next lesson is open",
+      body: fa
+        ? "تمرین مثبت درس بعدی را باز کرد. آن را بخوانید و آزمون را کامل بفرستید."
+        : "A positive practical unlocked the next lesson. Read it and submit the full quiz.",
+      href: missionHref(stage),
+      cta: fa ? "رفتن به درس" : "Open the lesson",
     };
   }
   if (status === "AWAITING_SENIOR_MENTOR" || status === "DOSSIER_READY") {

@@ -11,7 +11,8 @@ test.describe("Academy pilot", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       /five-mission|academy/i,
     );
-    await expect(page.getByText(/SYNTHETIC/i).first()).toBeVisible();
+    await expect(page.getByText(/Local educational demo/i)).toHaveCount(0);
+    await expect(page.getByText(/not historical fact/i)).toHaveCount(0);
 
     await page.getByRole("button", { name: /PREVIEW · 3/i }).click();
     await expect(page.getByText(/Stage 3|مرحله 3/i).first()).toBeVisible();

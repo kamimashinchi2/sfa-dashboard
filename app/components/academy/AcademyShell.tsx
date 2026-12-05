@@ -50,11 +50,11 @@ function ShellInner({ children }: { children: ReactNode }) {
     <div className="atmosphere relative flex min-h-dvh flex-1 flex-col overflow-x-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 grid-sheen opacity-70" />
 
-      <div className="relative z-20 border-b border-gold/30 bg-ink/80 px-4 py-2 text-center text-xs text-gold-soft">
-        {t(ui.pilotNotice, locale)}
-        {warning ? ` · ${warning}` : ""}
-        {storageError ? ` · storage: ${storageError}` : ""}
-      </div>
+      {warning || storageError ? (
+        <div className="relative z-20 border-b border-gold/30 bg-ink/80 px-4 py-2 text-center text-xs text-gold-soft">
+          {[warning, storageError ? `storage: ${storageError}` : ""].filter(Boolean).join(" · ")}
+        </div>
+      ) : null}
 
       <header className="relative z-10 border-b border-line bg-ink/50 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-5 sm:px-8">
@@ -129,10 +129,6 @@ function ShellInner({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-
-      <div className="relative z-10 border-b border-line bg-teal/20 px-4 py-2 text-center text-xs font-medium tracking-wide text-teal-bright">
-        {t(ui.syntheticBanner, locale)}
-      </div>
 
       <main className="relative z-10 flex flex-1 flex-col">{children}</main>
 
