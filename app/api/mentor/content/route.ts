@@ -18,8 +18,9 @@ import type { Lesson } from "@/app/lib/academy/contracts";
 /**
  * Authenticated lesson delivery.
  * Python authorize/<stage> runs before any lesson or quiz body is read into the response.
- * A student who is not allowed receives STAGE_LOCKED. An ADMIN role, read from the
- * account record, may read lesson text only. Query params and headers cannot grant that.
+ * A student who is not allowed receives STAGE_LOCKED. An ADMIN on a locked stage may read
+ * lesson text only (no quiz). An ADMIN on an allowed stage follows the normal student path.
+ * Query params and headers cannot grant preview or bypass authorize.
  * Answer keys and rationale stay on the server.
  */
 
@@ -140,10 +141,10 @@ export async function GET(req: Request) {
     typeof authBody === "object" &&
     (authBody as { allowed?: unknown }).allowed === true &&
     (authBody as { stage?: unknown }).stage === stage;
-  if (await bridgeIsAdmin(token)) {
-    return adminPreview(missionId, moduleId);
-  }
   if (!allowed) {
+    if (await bridgeIsAdmin(token)) {
+      return adminPreview(missionId, moduleId);
+    }
     const ent = await resolveEntitlement();
     const unlocked =
       ent.ok ? ent.entitlement.unlockedStage : undefined;

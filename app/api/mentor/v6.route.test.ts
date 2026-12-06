@@ -540,22 +540,26 @@ describe("account API proxy", () => {
     expect(methods.every((method) => method === "GET")).toBe(true);
   });
 
-  it("keeps an already-open week read-only for an admin", async () => {
+  it("serves a full quiz to an admin when authorize allows the stage", async () => {
+    process.env.SFA_QUIZ_ITEM_HMAC_KEY = "h".repeat(48);
     jar.set("__Host-sfa_session", "student-a", {});
-    const methods: string[] = [];
+    const urls: string[] = [];
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
-        methods.push((init?.method ?? "GET").toUpperCase());
+        urls.push(String(url));
         const target = String(url);
         if (target.includes("/api/v1/authorize/6")) {
           return new Response(JSON.stringify({ allowed: true, stage: 6 }), { status: 200 });
         }
-        if (target.includes("/api/v1/me")) {
+        if (target.includes("/api/v1/entitlements")) {
           return new Response(
-            JSON.stringify({ role: "ADMIN", unlockedStage: 8, currentWeek: 8, status: "LESSON_OPEN" }),
+            JSON.stringify({ unlockedStage: 8, currentWeek: 8, status: "LESSON_OPEN" }),
             { status: 200 },
           );
+        }
+        if (target.includes("/api/v1/me")) {
+          throw new Error("bridgeIsAdmin must not run when authorize allows the stage");
         }
         return new Response(JSON.stringify({ error: "UNEXPECTED" }), { status: 500 });
       }),
@@ -563,12 +567,15 @@ describe("account API proxy", () => {
     const res = await contentGET(new Request(`${ORIGIN}/api/mentor/content?moduleId=A6`));
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.preview).toBe(true);
+    expect(body.preview).toBeUndefined();
     expect(body.kind).toBe("advanced");
     expect(body.lessons[0].id).toMatch(/^MCFX-L06-/);
-    expect(body.quiz).toBeUndefined();
-    expect(JSON.stringify(body)).not.toMatch(/"answer"|"correctAnswer"|V3_QUIZ_ANSWER_KEY/);
-    expect(methods.every((method) => method === "GET")).toBe(true);
+    expect(body.quiz).toBeTruthy();
+    expect(body.quiz.length).toBeGreaterThan(0);
+    expect(body.shuffleNonce).toMatch(/^[0-9a-f]{32}$/);
+    expect(body.practicalTask).toBeTruthy();
+    expect(JSON.stringify(body)).not.toMatch(/"answer"|"correctAnswer"|"rationale"|V3_QUIZ_ANSWER_KEY/);
+    expect(urls.some((u) => u.includes("/api/v1/me"))).toBe(false);
   });
 
   it("drops the progress ledger unless /api/v1/me says ADMIN", async () => {
