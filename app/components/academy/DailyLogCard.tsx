@@ -159,9 +159,12 @@ function latestForDate(entries: Entry[], day: string): Entry | null {
 export default function DailyLogCard({
   locale,
   tasks,
+  onSaved,
 }: {
   locale: "fa" | "en";
   tasks: Task[];
+  /** The dashboard's logged-days gate lives elsewhere; tell it a new entry landed. */
+  onSaved?: () => void;
 }) {
   const [view, setView] = useState<LogView | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -253,8 +256,18 @@ export default function DailyLogCard({
     );
   };
 
+  const coreTaskIds = tasks.filter((task) => task.kind === "CORE").map((task) => task.taskId);
+
   const save = async () => {
     setMessage(null);
+    if (coreTaskIds.length > 0 && !taskIds.some((id) => coreTaskIds.includes(id))) {
+      setMessage(
+        locale === "fa"
+          ? "قبل از ذخیره، کار اصلی این هفته را علامت بزنید. بدون آن، گزارش امروز حساب نمی‌شود."
+          : "Tick this week's core task before saving. Without it, today's entry won't count.",
+      );
+      return;
+    }
     if (dayCall === "TRADE" && !tradeStyle) {
       setMessage(locale === "fa" ? "سبک معامله را انتخاب کنید: اسکالپ یا سوئینگ." : "Choose a trade style: Scalp or Swing.");
       return;
@@ -297,6 +310,7 @@ export default function DailyLogCard({
     }
     setMessage(locale === "fa" ? "گزارش امروز ذخیره شد." : "Today's log was saved.");
     await load();
+    onSaved?.();
   };
 
   return (
@@ -353,25 +367,42 @@ export default function DailyLogCard({
               </select>
             </label>
           ) : null}
+          {coreTaskIds.length > 0 ? (
+            <p className="text-xs text-gold-soft" data-testid="core-task-required-note">
+              {locale === "fa"
+                ? "کار اصلی (الزامی) باید علامت بخورد تا گزارش امروز حساب شود."
+                : "The core task (required) must be ticked for today's entry to count."}
+            </p>
+          ) : null}
           <ul className="space-y-1">
-            {tasks.map((task) => (
-              <li key={task.taskId}>
-                <label className="flex gap-2">
-                  <input
-                    type="checkbox"
-                    checked={taskIds.includes(task.taskId)}
-                    onChange={(event) =>
-                      setTaskIds((cur) =>
-                        event.target.checked ? [...cur, task.taskId] : cur.filter((id) => id !== task.taskId),
-                      )
-                    }
-                  />
-                  <span>
-                    {task.taskId}: {line(task.task, locale)}
-                  </span>
-                </label>
-              </li>
-            ))}
+            {tasks.map((task) => {
+              const isCore = task.kind === "CORE";
+              return (
+                <li key={task.taskId}>
+                  <label className="flex gap-2">
+                    <input
+                      type="checkbox"
+                      aria-required={isCore}
+                      data-testid={isCore ? "core-task-checkbox" : undefined}
+                      checked={taskIds.includes(task.taskId)}
+                      onChange={(event) =>
+                        setTaskIds((cur) =>
+                          event.target.checked ? [...cur, task.taskId] : cur.filter((id) => id !== task.taskId),
+                        )
+                      }
+                    />
+                    <span>
+                      {task.taskId}: {line(task.task, locale)}
+                      {isCore ? (
+                        <strong className="ms-1 text-gold-soft">
+                          {locale === "fa" ? "(الزامی)" : "(required)"}
+                        </strong>
+                      ) : null}
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
           </ul>
           <div className="flex flex-wrap gap-2" data-testid="day-call">
             <button type="button" className={`min-h-11 border px-3 ${dayCall === "TRADE" ? "border-gold text-gold-soft" : "border-line text-fog"}`} onClick={() => setDayCall("TRADE")}>

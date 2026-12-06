@@ -470,6 +470,20 @@ def window_open(svc, c, row, now_dt):
     return hit is not None
 
 
+def admin_override_active(c, row, now_dt):
+    """True only for an explicit admin-opened override window, not a plain due-Friday match.
+
+    Mentors use open_practical_window() to let a student submit outside the normal
+    window for a documented reason. That explicit decision also authorizes
+    submitting under the required-days gate; the ordinary Friday window does not.
+    """
+    if model_of(row) != 'DAILY_LOG_V1':
+        return False
+    unix = int(now_dt.timestamp())
+    hit = c.execute('SELECT 1 FROM practical_overrides WHERE student=? AND week=? AND opens_at<=? AND closes_at>=?', (row['student'], row['week'], unix, unix)).fetchone()
+    return hit is not None
+
+
 def require_window(svc, c, row):
     row = roll_if_overdue(svc, c, row)
     if model_of(row) != 'DAILY_LOG_V1':

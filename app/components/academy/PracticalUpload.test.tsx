@@ -52,13 +52,16 @@ describe("current week practical upload", () => {
     ).toBe("week-2");
   });
 
-  async function renderWith(body: unknown) {
+  async function renderWith(
+    body: unknown,
+    props?: { dailyLogGate?: { active: boolean; countedDays: number; requiredDays: number } | null; locale?: "fa" | "en" },
+  ) {
     vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(body)));
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
     await act(async () => {
-      root?.render(<PracticalUpload locale="en" />);
+      root?.render(<PracticalUpload locale={props?.locale ?? "en"} dailyLogGate={props?.dailyLogGate} />);
     });
     await flush();
   }
@@ -107,5 +110,51 @@ describe("current week practical upload", () => {
     const missing = container?.querySelector("[data-testid=practical-score]")?.textContent ?? "";
     expect(missing).toMatch(/not scored \/ نمره‌دهی نشده/);
     expect(missing).not.toMatch(/: 0$/);
+  });
+
+  it("disables Submit practical with a bilingual reason while counted days fall short", async () => {
+    await renderWith(
+      { currentWeek: 2, practicalModel: "DAILY_LOG_V1", submissions: [{ id: "week-2", state: "DRAFT", week: 2, practicalModel: "DAILY_LOG_V1", files: [{ fileId: "f1", name: "work.txt", size: 10, digest: "d" }] }] },
+      { dailyLogGate: { active: true, countedDays: 0, requiredDays: 3 } },
+    );
+    const button = container?.querySelector("[data-testid=upload-submit]") as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    expect(button.textContent).toMatch(/Submit practical/);
+    const note = container?.querySelector("[data-testid=daily-log-gate-message]")?.textContent ?? "";
+    expect(note).toContain("You need 3 counted days before you can submit");
+    expect(note).toContain("Days without a core task don't count");
+    expect(note).toContain("0/3");
+
+    act(() => root?.unmount());
+    container?.remove();
+    await renderWith(
+      { currentWeek: 2, practicalModel: "DAILY_LOG_V1", submissions: [{ id: "week-2", state: "DRAFT", week: 2, practicalModel: "DAILY_LOG_V1", files: [{ fileId: "f1", name: "work.txt", size: 10, digest: "d" }] }] },
+      { dailyLogGate: { active: true, countedDays: 1, requiredDays: 3 }, locale: "fa" },
+    );
+    const faButton = container?.querySelector("[data-testid=upload-submit]") as HTMLButtonElement;
+    expect(faButton.disabled).toBe(true);
+    const faNote = container?.querySelector("[data-testid=daily-log-gate-message]")?.textContent ?? "";
+    expect(faNote).toContain("برای ثبت نهایی به 3 روز شمرده‌شده نیاز دارید");
+    expect(faNote).toContain("روزهای بدون کار اصلی شمرده نمی‌شوند");
+  });
+
+  it("enables Submit practical once the server-counted days reach the requirement", async () => {
+    await renderWith(
+      { currentWeek: 2, practicalModel: "DAILY_LOG_V1", submissions: [{ id: "week-2", state: "DRAFT", week: 2, practicalModel: "DAILY_LOG_V1", files: [{ fileId: "f1", name: "work.txt", size: 10, digest: "d" }] }] },
+      { dailyLogGate: { active: true, countedDays: 3, requiredDays: 3 } },
+    );
+    const button = container?.querySelector("[data-testid=upload-submit]") as HTMLButtonElement;
+    expect(button.disabled).toBe(false);
+    expect(container?.querySelector("[data-testid=daily-log-gate-message]")).toBeNull();
+  });
+
+  it("does not gate a LEGACY week with no daily-log requirement", async () => {
+    await renderWith(
+      { currentWeek: 2, practicalModel: "LEGACY", submissions: [{ id: "week-2", state: "DRAFT", week: 2, practicalModel: "LEGACY", files: [{ fileId: "f1", name: "work.txt", size: 10, digest: "d" }] }] },
+      { dailyLogGate: { active: false, countedDays: 0, requiredDays: 3 } },
+    );
+    const button = container?.querySelector("[data-testid=upload-submit]") as HTMLButtonElement;
+    expect(button.disabled).toBe(false);
+    expect(container?.querySelector("[data-testid=daily-log-gate-message]")).toBeNull();
   });
 });
