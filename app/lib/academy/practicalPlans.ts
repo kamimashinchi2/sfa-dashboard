@@ -112,7 +112,6 @@ practicalPlan: {
 },
   },
   M5: {
-    title: { fa: "M5 — بین‌بازاری", en: "M5 — Intermarket" },
     summary: {
       fa: "CROSS_ASSET_ENGINE (2s10s، TIPS real yields، DXY، VIX، اعتبار)، همبستگی وابسته به رژیم، بدون دوبار شمردن، bias کلان ورود نیست.",
       en: "CROSS_ASSET_ENGINE (2s10s, TIPS real yields, DXY, VIX, credit), regime-dependent correlation, no double counting, macro bias is not an entry.",
