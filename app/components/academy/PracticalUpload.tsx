@@ -105,13 +105,28 @@ function uploadOne(
   });
 }
 
+type DailyLogGate = {
+  active: boolean;
+  countedDays: number;
+  requiredDays: number;
+};
+
+function gateMessage(gate: DailyLogGate, locale: "fa" | "en"): string {
+  return locale === "fa"
+    ? `برای ثبت نهایی به ${gate.requiredDays} روز شمرده‌شده نیاز دارید (اکنون ${gate.countedDays} از ${gate.requiredDays}). روزهای بدون کار اصلی شمرده نمی‌شوند.`
+    : `You need ${gate.requiredDays} counted days before you can submit. Days without a core task don't count. (${gate.countedDays}/${gate.requiredDays})`;
+}
+
 export default function PracticalUpload({
   locale,
   onSubmitted,
+  dailyLogGate,
 }: {
   locale: "fa" | "en";
   /** Week status lives on the dashboard. Tell it the practical was submitted. */
   onSubmitted?: () => void;
+  /** The server-counted daily-log days for this week. Undefined/inactive means no gate (LEGACY weeks). */
+  dailyLogGate?: DailyLogGate | null;
 }) {
   const [submissionId, setSubmissionId] = useState<string | null>(null);
   const [state, setState] = useState<string | null>(null);
@@ -289,6 +304,7 @@ export default function PracticalUpload({
   };
 
   const locked = state === "QUEUED" || state === "DELIVERED";
+  const daysShort = Boolean(dailyLogGate?.active && dailyLogGate.countedDays < dailyLogGate.requiredDays);
 
   return (
     <section className="space-y-3 border border-line bg-ink/40 p-4" data-testid="practical-upload" id="upload">
@@ -369,7 +385,7 @@ export default function PracticalUpload({
         type="button"
         className="min-h-11 bg-gold px-4 text-sm font-semibold text-ink disabled:opacity-40"
         data-testid="upload-submit"
-        disabled={locked || busy || remote.length === 0}
+        disabled={locked || busy || remote.length === 0 || daysShort}
         onClick={() => void submit()}
       >
         {locked
@@ -380,6 +396,11 @@ export default function PracticalUpload({
             ? "ثبت نهایی تمرین"
             : "Submit practical"}
       </button>
+      {!locked && daysShort && dailyLogGate ? (
+        <p className="text-xs text-gold-soft" role="status" data-testid="daily-log-gate-message">
+          {gateMessage(dailyLogGate, locale)}
+        </p>
+      ) : null}
       {message ? (
         <p className="text-xs text-gold-soft" role="status">
           {message}

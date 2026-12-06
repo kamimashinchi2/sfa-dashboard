@@ -37,6 +37,10 @@ function setSelect(element: HTMLSelectElement, value: string) {
   element.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
+function toggleCheckbox(element: HTMLInputElement, checked: boolean) {
+  if (element.checked !== checked) element.click();
+}
+
 function setValue(element: HTMLInputElement | HTMLTextAreaElement, value: string) {
   const proto = element instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
@@ -84,6 +88,9 @@ describe("daily log card", () => {
     expect(container.querySelector("[data-testid=conditional-plan]")).toBeTruthy();
     expect(container.querySelector("[data-testid=paper-plan]")).toBeNull();
 
+    await act(async () => {
+      toggleCheckbox(container?.querySelector("[data-testid=core-task-checkbox]") as HTMLInputElement, true);
+    });
     await act(async () => {
       container?.querySelectorAll("[data-testid=day-call] button")[0]?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
@@ -196,6 +203,7 @@ describe("daily log card", () => {
 
     await act(async () => {
       setSelect(select, "2026-11-24");
+      toggleCheckbox(container?.querySelector("[data-testid=core-task-checkbox]") as HTMLInputElement, true);
       container?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
     });
     await flush();
@@ -273,6 +281,65 @@ describe("daily log card", () => {
     });
     const cleared = [...container.querySelectorAll("textarea")].map((node) => (node as HTMLTextAreaElement).value);
     expect(cleared.every((value) => value === "")).toBe(true);
+  });
+
+  it("marks the core task required and blocks saving without it, in EN and FA", async () => {
+    const posts: unknown[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          posts.push(JSON.parse(String(init.body)));
+          return jsonResponse({ entryId: "de_1" });
+        }
+        return jsonResponse(view);
+      }),
+    );
+
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(<DailyLogCard locale="en" tasks={tasks} />);
+    });
+    await flush();
+
+    const checkbox = container.querySelector("[data-testid=core-task-checkbox]") as HTMLInputElement;
+    expect(checkbox.getAttribute("aria-required")).toBe("true");
+    expect(container.textContent).toContain("(required)");
+
+    await act(async () => {
+      container?.querySelector("[data-testid=grounding-refs]") &&
+        setValue(container.querySelector("[data-testid=grounding-refs]") as HTMLTextAreaElement, "EURUSD bid 1.0850 at 10:15 Amsterdam");
+      container?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+    await flush();
+    expect(posts).toHaveLength(0);
+    expect(container.textContent).toContain("Tick this week's core task before saving. Without it, today's entry won't count.");
+
+    act(() => root?.unmount());
+    container.remove();
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    await act(async () => {
+      root?.render(<DailyLogCard locale="fa" tasks={tasks} />);
+    });
+    await flush();
+    await act(async () => {
+      container?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+    await flush();
+    expect(posts).toHaveLength(0);
+    expect(container.textContent).toContain("قبل از ذخیره، کار اصلی این هفته را علامت بزنید");
+
+    await act(async () => {
+      toggleCheckbox(container?.querySelector("[data-testid=core-task-checkbox]") as HTMLInputElement, true);
+      setValue(container?.querySelector("[data-testid=grounding-refs]") as HTMLTextAreaElement, "EURUSD bid 1.0850 at 10:15 Amsterdam");
+      container?.querySelector("form")?.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+    await flush();
+    expect(posts).toHaveLength(1);
   });
 
   it("shows a bilingual reason when a day does not count", async () => {

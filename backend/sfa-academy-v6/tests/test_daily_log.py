@@ -173,6 +173,9 @@ def test_packet_is_server_built_and_hides_answer_keys(svc, account):
     blob=json.dumps(view)
     for banned in ('correctAnswer','echoNotes','answerKey','ECHO_ACADEMY_API_KEY','contentDigest','academyRules','approval','Kamyar','minNetRRByStyle','stopMoveReasons'):
         assert banned not in blob
+    for day in (at(2026,11,25,9), at(2026,11,26,9)):
+        svc.clock=lambda day=day: day
+        svc.create_daily_entry(s, body)
     svc.clock=lambda: at(2026,11,27,18)
     sid=svc.draft(s)
     svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Friday document.'), filename='work.txt'))
@@ -218,6 +221,7 @@ def test_routine_gate_pass_fail_and_mismatch(svc, account):
     svc.clock=lambda: at(2026,11,25,9)
     second=svc.create_daily_entry(s, _entry())
     svc.clock=lambda: at(2026,11,27,16)
+    _bypass_days_gate(svc, s)
     sid=svc.draft(s)
     svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Friday note.'), filename='work.txt'))
     svc.submit_practical(s, sid)
@@ -240,6 +244,7 @@ def test_hard_block_and_failed_gate_are_both_recorded(svc, account):
     s,_=account
     _arm(svc, s, at(2026,11,27,12), stage=1)
     made=svc.create_daily_entry(s, _entry())
+    _bypass_days_gate(svc, s)
     sid=svc.draft(s)
     svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Friday note.'), filename='work.txt'))
     svc.submit_practical(s, sid)
@@ -260,6 +265,7 @@ def test_previous_week_entries_are_not_counted(svc, account):
                   (s['student'], int(at(2026,12,1,10).timestamp()), '2026-12-04', '2026-12-01', json.dumps(_assign(1))))
         c.execute('UPDATE students SET current_week=2 WHERE student=?', (s['student'],))
     svc.clock=lambda: at(2026,12,4,12)
+    _bypass_days_gate(svc, s)
     sid=svc.draft(s)
     svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Fresh week.'), filename='work.txt'))
     svc.submit_practical(s, sid)
@@ -396,8 +402,14 @@ def test_a8_missing_plan_cannot_approve(svc, account):
     with pytest.raises(Invalid, match='PLAN_MISSING_REMEDIAL_ONLY'):
         svc.decision(d, rid, svc.claim(rid)['leaseToken'], None, False, None, True)
 
-def _submit_friday(svc, student):
+def _bypass_days_gate(svc, student):
+    """An explicit admin override also authorizes submitting under the required-days gate."""
+    svc.open_practical_window(student['student'], 'Mentor-approved exception for a test scenario.')
+
+def _submit_friday(svc, student, bypass_days_gate=False):
     svc.clock=lambda: at(2026,11,27,16)
+    if bypass_days_gate:
+        _bypass_days_gate(svc, student)
     sid=svc.draft(student)
     svc.upload(student, sid, FileStorage(stream=io.BytesIO(b'Friday note.'), filename='work.txt'))
     svc.submit_practical(student, sid)
@@ -412,7 +424,7 @@ def test_only_trade_days_count_and_a_conditional_plan_does_not(svc, account):
     assert made['fields']['paperPlan'] is None and made['fields']['conditionalPlan']['condition'].startswith('WAIT')
     svc.clock=lambda: at(2026,11,25,9)
     svc.create_daily_entry(s, _trade())
-    sid=_submit_friday(svc, s)
+    sid=_submit_friday(svc, s, bypass_days_gate=True)
     packet=next(i for i in svc.queue() if i['requestId']=='practical:'+sid)['dailyLog']
     assert packet['tradeDays']==1 and packet['noTradeDays']==1 and packet['tradesOnNoTradeDays']==0
     assert packet['tradeOnNoTradeDay']==[]
@@ -426,7 +438,7 @@ def test_conditional_plan_on_a_no_trade_week_does_not_block_no_plan(svc, account
     _arm(svc, s, at(2026,11,24,9), stage=1)
     body=_entry(); body['conditionalPlan']=_conditional()
     svc.create_daily_entry(s, body)
-    sid=_submit_friday(svc, s)
+    sid=_submit_friday(svc, s, bypass_days_gate=True)
     packet=next(i for i in svc.queue() if i['requestId']=='practical:'+sid)['dailyLog']
     assert packet['tradeDays']==0 and packet['tradeOnNoTradeDay']==[] and packet['noTradeDays']==1
     rid='practical:'+sid
@@ -441,7 +453,7 @@ def test_same_date_trade_and_no_trade_is_the_only_flag(svc, account):
     _arm(svc, s, at(2026,11,24,9), stage=1)
     svc.create_daily_entry(s, _trade())
     svc.create_daily_entry(s, _entry())
-    sid=_submit_friday(svc, s)
+    sid=_submit_friday(svc, s, bypass_days_gate=True)
     packet=next(i for i in svc.queue() if i['requestId']=='practical:'+sid)['dailyLog']
     assert packet['tradeDays']==1 and packet['noTradeDays']==0 and packet['tradesOnNoTradeDays']==1
     assert packet['tradeOnNoTradeDay']==['2026-11-24']
@@ -538,6 +550,67 @@ def test_week_average_uses_changing_equity_and_accepts_structural_hard(svc, acco
     assert stored['finalHardBlock'] is False and stored['verdict']=='APPROVED'
     kinds=[e['kind'] for e in svc.db.rows('SELECT kind FROM events WHERE student=?', (s['student'],))]
     assert 'FINAL_PLAN_RISK_EVIDENCE' in kinds and 'NO_PLAN' not in kinds
+
+def test_submit_rejects_below_the_required_counted_days(svc, account):
+    s,_=account
+    _arm(svc, s, at(2026,11,24,9), stage=1)
+    svc.create_daily_entry(s, _entry())
+    svc.clock=lambda: at(2026,11,25,9)
+    svc.create_daily_entry(s, _entry())
+    svc.clock=lambda: at(2026,11,27,16)
+    sid=svc.draft(s)
+    svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Friday note.'), filename='work.txt'))
+    assert svc.daily_log_view(s)['countedDays']==2
+    with pytest.raises(Invalid, match='DAILY_LOG_DAYS_REQUIRED') as exc:
+        svc.submit_practical(s, sid)
+    assert exc.value.extra['error']=='DAILY_LOG_DAYS_REQUIRED'
+    assert exc.value.extra['countedDays']==2 and exc.value.extra['requiredDays']==3
+    assert exc.value.extra['en']=="You need 3 counted days before you can submit. Days without a core task do not count. (2/3)"
+    assert exc.value.extra['fa'].startswith('برای ثبت نهایی به 3 روز شمرده‌شده نیاز دارید')
+    # Still a draft: the student can add a day and submit normally, no remedial redo forced.
+    stored=svc.db.rows("SELECT state FROM submissions WHERE id=?", (sid,))[0]
+    assert stored['state']=='DRAFT'
+    assert svc.entitlements(s['student'])['status']=='ASSIGNMENT_ISSUED'
+
+def test_submit_rejects_zero_counted_days_a_direct_api_call_cannot_bypass(svc, account):
+    s,_=account
+    _arm(svc, s, at(2026,11,27,16), stage=1)
+    sid=svc.draft(s)
+    svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Friday note.'), filename='work.txt'))
+    with pytest.raises(Invalid, match='DAILY_LOG_DAYS_REQUIRED') as exc:
+        svc.submit(s)
+    assert exc.value.extra['countedDays']==0 and exc.value.extra['requiredDays']==3
+
+def test_submit_accepts_exactly_the_required_counted_days(svc, account):
+    s,_=account
+    _arm(svc, s, at(2026,11,24,9), stage=1)
+    for day in (24, 25, 26):
+        svc.clock=lambda day=day: at(2026,11,day,9)
+        svc.create_daily_entry(s, _entry())
+    svc.clock=lambda: at(2026,11,27,16)
+    assert svc.daily_log_view(s)['countedDays']==3
+    sid=svc.draft(s)
+    svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Friday note.'), filename='work.txt'))
+    assert svc.submit_practical(s, sid)==sid
+    assert svc.entitlements(s['student'])['status']=='PRACTICAL_SUBMITTED'
+
+def test_submit_gate_does_not_apply_to_legacy_weeks(svc, account):
+    s,_=account
+    _open(svc, s, 1)
+    sid=practical(svc, s)
+    assert sid
+
+def test_admin_override_lets_submission_bypass_the_days_gate(svc, account):
+    s,_=account
+    _arm(svc, s, at(2026,11,24,9), stage=1)
+    svc.create_daily_entry(s, _entry())
+    svc.clock=lambda: at(2026,11,27,16)
+    with pytest.raises(Invalid, match='DAILY_LOG_DAYS_REQUIRED'):
+        svc.submit(s)
+    _bypass_days_gate(svc, s)
+    sid=svc.draft(s)
+    svc.upload(s, sid, FileStorage(stream=io.BytesIO(b'Friday note.'), filename='work.txt'))
+    assert svc.submit_practical(s, sid)==sid
 
 def test_legacy_week_is_unchanged(svc, account):
     s,_=account
@@ -838,7 +911,7 @@ def test_after_due_and_after_submission_are_named(svc, account):
                   ('de_late', s['student'], 1, 1, '2026-11-30', 1, 1, '{}', 'd', 1, 1, None))
     late = next(e for e in svc.daily_log_view(s)['entries'] if e['entryId'] == 'de_late')
     assert late['countReason'] == 'AFTER_DUE'
-    sid = _submit_friday(svc, s)
+    sid = _submit_friday(svc, s, bypass_days_gate=True)
     submitted = svc.db.rows('SELECT submitted_at FROM submissions WHERE id=?', (sid,))[0]['submitted_at']
     with svc.db.tx() as c:
         c.execute('''INSERT INTO daily_entries(id,student,week,stage,local_date,created,updated,body,digest,revision,eligible,ineligible_reason)
@@ -855,7 +928,7 @@ def test_normal_days_can_hold_two_entries_and_still_count_once(svc, account):
     with pytest.raises(Invalid, match='DAILY_ENTRY_LIMIT'):
         svc.create_daily_entry(s, _entry())
     assert len(svc.db.rows('SELECT id FROM daily_entries WHERE student=?', (s['student'],))) == 3
-    sid = _submit_friday(svc, s)
+    sid = _submit_friday(svc, s, bypass_days_gate=True)
     packet = next(i['dailyLog'] for i in svc.queue() if i['requestId'] == 'practical:' + sid)
     assert len(packet['entries']) == 3
     assert packet['countedDays'] == 1
@@ -867,9 +940,12 @@ def test_test_date_resave_revises_and_the_packet_has_one_row(svc, account):
     with svc.db.tx() as c:
         c.execute("UPDATE weeks SET state='ASSIGNMENT_ISSUED', assignment=? WHERE student=? AND week=1",
                   (json.dumps(_assign(1)), s['student']))
-    day = svc.daily_log_view(s)['allowedDates'][0]
+    allowed = svc.daily_log_view(s)['allowedDates']
+    day = allowed[0]
     first = svc.create_daily_entry(s, {**_entry(), 'testLocalDate': day})
     assert first['revisionCount'] == 1 and first['localDate'] == day
+    svc.create_daily_entry(s, {**_entry(), 'testLocalDate': allowed[1]})
+    svc.create_daily_entry(s, {**_entry(), 'testLocalDate': allowed[2]})
     svc.clock = lambda: at(2026, 11, 26, 15)
     second = svc.create_daily_entry(s, {**_entry(), 'testLocalDate': day, 'observations': 'Updated reading at 11:00 on the broker screen.'})
     assert second['entryId'] == first['entryId'] and second['revisionCount'] == 2

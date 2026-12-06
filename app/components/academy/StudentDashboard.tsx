@@ -69,10 +69,26 @@ function text(value: Text | undefined, locale: "fa" | "en"): string {
   return locale === "fa" ? value.fa : value.en;
 }
 
-function readDeadline(body: { dueFriday?: unknown; windowOpen?: unknown }): { dueAt: string | null; uploadAllowed: boolean } {
+type DailyLogView = {
+  dueFriday?: unknown;
+  windowOpen?: unknown;
+  active?: unknown;
+  countedDays?: unknown;
+  requiredDays?: unknown;
+};
+
+function readDeadline(body: DailyLogView): { dueAt: string | null; uploadAllowed: boolean } {
   return {
     dueAt: typeof body.dueFriday === "string" && body.dueFriday ? body.dueFriday : null,
     uploadAllowed: body.windowOpen === true,
+  };
+}
+
+function readDailyLogGate(body: DailyLogView): { active: boolean; countedDays: number; requiredDays: number } {
+  return {
+    active: body.active === true,
+    countedDays: typeof body.countedDays === "number" ? body.countedDays : 0,
+    requiredDays: typeof body.requiredDays === "number" ? body.requiredDays : 0,
   };
 }
 
@@ -89,6 +105,7 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
   const [loadState, setLoadState] = useState<"loading" | "anon" | "ready" | "error">("loading");
   const [dueAt, setDueAt] = useState<string | null>(null);
   const [uploadAllowed, setUploadAllowed] = useState(false);
+  const [dailyLogGate, setDailyLogGate] = useState<{ active: boolean; countedDays: number; requiredDays: number } | null>(null);
 
   useEffect(() => {
     let cancel = false;
@@ -141,9 +158,11 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
         }
       }
       if (log.ok && !cancel) {
-        const deadline = readDeadline((await log.json()) as { dueFriday?: unknown; windowOpen?: unknown });
+        const body = (await log.json()) as DailyLogView;
+        const deadline = readDeadline(body);
         setDueAt(deadline.dueAt);
         setUploadAllowed(deadline.uploadAllowed);
+        setDailyLogGate(readDailyLogGate(body));
       }
     };
     void load().catch(() => {
@@ -167,9 +186,11 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
       setAssignment(body.assignment ?? null);
     }
     if (log.ok) {
-      const deadline = readDeadline((await log.json()) as { dueFriday?: unknown; windowOpen?: unknown });
+      const body = (await log.json()) as DailyLogView;
+      const deadline = readDeadline(body);
       setDueAt(deadline.dueAt);
       setUploadAllowed(deadline.uploadAllowed);
+      setDailyLogGate(readDailyLogGate(body));
     }
   };
 
@@ -443,12 +464,14 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
         ) : null}
       </section>
 
-      {assignment?.dailyTasks ? <DailyLogCard locale={locale} tasks={assignment.dailyTasks} /> : null}
+      {assignment?.dailyTasks ? (
+        <DailyLogCard locale={locale} tasks={assignment.dailyTasks} onSaved={() => void refreshAccount()} />
+      ) : null}
       {me &&
       ["ASSIGNMENT_ISSUED", "REMEDIAL_ISSUED", "PRACTICAL_OVERDUE", "PRACTICAL_SUBMITTED"].some(
         (status) => status === weekStatus || status === me.status,
       ) ? (
-        <PracticalUpload locale={locale} onSubmitted={notePracticalSubmitted} />
+        <PracticalUpload locale={locale} onSubmitted={notePracticalSubmitted} dailyLogGate={dailyLogGate} />
       ) : me ? (
         <p className="text-sm text-fog" data-testid="practical-closed">
           {locale === "fa"

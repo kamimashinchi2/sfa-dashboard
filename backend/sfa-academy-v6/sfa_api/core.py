@@ -3,7 +3,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from .contracts import Invalid, canonical, identity, require, validate_quiz, validate_decision
-from .daily import AMSTERDAM, require_window, roll_if_overdue, stamp_issue
+from .daily import AMSTERDAM, require_window, roll_if_overdue, stamp_issue, model_of, counted_days, _count_context, admin_override_active
 from .plan_policy import plan_policy
 from .security import token_hash
 from .db import DB
@@ -92,6 +92,19 @@ class CoreService:
         with self.db.tx() as c:
             w=self._week(c,student['student']); require(w['state'] in ('ASSIGNMENT_ISSUED','REMEDIAL_ISSUED','PRACTICAL_OVERDUE'),'Practical not open')
             w=require_window(self,c,w)
+            now_dt=self.local_now()
+            if model_of(w)=='DAILY_LOG_V1' and not admin_override_active(c,w,now_dt):
+                entries,kw,_assignment,_now_dt=_count_context(self,c,w)
+                days=counted_days(entries,**kw)
+                required=self.config.daily_log_min_days
+                if len(days)<required:
+                    # Student-safe, bilingual 4xx so a direct API call cannot bypass the UI gate.
+                    raise Invalid(
+                        'DAILY_LOG_DAYS_REQUIRED', error='DAILY_LOG_DAYS_REQUIRED',
+                        en=f'You need {required} counted days before you can submit. Days without a core task do not count. ({len(days)}/{required})',
+                        fa=f'برای ثبت نهایی به {required} روز شمرده‌شده نیاز دارید. روزهای بدون کار اصلی شمرده نمی‌شوند. ({len(days)}/{required})',
+                        countedDays=len(days), requiredDays=required,
+                    )
             r=c.execute("SELECT * FROM submissions WHERE student=? AND state='DRAFT' AND week=?",(student['student'],w['week'])).fetchone()
             require(r is not None,'DRAFT_REQUIRED')
             files=c.execute('SELECT * FROM files WHERE submission=?',(r['id'],)).fetchall()
