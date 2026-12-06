@@ -21,10 +21,7 @@ export const advancedModules: AdvancedModuleDef[] = [
   {
     id: "A6",
     stages: [6],
-    title: {
-      fa: "A6 — آزمایشگاه پژوهش",
-      en: "A6 — Research Lab",
-    },
+    title: openingTrackTitle("L06", "A6"),
     summary: {
       fa: "پیش‌ثبت ابطال‌پذیر، انضباط نشت/OOS، ارزیابی ناخالص در برابر خالص.",
       en: "Falsifiable preregistration, leakage/OOS discipline, gross vs net evaluation.",

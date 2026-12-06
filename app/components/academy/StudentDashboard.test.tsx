@@ -113,8 +113,17 @@ describe("dashboard after practical submit", () => {
     expect(container?.querySelector("[data-testid=week-status]")?.textContent).toMatch(/Practical submitted/i);
   });
 
-  it("shows the raw report only to an admin", async () => {
-    const report = "# Report\n```json\n{\"score\":1,\"correctAnswer\":0}\n```";
+  it("shows the raw report only to an admin, and keeps it collapsed", async () => {
+    const report = [
+      "# Cumulative Progress Report — S10001",
+      "## 2026-01-01T00:00:00+01:00 Europe/Amsterdam — ACCOUNT_CREATED",
+      "```json",
+      '{"dataNoticeVersion":"1"}',
+      "```",
+      "## 2026-01-02T00:00:00+01:00 Europe/Amsterdam — LEGACY_UNVERIFIED",
+      "## 2026-01-03T00:00:00+01:00 Europe/Amsterdam — QUIZ_ASSESSMENT_REQUEST",
+      '{"assessmentStatus":"RECOMPUTED","attemptId":"abc"}',
+    ].join("\n");
     const renderAs = async (role: "STUDENT" | "ADMIN") => {
       vi.stubGlobal(
         "fetch",
@@ -152,12 +161,16 @@ describe("dashboard after practical submit", () => {
 
     await renderAs("STUDENT");
     expect(container?.querySelector("[data-testid=report-panel]")).toBeNull();
-    expect(container?.textContent).not.toContain("correctAnswer");
+    expect(container?.textContent).not.toMatch(/ACCOUNT_CREATED|LEGACY_UNVERIFIED|QUIZ_ASSESSMENT_REQUEST|dataNoticeVersion|attemptId|assessmentStatus/);
     act(() => root?.unmount());
     container?.remove();
 
     await renderAs("ADMIN");
-    expect(container?.querySelector("[data-testid=report-panel]")?.textContent).toContain("correctAnswer");
+    const panel = container?.querySelector("[data-testid=report-panel]") as HTMLDetailsElement | null;
+    expect(panel?.tagName).toBe("DETAILS");
+    expect(panel?.open).toBe(false);
+    expect(panel?.textContent).toContain("ACCOUNT_CREATED");
+    expect(panel?.textContent).toContain("attemptId");
   });
 
   it("shows the rolled Friday for an overdue practical and the upload link only while the window is open", async () => {

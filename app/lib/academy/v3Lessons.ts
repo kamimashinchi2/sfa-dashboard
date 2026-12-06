@@ -90,15 +90,21 @@ export function packLessons(
 }
 
 /**
- * Student-facing track title. manifest.json lists chapters and has no title
- * field, so this is the first chapter that list names.
+ * First chapter the manifest lists for a level. manifest.json has no title field.
+ * Returns null when that chapter is missing.
  */
-export function openingTrackTitle(level: string, trackId: string): Text {
+export function openingChapterTitle(level: string): Text | null {
   const code = chapterCodesForLevel(level)[0];
   const chapter = code
     ? (V3_CHAPTERS[code as keyof typeof V3_CHAPTERS] as { title?: Text } | undefined)
     : undefined;
-  const title = chapter?.title ?? { fa: trackId, en: trackId };
+  if (!chapter?.title) return null;
+  return { fa: chapter.title.fa, en: chapter.title.en };
+}
+
+/** Student-facing track title: the track id plus that opening chapter. */
+export function openingTrackTitle(level: string, trackId: string): Text {
+  const title = openingChapterTitle(level) ?? { fa: trackId, en: trackId };
   return { fa: `${trackId} — ${title.fa}`, en: `${trackId} — ${title.en}` };
 }
 

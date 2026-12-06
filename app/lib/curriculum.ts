@@ -235,7 +235,7 @@ export const stages: Stage[] = [
   },
   {
     id: 7,
-    title: "Risk Discipline & Simulation Math",
+    title: "Probability Modeling, Expectancy, and Heavy-Tailed Distributions",
     overview:
       "Capital protection is non-negotiable. Fixed fractional risk, mandatory stops, and exact lot math for FX and gold — then simulate before you live-size.",
     principles: [
@@ -273,7 +273,7 @@ export const stages: Stage[] = [
   },
   {
     id: 8,
-    title: "Capstone Macro Notebook",
+    title: "Data Preparation and Feature Engineering for AI",
     overview:
       "Synthesize the curriculum into one living artifact: bias, structure, risk math, and measured review ready for mentor critique.",
     principles: [

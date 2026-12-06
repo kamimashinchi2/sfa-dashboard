@@ -4,7 +4,7 @@
  */
 import type { AdvancedId, MissionId, StageId, Text } from "./contracts";
 import { V3_LEVELS } from "./generated/v3Manifest";
-import { openingTrackTitle } from "./v3Lessons";
+import { openingChapterTitle, openingTrackTitle } from "./v3Lessons";
 
 export type PublicMissionOutline = {
   id: MissionId;
@@ -52,14 +52,8 @@ export const publicStageTitles: Record<StageId, Text> = {
     fa: "آزمون کمی و پژوهش",
     en: "Quantitative Testing & Research",
   },
-  7: {
-    fa: "انضباط ریسک و ریاضی شبیه‌سازی",
-    en: "Risk Discipline & Simulation Math",
-  },
-  8: {
-    fa: "دفتر کلان پایانی",
-    en: "Capstone Macro Notebook",
-  },
+  7: openingChapterTitle("L07") ?? { fa: "L07", en: "L07" },
+  8: openingChapterTitle("L08") ?? { fa: "L08", en: "L08" },
 };
 
 export const publicMissions: PublicMissionOutline[] = [
@@ -76,10 +70,7 @@ export const publicMissions: PublicMissionOutline[] = [
   {
     id: "M2",
     stages: [2],
-    title: {
-      fa: "M2 — نقدینگی و انواع سفارش",
-      en: "M2 — Liquidity & Order Types",
-    },
+    title: openingTrackTitle("L02", "M2"),
     summary: {
       fa: "مکان‌ها، Limit/Stop، PDH/PDL، سوئیپ در برابر تأیید.",
       en: "Venues, Limit/Stop, PDH/PDL, sweep vs confirmation.",
@@ -109,10 +100,7 @@ export const publicMissions: PublicMissionOutline[] = [
   {
     id: "M5",
     stages: [5],
-    title: {
-      fa: "M5 — بین‌بازاری",
-      en: "M5 — Intermarket",
-    },
+    title: openingTrackTitle("L05", "M5"),
     summary: {
       fa: "فرضیه، ابطال، عادت‌های تمرین بدون سیگنال زنده.",
       en: "Hypothesis, falsification, practice habits without live signals.",
@@ -125,10 +113,7 @@ export const publicAdvanced: PublicAdvancedOutline[] = [
   {
     id: "A6",
     stages: [6],
-    title: {
-      fa: "A6 — آزمایشگاه پژوهش",
-      en: "A6 — Research Lab",
-    },
+    title: openingTrackTitle("L06", "A6"),
     summary: {
       fa: "فرضیه، پنجره زمانی، و آزمون کمی synthetic.",
       en: "Hypothesis, windows, and synthetic quantitative tests.",

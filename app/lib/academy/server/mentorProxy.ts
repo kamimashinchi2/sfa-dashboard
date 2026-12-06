@@ -96,6 +96,26 @@ function isAdmin(slug: string[]): boolean {
   return slug[0] === "admin";
 }
 
+/** Role is the account row from /api/v1/me. A failed read is not an admin. */
+async function sessionIsAdmin(token: string): Promise<boolean> {
+  const me = await proxyToBridge({
+    method: "GET",
+    flaskPath: "/api/v1/me",
+    bearerToken: token,
+  });
+  if (!me.ok || me.result.status !== 200 || !me.result.body || typeof me.result.body !== "object") {
+    return false;
+  }
+  return (me.result.body as { role?: unknown }).role === "ADMIN";
+}
+
+function withoutReportLedger(body: unknown): unknown {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return body;
+  const record = { ...(body as Record<string, unknown>) };
+  delete record.markdown;
+  return record;
+}
+
 function isMultipart(slug: string[], method: string): boolean {
   return method === "POST" && slug.length === 3 && slug[0] === "practicals" && slug[2] === "files";
 }
@@ -202,7 +222,19 @@ export async function proxyMentor(
   });
   if (!proxied.ok) return errorResponse(proxied.code, proxied.status, proxied.message);
 
-  return presentUpstream(proxied.result.status, proxied.result.body, {
+  let upstreamBody = proxied.result.body;
+  if (
+    key === "report" &&
+    method === "GET" &&
+    token &&
+    proxied.result.status >= 200 &&
+    proxied.result.status < 300
+  ) {
+    const admin = await sessionIsAdmin(token);
+    if (!admin) upstreamBody = withoutReportLedger(upstreamBody);
+  }
+
+  return presentUpstream(proxied.result.status, upstreamBody, {
     captureSession: CAPTURE_SESSION.has(key),
     keepEchoNotes: isAdmin(slug),
     clampEntitlements: key === "entitlements",

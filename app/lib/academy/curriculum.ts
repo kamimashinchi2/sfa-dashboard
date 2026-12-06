@@ -1,6 +1,6 @@
 import type { Lesson, MissionId, PracticalPlan, StageId, Text } from "./contracts";
 import { PLANS } from "./practicalPlans";
-import { openingTrackTitle, packLessons } from "./v3Lessons";
+import { openingChapterTitle, openingTrackTitle, packLessons } from "./v3Lessons";
 import { v3QuizItemsForWeek } from "./weekQuizSource";
 
 export type QuizItem = {
@@ -64,14 +64,8 @@ export const stageTitles: Record<StageId, Text> = {
     fa: "آزمون کمی و پژوهش",
     en: "Quantitative Testing & Research",
   },
-  7: {
-    fa: "انضباط ریسک و ریاضی شبیه‌سازی",
-    en: "Risk Discipline & Simulation Math",
-  },
-  8: {
-    fa: "دفتر کلان پایانی",
-    en: "Capstone Macro Notebook",
-  },
+  7: openingChapterTitle("L07") ?? { fa: "L07", en: "L07" },
+  8: openingChapterTitle("L08") ?? { fa: "L08", en: "L08" },
 };
 
 export const missions: MissionDef[] = [
@@ -92,10 +86,7 @@ export const missions: MissionDef[] = [
   {
     id: "M2",
     stages: [2],
-    title: {
-      fa: "M2 — نقدینگی و انواع سفارش",
-      en: "M2 — Liquidity & Order Types",
-    },
+    title: openingTrackTitle("L02", "M2"),
     summary: {
       fa: "مکان‌ها، شرکت‌کنندگان، Limit/Stop، لغزش، PDH/PDL، سوئیپ در برابر تأیید.",
       en: "Venues, participants, Limit/Stop, slippage, PDH/PDL, sweep vs confirmation.",
@@ -137,7 +128,7 @@ export const missions: MissionDef[] = [
   {
     id: "M5",
     stages: [5],
-    title: PLANS.M5.title!,
+    title: openingTrackTitle("L05", "M5"),
     summary: PLANS.M5.summary!,
     href: "/academy/missions/M5",
     lessons: packLessons("L05", "M5"),
