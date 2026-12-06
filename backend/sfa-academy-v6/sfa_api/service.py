@@ -113,6 +113,18 @@ def redact_student(value):
         return {key: redact_student(child) for key, child in value.items() if key not in STUDENT_HIDDEN}
     return value
 
+def _progress_summary(row, plan_missing):
+    """Readable status for a student. No event names, timestamps, or JSON ledger."""
+    lines=[
+        'Educational only; no signals or financial advice.',
+        'صرفاً آموزشی؛ سیگنال یا توصیه مالی نیست.',
+        f"Stage {row['stage']} of 8. Week {row['current_week']}.",
+    ]
+    if plan_missing:
+        lines.append(PLAN_MISSING_EN)
+        lines.append(PLAN_MISSING_FA)
+    return '\n'.join(lines)+'\n'
+
 def _student_event_body(event, missing_ids, missing_weeks):
     """Students see the plan-missing line and feedback, not scores or the gate."""
     eid = event['id'] or ''
@@ -453,17 +465,19 @@ class Service(DailyMixin, CoreService):
             if e['kind']=='PLAN_MISSING_REMEDIAL':
                 parsed=json.loads(e['body']); codes[parsed.get('decisionId')]=parsed.get('reasonCode')
                 if parsed.get('decisionId'): missing.add(parsed['decisionId'])
+        # 'student' is the short page summary. 'admin' is the redacted ledger. 'full' is Echo.
+        redacted = audience != 'full'
         shown=[]
         missing_weeks=set()
         for d in decisions:
             body=json.loads(d['body']); reason=codes.get(d['id'])
-            if audience=='student' and reason=='PLAN_MISSING_REMEDIAL':
+            if redacted and reason=='PLAN_MISSING_REMEDIAL':
                 missing_weeks.add(body.get('week'))
                 body={'feedback':body.get('feedback')}
-            if audience=='student':
+            if redacted:
                 body=redact_student(body)
             shown.append({**d,'reasonCode':reason,'body':body})
-        if audience=='student' and missing_weeks:
+        if redacted and missing_weeks:
             hidden=[]
             for w in weeks:
                 w=dict(w)
@@ -471,13 +485,16 @@ class Service(DailyMixin, CoreService):
                     w['practical_verdict']=None
                 hidden.append(w)
             weeks=hidden
-        md='# Cumulative Progress Report — '+sid+'\n\nEducational only; no signals or financial advice. / صرفاً آموزشی\n'
-        for e in events:
-            body=_student_event_body(e, missing, missing_weeks) if audience=='student' else e['body']
-            if body is None: continue
-            if audience=='student':
-                body=redact_student(body)
-            stamp=datetime.fromtimestamp(e['created'],ZoneInfo('Europe/Amsterdam')).isoformat()
-            md+='\n## '+stamp+' Europe/Amsterdam — '+e['kind']+'\n```json\n'+body+'\n```\n'
-        md+='\n## Weaknesses\n```json\n'+canonical(weaknesses)+'\n```\n'
+        if audience == 'student':
+            md = _progress_summary(rows[0], bool(missing))
+        else:
+            md='# Cumulative Progress Report — '+sid+'\n\nEducational only; no signals or financial advice. / صرفاً آموزشی\n'
+            for e in events:
+                body=_student_event_body(e, missing, missing_weeks) if redacted else e['body']
+                if body is None: continue
+                if redacted:
+                    body=redact_student(body)
+                stamp=datetime.fromtimestamp(e['created'],ZoneInfo('Europe/Amsterdam')).isoformat()
+                md+='\n## '+stamp+' Europe/Amsterdam — '+e['kind']+'\n```json\n'+body+'\n```\n'
+            md+='\n## Weaknesses\n```json\n'+canonical(weaknesses)+'\n```\n'
         return {'student':rows[0],'markdown':md,'weaknesses':weaknesses,'weeks':weeks,'decisions':shown}

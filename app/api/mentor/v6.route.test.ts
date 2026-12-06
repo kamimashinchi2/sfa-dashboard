@@ -570,4 +570,53 @@ describe("account API proxy", () => {
     expect(JSON.stringify(body)).not.toMatch(/"answer"|"correctAnswer"|V3_QUIZ_ANSWER_KEY/);
     expect(methods.every((method) => method === "GET")).toBe(true);
   });
+
+  it("drops the progress ledger unless /api/v1/me says ADMIN", async () => {
+    jar.set("__Host-sfa_session", "student-a", {});
+    const ledger =
+      '# Cumulative Progress Report — S10001\n## 2026-01-01T00:00:00+01:00 Europe/Amsterdam — ACCOUNT_CREATED\n```json\n{"dataNoticeVersion":"1"}\n```\n## 2026-01-03 — QUIZ_ASSESSMENT_REQUEST\n```json\n{"assessmentStatus":"RECOMPUTED","attemptId":"abc"}\n```\n';
+    const report = () => ({
+      student: { student: "S10001", alias: "Learner", stage: 1, current_week: 1 },
+      markdown: ledger,
+      weaknesses: [],
+      weeks: [],
+      decisions: [{ id: "d1", state: "DELIVERED", reasonCode: null, body: { verdict: "APPROVED" } }],
+    });
+    const stub = (role: string | null) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) => {
+          const target = String(url);
+          if (target.endsWith("/api/v1/report")) return new Response(JSON.stringify(report()), { status: 200 });
+          if (target.endsWith("/api/v1/me")) {
+            if (role == null) return new Response(JSON.stringify({ error: "UNAUTHORIZED" }), { status: 401 });
+            return new Response(JSON.stringify({ role, studentId: "S10001" }), { status: 200 });
+          }
+          return new Response(JSON.stringify({ error: "UNEXPECTED" }), { status: 500 });
+        }),
+      );
+    };
+    const load = () =>
+      GET(new Request(`${ORIGIN}/api/mentor/report`), { params: Promise.resolve({ slug: ["report"] }) });
+
+    stub("STUDENT");
+    const student = await load();
+    expect(student.status).toBe(200);
+    const studentBody = await student.json();
+    expect(studentBody.markdown).toBeUndefined();
+    expect(JSON.stringify(studentBody)).not.toMatch(/ACCOUNT_CREATED|LEGACY_UNVERIFIED|dataNoticeVersion|attemptId|QUIZ_ASSESSMENT_REQUEST/);
+    expect(studentBody.decisions[0].body.verdict).toBe("APPROVED");
+
+    stub(null);
+    const unknown = await load();
+    expect(unknown.status).toBe(200);
+    expect(JSON.stringify(await unknown.json())).not.toMatch(/ACCOUNT_CREATED|dataNoticeVersion/);
+
+    stub("ADMIN");
+    const admin = await load();
+    expect(admin.status).toBe(200);
+    const adminBody = await admin.json();
+    expect(adminBody.markdown).toContain("ACCOUNT_CREATED");
+    expect(adminBody.markdown).toContain("attemptId");
+  });
 });

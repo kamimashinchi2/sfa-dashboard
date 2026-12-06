@@ -802,6 +802,9 @@ def test_student_report_and_quiz_feedback_omit_mentor_notes(svc, account, bank):
     hidden = svc.report(s['student'], audience='student')
     mentor = svc.report(s['student'])
     assert reason not in hidden['markdown'] and 'noPlanReason' not in hidden['markdown']
+    assert 'ACCOUNT_CREATED' not in hidden['markdown'] and '```json' not in hidden['markdown']
+    assert 'Cumulative Progress Report' not in hidden['markdown']
+    assert 'ACCOUNT_CREATED' in mentor['markdown'] and '```json' in mentor['markdown']
     assert reason in mentor['markdown'] and 'noPlanReason' in mentor['markdown']
 
 def test_each_uncounted_day_has_a_student_safe_reason(svc, account):

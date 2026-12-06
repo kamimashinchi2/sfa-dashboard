@@ -135,7 +135,8 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
           decisions?: DecisionView[];
         };
         if (!cancel) {
-          setReportMd(typeof body.markdown === "string" ? body.markdown : "");
+          const ledger = profile.role === "ADMIN" && typeof body.markdown === "string" ? body.markdown : "";
+          setReportMd(ledger);
           setDecisions(Array.isArray(body.decisions) ? body.decisions : []);
         }
       }
@@ -457,10 +458,14 @@ export default function StudentDashboard({ locale }: { locale: "fa" | "en" }) {
       ) : null}
 
       {me?.role === "ADMIN" && reportMd ? (
-        <section className="space-y-2 border border-line bg-ink/40 p-4" data-testid="report-panel">
-          <h2 className="font-display text-xl text-paper">{locale === "fa" ? "گزارش" : "Report"}</h2>
-          <SafeMarkdown source={reportMd} />
-        </section>
+        <details className="border border-line bg-ink/40 p-4" data-testid="report-panel">
+          <summary className="min-h-11 cursor-pointer font-display text-xl text-paper">
+            {locale === "fa" ? "گزارش" : "Report"}
+          </summary>
+          <div className="mt-3">
+            <SafeMarkdown source={reportMd} />
+          </div>
+        </details>
       ) : null}
     </div>
   );
