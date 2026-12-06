@@ -167,7 +167,7 @@ def test_echo_packet_markers_and_a_level_style_override(svc, account):
     at = __import__('tests.test_daily_log', fromlist=['at']).at
     _arm(svc, student, at(2026, 11, 24, 9), stage=1)
     svc.create_daily_entry(student, _trade(tradeStyle='SWING', netRR='1.2', stopMove='INVALIDATION_EXIT', stopMoveReason='The swing high failed.'))
-    sid = __import__('tests.test_daily_log', fromlist=['_submit_friday'])._submit_friday(svc, student)
+    sid = __import__('tests.test_daily_log', fromlist=['_submit_friday'])._submit_friday(svc, student, bypass_days_gate=True)
     packet = next(item for item in svc.queue() if item['requestId'] == 'practical:' + sid)['dailyLog']
     assert packet['swingRRJudgement'] == 'MENTOR'
     assert packet['invalidationExitJudgement'] == 'MENTOR'
